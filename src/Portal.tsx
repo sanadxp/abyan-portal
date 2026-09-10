@@ -213,7 +213,7 @@ const Shell = () => {
   }, [isFullScreen]);
 
   return (
-    <div className="min-h-screen bg-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#2a2a2a] flex flex-col">
       <a href="#main-content" className="skip-link">
         تخطّي إلى المحتوى
       </a>
@@ -237,61 +237,61 @@ const Shell = () => {
         onLogin={() => setLoginOpen(true)}
       />
 
-      <div className={`no-print sticky top-0 z-50 bg-white/80 backdrop-blur-lg border-b border-slate-200/60 transition-shadow hidden lg:block ${scrolled ? 'shadow-md' : 'shadow-sm'}`}>
+      <div className={`no-print sticky top-0 z-50 bg-[#1f1f1f]/80 backdrop-blur-lg border-b border-[#3e3e3e]/60 transition-shadow hidden lg:block ${scrolled ? 'shadow-md' : 'shadow-sm'}`}>
         <header className="no-print">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {isFullScreen && (
-              <Button icon={Home} variant="ghost" className="text-emerald-700 hover:bg-emerald-50 ms-2" onClick={() => setActiveTab('home')}>
+              <Button icon={Home} variant="ghost" className="text-[#87a9ff] hover:bg-[rgba(8,66,160,0.1)] ms-2" onClick={() => setActiveTab('home')}>
                 رجوع للرئيسية
               </Button>
             )}
             <button
               type="button"
               onClick={() => setActiveTab('home')}
-              className="flex items-center gap-3 group outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl"
+              className="flex items-center gap-3 group outline-none focus-visible:ring-2 focus-visible:ring-[#0842A0] rounded-xl"
               aria-label="العودة إلى الرئيسية"
             >
               <Logo size={40} className="shadow-lg rounded-xl transition-transform duration-300 group-hover:scale-105" />
               <div className="text-right">
-                <h1 className="text-lg font-bold text-slate-800 leading-tight">أبين للتنمية</h1>
-                <p className="text-xs text-slate-500">البوابة التفاعلية 2026</p>
+                <h1 className="text-lg font-bold text-[#d4d4d4] leading-tight">أبين للتنمية</h1>
+                <p className="text-xs text-[#a1a1a1]">البوابة التفاعلية 2026</p>
               </div>
             </button>
             <div className="flex items-center gap-2">
-              <span className="hidden sm:inline-flex text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full border border-emerald-200">
+              <span className="hidden sm:inline-flex text-xs font-medium text-[#87a9ff] bg-[rgba(8,66,160,0.1)] px-3 py-1.5 rounded-full border border-[rgba(8,66,160,0.25)]">
                 {projects.length} مشروع
               </span>
               {user ? (
                 <div className="flex items-center gap-2 no-print">
                   <div className="hidden sm:flex flex-col items-end leading-tight">
-                    <span className="text-sm font-semibold text-slate-700">{user.display_name || user.username}</span>
-                    <span className="text-xs text-emerald-600">{user.role_name}</span>
+                    <span className="text-sm font-semibold text-[#d4d4d4]">{user.display_name || user.username}</span>
+                    <span className="text-xs text-[#87a9ff]">{user.role_name}</span>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold">
+                  <div className="w-8 h-8 rounded-full bg-[rgba(8,66,160,0.15)] flex items-center justify-center text-[#87a9ff] font-bold">
                     {(user.display_name || user.username).charAt(0)}
                   </div>
-                  <Button variant="ghost" onClick={logout} className="text-slate-500">
+                  <Button variant="ghost" onClick={logout} className="text-[#a1a1a1]">
                     خروج
                   </Button>
                 </div>
               ) : (
-                <Button icon={LogIn} variant="ghost" className="text-slate-600" onClick={() => setLoginOpen(true)}>
+                <Button icon={LogIn} variant="ghost" className="text-[#a1a1a1]" onClick={() => setLoginOpen(true)}>
                   دخول
                 </Button>
               )}
-              <div className="hidden sm:flex flex-row items-center gap-2 border-s border-slate-200/70 ps-2">
+              <div className="hidden sm:flex flex-row items-center gap-2 border-s border-[#3e3e3e]/70 ps-2">
                 <img
                   src="/logos/supporter1.jpg"
                   alt="الجهة الداعمة الأولى"
                   loading="lazy"
-                  className="h-10 w-auto flex-shrink-0 object-contain rounded-md bg-white/70 px-1.5 py-1 shadow-sm"
+                  className="h-10 w-auto flex-shrink-0 object-contain rounded-md bg-[#252525]/70 px-1.5 py-1"
                 />
                 <img
                   src="/logos/supporter2.png"
                   alt="الجهة الداعمة الثانية"
                   loading="lazy"
-                  className="h-10 w-auto flex-shrink-0 object-contain rounded-md bg-white/70 px-1.5 py-1 shadow-sm"
+                  className="h-10 w-auto flex-shrink-0 object-contain rounded-md bg-[#252525]/70 px-1.5 py-1"
                 />
               </div>
              </div>
@@ -328,20 +328,20 @@ const Shell = () => {
       <main id="main-content" tabIndex={-1} className={`flex-1 w-full ${isFullScreen ? 'px-4 sm:px-6 lg:px-8 py-6' : 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8'}`}>
         <ErrorBoundary>
           {!ready ? (
-            <div className="flex flex-col items-center justify-center py-32 text-slate-400">
-              <div className="w-10 h-10 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mb-4" />
+            <div className="flex flex-col items-center justify-center py-32 text-[#71717a]">
+              <div className="w-10 h-10 border-4 border-[rgba(8,66,160,0.25)] border-t-[#0842A0] rounded-full animate-spin mb-4" />
               <p className="text-sm">جارٍ تحميل بيانات المشاريع...</p>
             </div>
           ) : error ? (
-            <div className="flex flex-col items-center justify-center py-32 text-red-500">
+            <div className="flex flex-col items-center justify-center py-32 text-[#ffb4ab]">
               <p className="text-sm font-medium">تعذر الاتصال بقاعدة البيانات</p>
-              <p className="text-xs text-slate-400 mt-1">{error}</p>
-              <p className="text-xs text-slate-400 mt-2">تأكد من تشغيل خادم الـ API (npm run server)</p>
+              <p className="text-xs text-[#71717a] mt-1">{error}</p>
+              <p className="text-xs text-[#71717a] mt-2">تأكد من تشغيل خادم الـ API (npm run server)</p>
             </div>
           ) : (
             <Suspense fallback={
-              <div className="flex flex-col items-center justify-center py-32 text-slate-400">
-                <div className="w-10 h-10 border-4 border-emerald-200 border-t-emerald-600 rounded-full animate-spin mb-4" />
+              <div className="flex flex-col items-center justify-center py-32 text-[#71717a]">
+                <div className="w-10 h-10 border-4 border-[rgba(8,66,160,0.25)] border-t-[#0842A0] rounded-full animate-spin mb-4" />
                 <p className="text-sm">جارٍ تحميل...</p>
               </div>
             }>
@@ -407,11 +407,11 @@ const Shell = () => {
       </main>
 
         {!isFullScreen && (
-          <footer className="no-print border-t border-slate-200 bg-white mt-auto">
+          <footer className="no-print border-t border-[#3e3e3e] bg-[#252525] mt-auto">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-              <p className="text-sm text-slate-500">© 2026 أبين للتنمية - جميع الحقوق محفوظة</p>
-              <p className="text-xs text-slate-400">الخطة الاستراتيجية لمحافظة أبين 2026 - 2031</p>
+              <p className="text-sm text-[#a1a1a1]">© 2026 أبين للتنمية - جميع الحقوق محفوظة</p>
+              <p className="text-xs text-[#71717a]">الخطة الاستراتيجية لمحافظة أبين 2026 - 2031</p>
             </div>
           </div>
         </footer>

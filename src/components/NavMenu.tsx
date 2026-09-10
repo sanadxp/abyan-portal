@@ -51,8 +51,8 @@ export const NavMenu = ({ label, icon: Icon, items, activeId, onSelect }: NavMen
         aria-expanded={open}
         className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
           isActive
-            ? 'bg-emerald-50 text-emerald-700 shadow-sm'
-            : 'text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+            ? 'bg-[rgba(8,66,160,0.1)] text-[#87a9ff]'
+            : 'text-[#a1a1a1] hover:text-[#d4d4d4] hover:bg-[#2a2a2a]'
         }`}
       >
         <Icon className="w-4 h-4" />
@@ -63,7 +63,7 @@ export const NavMenu = ({ label, icon: Icon, items, activeId, onSelect }: NavMen
       {open && (
         <div className="absolute right-0 top-full w-64 z-[60] animate-in">
           <div className="pt-2">
-            <div className="rounded-2xl bg-white border border-slate-200/70 shadow-xl shadow-slate-900/5 overflow-hidden p-1.5">
+            <div className="rounded-2xl bg-[#252525] border border-[#3e3e3e]/70 shadow-slate-900/5 overflow-hidden p-1.5">
             {items.map((item) => {
               const ItemIcon = item.icon;
               const active = item.id === activeId;
@@ -77,11 +77,11 @@ export const NavMenu = ({ label, icon: Icon, items, activeId, onSelect }: NavMen
                   }}
                   className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm transition-colors text-right ${
                     active
-                      ? 'bg-emerald-50 text-emerald-700 font-semibold'
-                      : 'text-slate-600 hover:bg-slate-50 hover:text-slate-800'
+                      ? 'bg-[rgba(8,66,160,0.1)] text-[#87a9ff] font-semibold'
+                      : 'text-[#a1a1a1] hover:bg-[#2a2a2a] hover:text-[#d4d4d4]'
                   }`}
                 >
-                  <span className={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${active ? 'bg-emerald-100 text-emerald-600' : 'bg-slate-100 text-slate-500'}`}>
+                  <span className={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${active ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'bg-[#2a2a2a] text-[#a1a1a1]'}`}>
                     <ItemIcon className="w-4 h-4" />
                   </span>
                   {item.name}

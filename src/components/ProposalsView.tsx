@@ -24,8 +24,8 @@ export const ProposalsView = () => {
   if (!can('proposals:view')) {
     return (
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-800">مقترحات المواطنين</h2>
-        <Card className="p-8 text-center text-slate-500">ليس لديك صلاحية للوصول إلى المقترحات.</Card>
+        <h2 className="text-2xl font-bold text-[#d4d4d4]">مقترحات المواطنين</h2>
+        <Card className="p-8 text-center text-[#a1a1a1]">ليس لديك صلاحية للوصول إلى المقترحات.</Card>
       </div>
     );
   }
@@ -51,29 +51,29 @@ export const ProposalsView = () => {
   return (
     <div className="space-y-6 animate-in">
       <div>
-        <h2 className="text-2xl font-bold text-slate-800">مقترحات المواطنين</h2>
-        <p className="text-sm text-slate-500 mt-1">مقترحات المواطنين الواردة عبر صفحة التواصل (مُصفاة حسب مديريتك).</p>
+        <h2 className="text-2xl font-bold text-[#d4d4d4]">مقترحات المواطنين</h2>
+        <p className="text-sm text-[#a1a1a1] mt-1">مقترحات المواطنين الواردة عبر صفحة التواصل (مُصفاة حسب مديريتك).</p>
       </div>
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
-                <th className="px-4 py-3 font-semibold text-slate-600">المرجع</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">العنوان</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">المواطن</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">المديرية</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الحالة</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">إجراء</th>
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المرجع</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">العنوان</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المواطن</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المديرية</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحالة</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراء</th>
               </tr>
             </thead>
             <tbody>
               {items.map((p) => (
-                <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                  <td className="px-4 py-3 text-sm font-medium text-slate-800">{p.ref_code}</td>
-                  <td className="px-4 py-3 text-sm text-slate-700">{p.title}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">{p.citizen_name || '—'}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">{p.district || '—'}</td>
+                <tr key={p.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
+                  <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4]">{p.ref_code}</td>
+                  <td className="px-4 py-3 text-sm text-[#d4d4d4]">{p.title}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{p.citizen_name || '—'}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{p.district || '—'}</td>
                   <td className="px-4 py-3"><Badge variant={statusVariant((p.status as any) || 'بحاجة لدراسة')}>{p.status}</Badge></td>
                   <td className="px-4 py-3">
                     <Button variant="outline" icon={CheckCircle2} onClick={() => openRespond(p)}>رد</Button>
@@ -81,7 +81,7 @@ export const ProposalsView = () => {
                 </tr>
               ))}
               {!loading && items.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">لا توجد مقترحات</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-[#a1a1a1]">لا توجد مقترحات</td></tr>
               )}
             </tbody>
           </table>
@@ -91,12 +91,12 @@ export const ProposalsView = () => {
       <Modal open={!!sel} onClose={() => setSel(null)} title={`رد على المقترح ${sel?.ref_code || ''}`} size="lg">
         {sel && (
           <form onSubmit={submit} className="space-y-4">
-            <div className="text-sm text-slate-600 bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div className="text-sm text-[#a1a1a1] bg-[#2a2a2a] rounded-xl p-3 border border-[#3e3e3e]">
               <p><span className="font-medium">العنوان:</span> {sel.title}</p>
               <p className="mt-2"><span className="font-medium">الوصف:</span> {sel.description}</p>
               {sel.response && <p className="mt-2"><span className="font-medium">رد سابق:</span> {sel.response}</p>}
             </div>
-            {err && <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{err}</div>}
+            {err && <div className="text-sm text-[#ffb4ab] bg-[rgba(248,113,113,0.12)] border border-[rgba(255,180,171,0.25)] rounded-xl px-3 py-2">{err}</div>}
             <Field label="الحالة">
               <select className={inputCls} value={status} onChange={(e) => setStatus(e.target.value)}>
                 {STATUS_OPTIONS.map((s) => <option key={s} value={s}>{s}</option>)}

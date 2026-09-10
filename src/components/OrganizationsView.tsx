@@ -17,12 +17,12 @@ function OrgLogo({ org }: { org: Organization }) {
         src={org.logo}
         alt={org.name}
         onError={() => setErr(true)}
-        className="w-14 h-14 rounded-xl object-contain bg-white border border-slate-100 p-1.5 shrink-0"
+        className="w-14 h-14 rounded-xl object-contain bg-[#252525] border border-[#333333] p-1.5 shrink-0"
       />
     );
   }
   return (
-    <div className="w-14 h-14 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm shrink-0">
+    <div className="w-14 h-14 rounded-xl bg-[rgba(8,66,160,0.15)] text-[#87a9ff] flex items-center justify-center font-bold text-sm shrink-0">
       {initials(org.name)}
     </div>
   );
@@ -30,10 +30,10 @@ function OrgLogo({ org }: { org: Organization }) {
 
 function Field({ icon: Icon, label, children }: { icon: typeof Phone; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-2 text-sm text-slate-600">
-      <Icon className="w-4 h-4 mt-0.5 text-slate-400 shrink-0" />
+    <div className="flex items-start gap-2 text-sm text-[#a1a1a1]">
+      <Icon className="w-4 h-4 mt-0.5 text-[#71717a] shrink-0" />
       <span className="min-w-0">
-        <span className="block text-slate-400 text-xs mb-0.5">{label}</span>
+        <span className="block text-[#71717a] text-xs mb-0.5">{label}</span>
         {children}
       </span>
     </div>
@@ -45,8 +45,8 @@ export const OrganizationsView = ({ title, orgs }: { title: string; orgs: Organi
     <div className="space-y-6">
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">{title}</h2>
-          <p className="text-sm text-slate-500 mt-1">المنظمات العاملة في محافظة أبين</p>
+          <h2 className="text-2xl font-bold text-[#d4d4d4]">{title}</h2>
+          <p className="text-sm text-[#a1a1a1] mt-1">المنظمات العاملة في محافظة أبين</p>
         </div>
         <Badge variant="primary">{orgs.length} منظمة</Badge>
       </div>
@@ -57,7 +57,7 @@ export const OrganizationsView = ({ title, orgs }: { title: string; orgs: Organi
             <div className="flex items-start gap-3">
               <OrgLogo org={org} />
               <div className="min-w-0">
-                <h3 className="font-bold text-slate-800 leading-snug">{org.name}</h3>
+                <h3 className="font-bold text-[#d4d4d4] leading-snug">{org.name}</h3>
                 <Badge variant="info" className="mt-1.5">
                   {org.typeLabel}
                 </Badge>
@@ -66,20 +66,20 @@ export const OrganizationsView = ({ title, orgs }: { title: string; orgs: Organi
 
             <div className="space-y-2">
               <div className="text-sm">
-                <span className="block text-slate-400 text-xs mb-0.5">القطاعات</span>
-                <span className="text-slate-700 leading-relaxed">{org.sectors}</span>
+                <span className="block text-[#71717a] text-xs mb-0.5">القطاعات</span>
+                <span className="text-[#d4d4d4] leading-relaxed">{org.sectors}</span>
               </div>
               <div className="text-sm">
-                <span className="block text-slate-400 text-xs mb-0.5">المناطق المستهدفة (مجال الاهتمام)</span>
-                <span className="text-slate-700 leading-relaxed">{org.districts}</span>
+                <span className="block text-[#71717a] text-xs mb-0.5">المناطق المستهدفة (مجال الاهتمام)</span>
+                <span className="text-[#d4d4d4] leading-relaxed">{org.districts}</span>
               </div>
             </div>
 
-            <div className="border-t border-slate-100 pt-3 mt-auto space-y-2">
+            <div className="border-t border-[#333333] pt-3 mt-auto space-y-2">
               {org.phone && (
                 <Field icon={Phone} label="الخط الساخن / الهاتف">
                   {org.tel ? (
-                    <a href={`tel:${org.tel}`} className="hover:text-emerald-700">
+                    <a href={`tel:${org.tel}`} className="hover:text-[#87a9ff]">
                       {org.phone}
                     </a>
                   ) : (
@@ -90,7 +90,7 @@ export const OrganizationsView = ({ title, orgs }: { title: string; orgs: Organi
               {org.email &&
                 org.email.split(',').map((e) => (
                   <Field key={e} icon={Mail} label="البريد الإلكتروني">
-                    <a href={`mailto:${e.trim()}`} className="hover:text-emerald-700 break-all">
+                    <a href={`mailto:${e.trim()}`} className="hover:text-[#87a9ff] break-all">
                       {e.trim()}
                     </a>
                   </Field>
@@ -105,7 +105,7 @@ export const OrganizationsView = ({ title, orgs }: { title: string; orgs: Organi
                 }
                 return safeSite ? (
                   <Field icon={Globe} label="المنصة / الموقع">
-                    <a href={safeSite} target="_blank" rel="noreferrer" className="hover:text-emerald-700 break-all">
+                    <a href={safeSite} target="_blank" rel="noreferrer" className="hover:text-[#87a9ff] break-all">
                       {safeSite}
                     </a>
                   </Field>

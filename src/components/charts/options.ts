@@ -4,24 +4,32 @@ import type { CountCost } from '../../lib/analytics';
 import type { PillarAgg, DistrictAgg, YearAgg } from '../../lib/analytics';
 
 export const FONT = "'Cairo', 'Tajawal', sans-serif";
-
-export const PILLAR_HEX: Record<string, string> = {
-  FSL: '#10b981',
-  INFRA: '#f59e0b',
-  WASH: '#06b6d4',
-  HUMAN: '#f43f5e',
-  SOCIAL: '#ec4899',
-  GOV: '#64748b',
+const DARK_THEME = {
+  textStyle: { color: '#a1a1a1', fontFamily: FONT },
+  tooltip: { backgroundColor: '#2a2a2a', borderColor: '#3e3e3e', textStyle: { color: '#d4d4d4' } },
+  legend: { textStyle: { color: '#a1a1a1', fontFamily: FONT } },
+  xAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#a1a1a1' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
+  yAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#a1a1a1' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
 };
 
-const STATUS_HEX = ['#ef4444', '#f59e0b', '#06b6d4', '#a855f7', '#94a3b8', '#10b981'];
+
+export const PILLAR_HEX: Record<string, string> = {
+  FSL: '#4db6ac',
+  INFRA: '#fbbf24',
+  WASH: '#67e8f9',
+  HUMAN: '#f87171',
+  SOCIAL: '#f472b6',
+  GOV: '#94a3b8',
+};
+
+const STATUS_HEX = ['#f87171', '#fbbf24', '#67e8f9', '#c084fc', '#94a3b8', '#4db6ac'];
 const PRIORITY_HEX: Record<string, string> = {
   طارئ: '#ef4444',
   متوسط: '#f59e0b',
   منخفض: '#10b981',
 };
 
-const statusColor = (name: string) => STATUS_HEX[STATUS_LIST.findIndex((s) => s === name)] || '#10b981';
+const statusColor = (name: string) => STATUS_HEX[STATUS_LIST.findIndex((s) => s === name)] || '#4db6ac';
 
 export function statusPieOption(rows: CountCost[]): EChartsOption {
   return {
@@ -44,7 +52,7 @@ export function statusBarOption(rows: CountCost[]): EChartsOption {
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 16, bottom: 8, top: 24, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     xAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT, interval: 0, fontSize: 10, hideOverlap: true } },
     yAxis: { type: 'value' },
     series: [
@@ -61,7 +69,7 @@ export function pillarBarOption(rows: PillarAgg[]): EChartsOption {
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 8, bottom: 8, top: 32, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['عدد المشاريع', 'التكلفة'] },
     xAxis: { type: 'category', data: rows.map((r) => r.id), axisLabel: { fontFamily: FONT } },
     yAxis: [
@@ -72,10 +80,10 @@ export function pillarBarOption(rows: PillarAgg[]): EChartsOption {
       {
         name: 'عدد المشاريع',
         type: 'bar',
-        data: rows.map((r) => ({ value: r.count, itemStyle: { color: PILLAR_HEX[r.id] || '#10b981', borderRadius: [6, 6, 0, 0] } })),
+        data: rows.map((r) => ({ value: r.count, itemStyle: { color: PILLAR_HEX[r.id] || '#4db6ac', borderRadius: [6, 6, 0, 0] } })),
         barWidth: '45%',
       },
-      { name: 'التكلفة', type: 'line', yAxisIndex: 1, data: rows.map((r) => r.cost), itemStyle: { color: '#0f766e' }, smooth: true },
+      { name: 'التكلفة', type: 'line', yAxisIndex: 1, data: rows.map((r) => r.cost), itemStyle: { color: '#5cc4b8' }, smooth: true },
     ],
   };
 }
@@ -84,7 +92,7 @@ export function pillarRadarOption(rows: PillarAgg[]): EChartsOption {
   const max = Math.max(...rows.map((r) => r.count), 1);
   return {
     textStyle: { fontFamily: FONT },
-    tooltip: {},
+    tooltip: { ...DARK_THEME.tooltip },
     radar: { indicator: rows.map((r) => ({ name: r.id, max })), radius: '65%' },
     series: [
       {
@@ -94,8 +102,8 @@ export function pillarRadarOption(rows: PillarAgg[]): EChartsOption {
             value: rows.map((r) => r.count),
             name: 'عدد المشاريع',
             areaStyle: { opacity: 0.25 },
-            lineStyle: { color: '#059669' },
-            itemStyle: { color: '#059669' },
+            lineStyle: { color: '#5cc4b8' },
+            itemStyle: { color: '#5cc4b8' },
           },
         ],
       },
@@ -122,12 +130,12 @@ export function priorityDoughnutOption(rows: CountCost[]): EChartsOption {
 
 export function districtBarOption(rows: DistrictAgg[], metric: 'count' | 'cost' = 'count'): EChartsOption {
   const data = [...rows].sort((a, b) => (metric === 'cost' ? a.cost - b.cost : a.count - b.count));
-  const GREEN_STOPS = ['#d1fae5', '#a7f3d0', '#6ee7b7', '#34d399', '#10b981', '#059669', '#047857'];
+  const GREEN_STOPS = ['#1a3a2a', '#1f4d3a', '#2a6650', '#358068', '#4db6ac', '#5cc4b8', '#6dd5ca'];
   const max = Math.max(1, ...data.map((r) => (metric === 'cost' ? r.cost : r.count)));
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 24, bottom: 8, top: 16, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     xAxis: { type: 'value' },
     yAxis: { type: 'category', data: data.map((r) => r.name), axisLabel: { fontFamily: FONT } },
     series: [
@@ -139,7 +147,7 @@ export function districtBarOption(rows: DistrictAgg[], metric: 'count' | 'cost' 
           return { value: v, itemStyle: { color: GREEN_STOPS[idx], borderRadius: [0, 6, 6, 0] } };
         }),
         barWidth: '60%',
-        emphasis: { itemStyle: { color: '#047857' } },
+        emphasis: { itemStyle: { color: '#6dd5ca' } },
       },
     ],
   };
@@ -150,7 +158,7 @@ export function sectorBarOption(rows: CountCost[]): EChartsOption {
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 16, bottom: 8, top: 16, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     xAxis: { type: 'value' },
     yAxis: {
       type: 'category',
@@ -160,7 +168,7 @@ export function sectorBarOption(rows: CountCost[]): EChartsOption {
     series: [
       {
         type: 'bar',
-        data: data.map((r) => ({ value: r.count, itemStyle: { color: '#0ea5e9', borderRadius: [0, 6, 6, 0] } })),
+        data: data.map((r) => ({ value: r.count, itemStyle: { color: '#60a5fa', borderRadius: [0, 6, 6, 0] } })),
         barWidth: '55%',
       },
     ],
@@ -171,7 +179,7 @@ export function timelineLineOption(rows: YearAgg[]): EChartsOption {
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 16, bottom: 8, top: 24, containLabel: true },
-    tooltip: { trigger: 'axis' },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis' },
     xAxis: { type: 'category', data: rows.map((r) => r.year), axisLabel: { fontFamily: FONT } },
     yAxis: { type: 'value', name: 'مشاريع' },
     series: [
@@ -179,21 +187,21 @@ export function timelineLineOption(rows: YearAgg[]): EChartsOption {
         type: 'line',
         data: rows.map((r) => r.count),
         smooth: true,
-        areaStyle: { opacity: 0.15, color: '#059669' },
-        itemStyle: { color: '#059669' },
+        areaStyle: { opacity: 0.15, color: '#5cc4b8' },
+        itemStyle: { color: '#5cc4b8' },
         lineStyle: { width: 3 },
       },
     ],
   };
 }
 
-const SOURCE_COLORS = ['#ef4444', '#06b6d4', '#94a3b8', '#a855f7', '#10b981'];
+const SOURCE_COLORS = ['#f87171', '#67e8f9', '#94a3b8', '#c084fc', '#4db6ac'];
 
 export function sourceBarOption(rows: CountCost[]): EChartsOption {
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 16, bottom: 8, top: 24, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     xAxis: {
       type: 'category',
       data: rows.map((r) => r.name),
@@ -218,13 +226,13 @@ export function populationBarOption(rows: { name: string; population: number }[]
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 24, bottom: 8, top: 16, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p: any) => `${p[0].name}: ${formatNum(p[0].value)} نسمة` },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p: any) => `${p[0].name}: ${formatNum(p[0].value)} نسمة` },
     xAxis: { type: 'value' },
     yAxis: { type: 'category', data: data.map((r) => r.name), axisLabel: { fontFamily: FONT } },
     series: [
       {
         type: 'bar',
-        data: data.map((r) => ({ value: r.population, itemStyle: { color: '#0ea5e9', borderRadius: [0, 6, 6, 0] } })),
+        data: data.map((r) => ({ value: r.population, itemStyle: { color: '#60a5fa', borderRadius: [0, 6, 6, 0] } })),
         barWidth: '60%',
       },
     ],
@@ -235,13 +243,13 @@ export function genderStackedOption(rows: { name: string; males: number; females
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 24, bottom: 8, top: 32, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['ذكور', 'إناث'] },
     xAxis: { type: 'value' },
     yAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT } },
     series: [
-      { name: 'ذكور', type: 'bar', stack: 'g', data: rows.map((r) => r.males), itemStyle: { color: '#0ea5e9' }, barWidth: '60%' },
-      { name: 'إناث', type: 'bar', stack: 'g', data: rows.map((r) => r.females), itemStyle: { color: '#ec4899' } },
+      { name: 'ذكور', type: 'bar', stack: 'g', data: rows.map((r) => r.males), itemStyle: { color: '#60a5fa' }, barWidth: '60%' },
+      { name: 'إناث', type: 'bar', stack: 'g', data: rows.map((r) => r.females), itemStyle: { color: '#f472b6' } },
     ],
   };
 }
@@ -250,7 +258,7 @@ export function areaBarOption(rows: { name: string; area: number; density: numbe
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 8, bottom: 8, top: 32, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['المساحة (كم²)', 'الكثافة/كم²'] },
     xAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT, fontSize: 10, hideOverlap: true } },
     yAxis: [
@@ -258,7 +266,7 @@ export function areaBarOption(rows: { name: string; area: number; density: numbe
       { type: 'value', name: 'نسمة/كم²' },
     ],
     series: [
-      { name: 'المساحة (كم²)', type: 'bar', data: rows.map((r) => r.area), itemStyle: { color: '#22c55e', borderRadius: [6, 6, 0, 0] }, barWidth: '50%' },
+      { name: 'المساحة (كم²)', type: 'bar', data: rows.map((r) => r.area), itemStyle: { color: '#4db6ac', borderRadius: [6, 6, 0, 0] }, barWidth: '50%' },
       { name: 'الكثافة/كم²', type: 'line', yAxisIndex: 1, data: rows.map((r) => r.density), itemStyle: { color: '#f59e0b' }, smooth: true },
     ],
   };
@@ -269,13 +277,13 @@ export function displacedBarOption(rows: { name: string; displaced: number }[]):
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 24, bottom: 8, top: 16, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p: any) => `${p[0].name}: ${formatNum(p[0].value)} نازح` },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p: any) => `${p[0].name}: ${formatNum(p[0].value)} نازح` },
     xAxis: { type: 'value' },
     yAxis: { type: 'category', data: data.map((r) => r.name), axisLabel: { fontFamily: FONT } },
     series: [
       {
         type: 'bar',
-        data: data.map((r) => ({ value: r.displaced, itemStyle: { color: '#f43f5e', borderRadius: [0, 6, 6, 0] } })),
+        data: data.map((r) => ({ value: r.displaced, itemStyle: { color: '#f87171', borderRadius: [0, 6, 6, 0] } })),
         barWidth: '60%',
       },
     ],
@@ -286,12 +294,12 @@ export function livelihoodStackedOption(rows: { name: string; farmers: number; f
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 24, bottom: 8, top: 32, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['مزارعون', 'صيادون'] },
     xAxis: { type: 'value' },
     yAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT } },
     series: [
-      { name: 'مزارعون', type: 'bar', stack: 'l', data: rows.map((r) => r.farmers), itemStyle: { color: '#16a34a' }, barWidth: '60%' },
+      { name: 'مزارعون', type: 'bar', stack: 'l', data: rows.map((r) => r.farmers), itemStyle: { color: '#4db6ac' }, barWidth: '60%' },
       { name: 'صيادون', type: 'bar', stack: 'l', data: rows.map((r) => r.fishermen), itemStyle: { color: '#06b6d4' } },
     ],
   };
@@ -301,13 +309,13 @@ export function coverageBarOption(rows: { name: string; ben: number; population:
   return {
     textStyle: { fontFamily: FONT },
     grid: { left: 8, right: 24, bottom: 8, top: 32, containLabel: true },
-    tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['المستفيدون', 'السكان'] },
     xAxis: { type: 'value' },
     yAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT } },
     series: [
-      { name: 'المستفيدون', type: 'bar', data: rows.map((r) => r.ben), itemStyle: { color: '#059669', borderRadius: [0, 6, 6, 0] }, barWidth: '55%' },
-      { name: 'السكان', type: 'bar', data: rows.map((r) => r.population), itemStyle: { color: '#cbd5e1', borderRadius: [0, 6, 6, 0] } },
+      { name: 'المستفيدون', type: 'bar', data: rows.map((r) => r.ben), itemStyle: { color: '#5cc4b8', borderRadius: [0, 6, 6, 0] }, barWidth: '55%' },
+      { name: 'السكان', type: 'bar', data: rows.map((r) => r.population), itemStyle: { color: '#52525b', borderRadius: [0, 6, 6, 0] } },
     ],
   };
 }

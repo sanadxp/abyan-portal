@@ -15,12 +15,12 @@ function Select({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="flex flex-col gap-1 text-xs text-slate-500">
+    <label className="flex flex-col gap-1 text-xs text-[#a1a1a1]">
       {label}
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm text-slate-700 outline-none focus:border-emerald-500 min-w-[120px]"
+        className="rounded-lg border border-[#3e3e3e] bg-[#252525] px-2 py-1.5 text-sm text-[#d4d4d4] outline-none focus:border-emerald-500 min-w-[120px]"
       >
         <option value="">الكل</option>
         {options.map((o) => (
@@ -50,7 +50,7 @@ export function AnalyticsFiltersBar({
     onChange({ district: undefined, pillar: undefined, status: undefined, priority: undefined, year: undefined });
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-3 flex flex-wrap gap-3 items-end">
+    <div className="bg-[#252525] rounded-2xl border border-[#3e3e3e] p-3 flex flex-wrap gap-3 items-end">
       <Select
         label="المديرية"
         value={filters.district || ''}
@@ -81,7 +81,7 @@ export function AnalyticsFiltersBar({
         onChange={(v) => onChange({ year: v || undefined })}
         options={years.map((y) => ({ value: y, label: y }))}
       />
-      <button onClick={clear} className="text-xs text-emerald-700 underline px-2 py-1.5">
+      <button onClick={clear} className="text-xs text-[#87a9ff] underline px-2 py-1.5">
         مسح الفلاتر
       </button>
     </div>

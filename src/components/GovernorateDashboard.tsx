@@ -43,19 +43,19 @@ const nameToId = new Map(districts.map((d) => [d.name, d.id] as const));
 
 function Kpi({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: string }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col gap-1">
-      <span className="text-xs text-slate-500">{label}</span>
-      <span className={`text-2xl font-bold ${accent || 'text-slate-800'}`}>{value}</span>
-      {sub && <span className="text-[11px] text-slate-400">{sub}</span>}
+    <div className="bg-[#252525] rounded-2xl border border-[#3e3e3e] p-4 flex flex-col gap-1">
+      <span className="text-xs text-[#a1a1a1]">{label}</span>
+      <span className={`text-2xl font-bold ${accent || 'text-[#d4d4d4]'}`}>{value}</span>
+      {sub && <span className="text-[11px] text-[#71717a]">{sub}</span>}
     </div>
   );
 }
 
 function ChartCard({ title, children, right }: { title: string; children: ReactNode; right?: ReactNode }) {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+    <div className="bg-[#252525] rounded-2xl border border-[#3e3e3e] p-4">
       <div className="flex items-center justify-between mb-2">
-        <h3 className="font-semibold text-slate-700 text-sm">{title}</h3>
+        <h3 className="font-semibold text-[#d4d4d4] text-sm">{title}</h3>
         {right}
       </div>
       {children}
@@ -72,8 +72,8 @@ function CollapsibleSection({ title, defaultOpen = true, children }: { title: st
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-2 w-full text-right mb-3 group"
       >
-        <h3 className="text-lg font-bold text-slate-800">{title}</h3>
-        <ChevronDown className={`w-5 h-5 text-slate-400 transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
+        <h3 className="text-lg font-bold text-[#d4d4d4]">{title}</h3>
+        <ChevronDown className={`w-5 h-5 text-[#71717a] transition-transform duration-200 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && children}
     </div>
@@ -126,24 +126,24 @@ export function GovernorateDashboard({
     <section className="mt-6">
       <div className="flex items-end justify-between flex-wrap gap-3 mb-4">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">لوحة معلومات محافظة أبين</h2>
-          <p className="text-sm text-slate-500">
+          <h2 className="text-xl font-bold text-[#d4d4d4]">لوحة معلومات محافظة أبين</h2>
+          <p className="text-sm text-[#a1a1a1]">
             تحليلات استراتيجية للمشاريع واحتياجات المديريات — منصة أبين للتنمية 2026–2031
           </p>
         </div>
-        <span className="text-xs text-slate-400">
+        <span className="text-xs text-[#71717a]">
           السجلات المعروضة: {formatNum(filtered.length)} من {formatNum(projects.length)}
         </span>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-3">
-        <Kpi label="إجمالي المشاريع" value={formatNum(kpis.total)} accent="text-emerald-700" />
+        <Kpi label="إجمالي المشاريع" value={formatNum(kpis.total)} accent="text-[#87a9ff]" />
         <Kpi label="الميزانية التقديرية" value={'$' + formatCompact(kpis.totalCost)} />
         <Kpi label="المستفيدون" value={formatCompact(kpis.totalBeneficiaries)} />
         <Kpi label="نسبة التنفيذ" value={Math.round(kpis.executionRate) + '%'} accent="text-teal-700" />
         <Kpi label="طارئة" value={formatNum(kpis.urgent)} accent="text-rose-600" />
-        <Kpi label="متعثرة" value={formatNum(kpis.stalled)} accent="text-red-600" />
-        <Kpi label="مكتملة" value={formatNum(kpis.completed)} accent="text-emerald-600" />
+        <Kpi label="متعثرة" value={formatNum(kpis.stalled)} accent="text-[#ffb4ab]" />
+        <Kpi label="مكتملة" value={formatNum(kpis.completed)} accent="text-[#87a9ff]" />
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -181,13 +181,13 @@ export function GovernorateDashboard({
           right={
             <div className="flex gap-1 text-xs">
               <button
-                className={`px-2 py-1 rounded ${distMetric === 'count' ? 'bg-emerald-100 text-emerald-700' : 'text-slate-500'}`}
+                className={`px-2 py-1 rounded ${distMetric === 'count' ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'text-[#a1a1a1]'}`}
                 onClick={() => setDistMetric('count')}
               >
                 العدد
               </button>
               <button
-                className={`px-2 py-1 rounded ${distMetric === 'cost' ? 'bg-emerald-100 text-emerald-700' : 'text-slate-500'}`}
+                className={`px-2 py-1 rounded ${distMetric === 'cost' ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'text-[#a1a1a1]'}`}
                 onClick={() => setDistMetric('cost')}
               >
                 التكلفة
@@ -196,7 +196,7 @@ export function GovernorateDashboard({
           }
         >
           <EChart option={districtBarOption(dists, distMetric)} height={280} onEvents={districtClick ? { click: districtClick } : undefined} />
-          {onSelectDistrict && <p className="text-[11px] text-slate-400 mt-1">اضغط على مديرية لعرض تفاصيلها</p>}
+          {onSelectDistrict && <p className="text-[11px] text-[#71717a] mt-1">اضغط على مديرية لعرض تفاصيلها</p>}
         </ChartCard>
         <ChartCard title="أبرز القطاعات الفرعية">
           <EChart option={sectorBarOption(sectors)} height={280} />
@@ -218,7 +218,7 @@ export function GovernorateDashboard({
       </CollapsibleSection>
 
       <div className="mt-4 grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div className="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-0 overflow-hidden">
+        <div className="lg:col-span-2 bg-[#252525] rounded-2xl border border-[#3e3e3e] p-0 overflow-hidden">
           <DistrictMapView
             projects={filtered}
             onSelectDistrict={onSelectDistrict ? (name) => {
@@ -227,12 +227,12 @@ export function GovernorateDashboard({
             } : () => {}}
           />
         </div>
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
-          <h3 className="font-semibold text-slate-700 text-sm mb-3">التحليل الاستراتيجي</h3>
+        <div className="bg-[#252525] rounded-2xl border border-[#3e3e3e] p-4">
+          <h3 className="font-semibold text-[#d4d4d4] text-sm mb-3">التحليل الاستراتيجي</h3>
           <ul className="space-y-2">
             {insights.map((t, i) => (
-              <li key={i} className="flex gap-2 text-sm text-slate-600 leading-relaxed">
-                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <li key={i} className="flex gap-2 text-sm text-[#a1a1a1] leading-relaxed">
+                <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgba(8,66,160,0.1)]0 shrink-0" />
                 {t}
               </li>
             ))}

@@ -209,7 +209,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
   return (
     <div className="space-y-6 animate-in">
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-        <h2 className="text-2xl font-bold text-slate-800">دليل المشاريع الإقليمي</h2>
+        <h2 className="text-2xl font-bold text-[#d4d4d4]">دليل المشاريع الإقليمي</h2>
         <div className="flex gap-3">
           <Button icon={SlidersHorizontal} variant="outline" onClick={() => setShowAdvanced((v) => !v)}>
             فلاتر متقدمة
@@ -223,7 +223,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
       <Card className="p-4 space-y-3">
         <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
           <div className="relative flex-1">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71717a]" />
             <input
               className={inputCls + ' pr-10'}
               placeholder="بحث باسم المشروع أو الكود"
@@ -255,9 +255,9 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
         </div>
 
         {showAdvanced && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pt-4 border-t border-[#333333]">
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">الحالة</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">الحالة</label>
               <select className={inputCls} value={f.status} onChange={(e) => patch({ status: e.target.value })}>
                 <option value="الكل">كل الحالات</option>
                 {STATUS_LIST.map((s) => (
@@ -266,7 +266,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">الأولوية</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">الأولوية</label>
               <select className={inputCls} value={f.priority} onChange={(e) => patch({ priority: e.target.value })}>
                 <option value="الكل">كل الأولويات</option>
                 {PRIORITY_LIST.map((p) => (
@@ -275,7 +275,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">المصدر</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">المصدر</label>
               <select className={inputCls} value={f.source} onChange={(e) => patch({ source: e.target.value })}>
                 <option value="الكل">كل المصادر</option>
                 {SOURCE_LIST.map((s) => (
@@ -284,19 +284,19 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
               </select>
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">نطاق التكلفة (من)</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">نطاق التكلفة (من)</label>
               <input type="number" className={inputCls} placeholder="0" value={f.costMin} onChange={(e) => patch({ costMin: e.target.value })} />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">نطاق التكلفة (إلى)</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">نطاق التكلفة (إلى)</label>
               <input type="number" className={inputCls} placeholder="∞" value={f.costMax} onChange={(e) => patch({ costMax: e.target.value })} />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">نطاق المستفيدين (من)</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">نطاق المستفيدين (من)</label>
               <input type="number" className={inputCls} placeholder="0" value={f.benMin} onChange={(e) => patch({ benMin: e.target.value })} />
             </div>
             <div>
-              <label className="block text-xs font-medium text-slate-500 mb-1.5">نطاق المستفيدين (إلى)</label>
+              <label className="block text-xs font-medium text-[#a1a1a1] mb-1.5">نطاق المستفيدين (إلى)</label>
               <input type="number" className={inputCls} placeholder="∞" value={f.benMax} onChange={(e) => patch({ benMax: e.target.value })} />
             </div>
           </div>
@@ -308,13 +308,13 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
               <button
                 key={c.key}
                 onClick={() => clearChip(c.key)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-full bg-[rgba(8,66,160,0.1)] text-[#87a9ff] border border-[rgba(8,66,160,0.25)] hover:bg-[rgba(8,66,160,0.15)] transition"
               >
                 {c.label}
                 <X className="w-3.5 h-3.5" />
               </button>
             ))}
-            <button onClick={resetFilters} className="text-xs font-medium text-slate-500 underline hover:text-slate-700">
+            <button onClick={resetFilters} className="text-xs font-medium text-[#a1a1a1] underline hover:text-[#d4d4d4]">
               مسح الكل
             </button>
           </div>
@@ -325,7 +325,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
                 <SortableTh label="الكود" sortKey="id" active={f.sortKey === 'id'} dir={f.sortDir} onSort={toggleSort} />
                 <SortableTh label="اسم المشروع" sortKey="name" active={f.sortKey === 'name'} dir={f.sortDir} onSort={toggleSort} />
                 <SortableTh label="القطاع" sortKey="sector" active={f.sortKey === 'sector'} dir={f.sortDir} onSort={toggleSort} />
@@ -342,31 +342,31 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
                 <tr
                   key={p.id}
                   onClick={() => setDetail(p)}
-                  className="border-b border-slate-100 hover:bg-emerald-50/40 transition-colors cursor-pointer"
+                  className="border-b border-[#333333] hover:bg-[rgba(8,66,160,0.08)] transition-colors cursor-pointer"
                 >
-                  <td className="px-4 py-3 text-xs font-mono font-bold text-slate-700 whitespace-nowrap">{p.id}</td>
-                  <td className="px-4 py-3 text-sm font-medium text-slate-800 max-w-xs">{p.name}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{p.sector}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600 whitespace-nowrap">{p.district}</td>
+                  <td className="px-4 py-3 text-xs font-mono font-bold text-[#d4d4d4] whitespace-nowrap">{p.id}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4] max-w-xs">{p.name}</td>
+                  <td className="px-4 py-3 text-xs text-[#a1a1a1]">{p.sector}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1] whitespace-nowrap">{p.district}</td>
                   <td className="px-4 py-3"><Badge variant={statusVariant(p.status)}>{p.status}</Badge></td>
                   <td className="px-4 py-3"><Badge variant={priorityVariant(p.priority)}>{p.priority}</Badge></td>
                   <td className="px-4 py-3"><ProgressBar value={p.progress} /></td>
-                  <td className="px-4 py-3 text-sm font-bold text-slate-700 tabular-nums whitespace-nowrap">{formatCurrency(p.cost)}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600 tabular-nums whitespace-nowrap">{formatNum(p.beneficiaries)}</td>
+                  <td className="px-4 py-3 text-sm font-bold text-[#d4d4d4] tabular-nums whitespace-nowrap">{formatCurrency(p.cost)}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1] tabular-nums whitespace-nowrap">{formatNum(p.beneficiaries)}</td>
                 </tr>
               ))}
               {pageItems.length === 0 && (
                 <tr>
-                  <td colSpan={9} className="px-4 py-12 text-center text-slate-500">لا توجد نتائج مطابقة</td>
+                  <td colSpan={9} className="px-4 py-12 text-center text-[#a1a1a1]">لا توجد نتائج مطابقة</td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
         {pageCount > 1 && (
-          <div className="flex items-center justify-center gap-2 p-4 border-t border-slate-100">
+          <div className="flex items-center justify-center gap-2 p-4 border-t border-[#333333]">
             <Button variant="outline" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1}>السابق</Button>
-            <span className="text-sm text-slate-500 tabular-nums">{safePage} من {pageCount}</span>
+            <span className="text-sm text-[#a1a1a1] tabular-nums">{safePage} من {pageCount}</span>
             <Button variant="outline" onClick={() => setPage((p) => Math.min(pageCount, p + 1))} disabled={safePage === pageCount}>التالي</Button>
           </div>
         )}
@@ -389,24 +389,24 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
             <option value="priority-asc">الأولوية</option>
             <option value="status-asc">الحالة</option>
           </select>
-          <span className="text-xs text-slate-400 tabular-nums">{filtered.length} مشروع</span>
+          <span className="text-xs text-[#71717a] tabular-nums">{filtered.length} مشروع</span>
         </div>
         {pageItems.map((p) => (
           <MobileProjectCard key={p.id} project={p} onClick={() => setDetail(p)} />
         ))}
         {pageItems.length === 0 && (
-          <div className="text-center py-12 text-slate-500 text-sm">لا توجد نتائج مطابقة</div>
+          <div className="text-center py-12 text-[#a1a1a1] text-sm">لا توجد نتائج مطابقة</div>
         )}
         {pageCount > 1 && (
           <div className="flex items-center justify-center gap-2 py-4">
             <Button variant="outline" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1}>السابق</Button>
-            <span className="text-sm text-slate-500 tabular-nums">{safePage} من {pageCount}</span>
+            <span className="text-sm text-[#a1a1a1] tabular-nums">{safePage} من {pageCount}</span>
             <Button variant="outline" onClick={() => setPage((p) => Math.min(pageCount, p + 1))} disabled={safePage === pageCount}>التالي</Button>
           </div>
         )}
       </div>
 
-      <div className="flex justify-between items-center text-sm text-slate-500">
+      <div className="flex justify-between items-center text-sm text-[#a1a1a1]">
         <span>عرض {formatNum(filtered.length)} من {formatNum(projects.length)} مشروع</span>
         <span className="font-bold tabular-nums">إجمالي التكلفة المفلترة: ${formatNum(totalCost)}</span>
       </div>
@@ -428,37 +428,37 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
               <Info label="المستفيدون" value={`${formatNum(detail.beneficiaries)} نسمة`} />
             </div>
             <div>
-              <p className="text-sm font-semibold text-slate-700 mb-1">نسبة الإنجاز</p>
+              <p className="text-sm font-semibold text-[#d4d4d4] mb-1">نسبة الإنجاز</p>
               <ProgressBar value={detail.progress} />
             </div>
             {detail.components && (
               <div>
-                <p className="text-sm font-semibold text-slate-700 mb-1">مكونات المشروع</p>
-                <p className="text-sm text-slate-600 whitespace-pre-line leading-relaxed bg-slate-50 rounded-xl p-3">{detail.components}</p>
+                <p className="text-sm font-semibold text-[#d4d4d4] mb-1">مكونات المشروع</p>
+                <p className="text-sm text-[#a1a1a1] whitespace-pre-line leading-relaxed bg-[#2a2a2a] rounded-xl p-3">{detail.components}</p>
               </div>
             )}
             {detail.notes && (
               <div>
-                <p className="text-sm font-semibold text-slate-700 mb-1">ملاحظات</p>
-                <p className="text-sm text-slate-600 bg-slate-50 rounded-xl p-3">{detail.notes}</p>
+                <p className="text-sm font-semibold text-[#d4d4d4] mb-1">ملاحظات</p>
+                <p className="text-sm text-[#a1a1a1] bg-[#2a2a2a] rounded-xl p-3">{detail.notes}</p>
               </div>
             )}
             {user && can('documents:view') && (
               <div>
-                <p className="text-sm font-semibold text-slate-700 mb-2">وثائق المشروع</p>
+                <p className="text-sm font-semibold text-[#d4d4d4] mb-2">وثائق المشروع</p>
                 {docLoading ? (
-                  <p className="text-xs text-slate-400">جارٍ التحميل...</p>
+                  <p className="text-xs text-[#71717a]">جارٍ التحميل...</p>
                 ) : docs.length === 0 ? (
-                  <p className="text-xs text-slate-400">لا توجد وثائق بعد.</p>
+                  <p className="text-xs text-[#71717a]">لا توجد وثائق بعد.</p>
                 ) : (
                   <ul className="space-y-2">
                     {docs.map((d) => (
-                      <li key={d.id} className="flex items-center justify-between gap-2 bg-slate-50 rounded-xl p-2">
-                        <a href={fileUrl(d.file_name)} target="_blank" rel="noreferrer" className="text-sm text-emerald-700 hover:underline flex items-center gap-1 min-w-0">
+                      <li key={d.id} className="flex items-center justify-between gap-2 bg-[#2a2a2a] rounded-xl p-2">
+                        <a href={fileUrl(d.file_name)} target="_blank" rel="noreferrer" className="text-sm text-[#87a9ff] hover:underline flex items-center gap-1 min-w-0">
                           <FileText className="w-4 h-4 shrink-0" />
                           <span className="truncate">{d.original_name}</span>
                         </a>
-                        <button onClick={() => removeDoc(d.id)} className="p-1 rounded-lg hover:bg-red-50 text-red-600" title="حذف">
+                        <button onClick={() => removeDoc(d.id)} className="p-1 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab]" title="حذف">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </li>
@@ -468,7 +468,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
                 <div className="flex gap-2 items-center mt-3">
                   <input
                     type="file"
-                    className="text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-emerald-50 file:text-emerald-700"
+                    className="text-xs text-[#a1a1a1] file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[rgba(8,66,160,0.1)] file:text-[#87a9ff]"
                     onChange={(e) => setDocFile(e.target.files?.[0] ?? null)}
                   />
                   <Button variant="outline" onClick={uploadDoc} disabled={!docFile}>
@@ -501,7 +501,7 @@ const SortableTh = ({
     <button
       type="button"
       onClick={() => onSort(sortKey)}
-      className={`inline-flex items-center gap-1 transition-colors ${active ? 'text-emerald-700' : 'text-slate-600 hover:text-slate-800'}`}
+      className={`inline-flex items-center gap-1 transition-colors ${active ? 'text-[#87a9ff]' : 'text-[#a1a1a1] hover:text-[#d4d4d4]'}`}
     >
       {label}
       <span className="text-[10px] leading-none">{active ? (dir === 'asc' ? '▲' : '▼') : '⇅'}</span>
@@ -510,11 +510,11 @@ const SortableTh = ({
 );
 
 const Info = ({ icon: Icon, label, value }: { icon?: React.ComponentType<{ className?: string }>; label: string; value: string }) => (
-  <div className="bg-slate-50 rounded-xl p-3">
-    <p className="text-xs text-slate-400 mb-1 flex items-center gap-1">
+  <div className="bg-[#2a2a2a] rounded-xl p-3">
+    <p className="text-xs text-[#71717a] mb-1 flex items-center gap-1">
       {Icon && <Icon className="w-3.5 h-3.5" />}
       {label}
     </p>
-    <p className="text-sm font-bold text-slate-700">{value}</p>
+    <p className="text-sm font-bold text-[#d4d4d4]">{value}</p>
   </div>
 );

@@ -27,8 +27,8 @@ export const RolesView = () => {
   if (!can('roles:manage')) {
     return (
       <div className="space-y-6">
-        <h2 className="text-2xl font-bold text-slate-800">الأدوار والصلاحيات</h2>
-        <Card className="p-8 text-center text-slate-500">ليس لديك صلاحية للوصول إلى تعريف الأدوار.</Card>
+        <h2 className="text-2xl font-bold text-[#d4d4d4]">الأدوار والصلاحيات</h2>
+        <Card className="p-8 text-center text-[#a1a1a1]">ليس لديك صلاحية للوصول إلى تعريف الأدوار.</Card>
       </div>
     );
   }
@@ -84,8 +84,8 @@ export const RolesView = () => {
     <div className="space-y-6 animate-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">الأدوار والصلاحيات</h2>
-          <p className="text-sm text-slate-500 mt-1">عرّف أدوارًا بصلاحيات مرنة قابلة للتعديل.</p>
+          <h2 className="text-2xl font-bold text-[#d4d4d4]">الأدوار والصلاحيات</h2>
+          <p className="text-sm text-[#a1a1a1] mt-1">عرّف أدوارًا بصلاحيات مرنة قابلة للتعديل.</p>
         </div>
         <Button icon={Plus} onClick={openCreate}>دور جديد</Button>
       </div>
@@ -94,20 +94,20 @@ export const RolesView = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
-                <th className="px-4 py-3 font-semibold text-slate-600">الدور</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الوصف</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">عدد الصلاحيات</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">النوع</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">إجراءات</th>
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الدور</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الوصف</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">عدد الصلاحيات</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">النوع</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {roles.map((r) => (
-                <tr key={r.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                  <td className="px-4 py-3 text-sm font-medium text-slate-800">{r.name}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">{r.description}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">
+                <tr key={r.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
+                  <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4]">{r.name}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{r.description}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">
                     {r.permissions.includes('*') ? 'كل الصلاحيات' : r.permissions.length}
                   </td>
                   <td className="px-4 py-3">
@@ -115,10 +115,10 @@ export const RolesView = () => {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-1">
-                      <button onClick={() => openEdit(r)} className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600" title="تعديل">
+                      <button onClick={() => openEdit(r)} className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]" title="تعديل">
                         <Pencil className="w-4 h-4" />
                       </button>
-                      <button onClick={() => onDelete(r)} disabled={r.is_system} className="p-2 rounded-lg hover:bg-red-50 text-red-600 disabled:opacity-40 disabled:cursor-not-allowed" title="حذف">
+                      <button onClick={() => onDelete(r)} disabled={r.is_system} className="p-2 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab] disabled:opacity-40 disabled:cursor-not-allowed" title="حذف">
                         <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
@@ -126,7 +126,7 @@ export const RolesView = () => {
                 </tr>
               ))}
               {!loading && roles.length === 0 && (
-                <tr><td colSpan={5} className="px-4 py-12 text-center text-slate-500">لا توجد أدوار</td></tr>
+                <tr><td colSpan={5} className="px-4 py-12 text-center text-[#a1a1a1]">لا توجد أدوار</td></tr>
               )}
             </tbody>
           </table>
@@ -135,20 +135,20 @@ export const RolesView = () => {
 
       <Modal open={showForm} onClose={() => setShowForm(false)} title={editing ? 'تعديل دور' : 'دور جديد'} size="xl">
         <form onSubmit={submit} className="space-y-5">
-          {formErr && <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{formErr}</div>}
+          {formErr && <div className="text-sm text-[#ffb4ab] bg-[rgba(248,113,113,0.12)] border border-[rgba(255,180,171,0.25)] rounded-xl px-3 py-2">{formErr}</div>}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <Field label="اسم الدور"><input className={inputCls} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required /></Field>
             <Field label="الوصف"><input className={inputCls} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} /></Field>
           </div>
           <div>
-            <h4 className="text-sm font-semibold text-slate-700 mb-2">الصلاحيات</h4>
+            <h4 className="text-sm font-semibold text-[#d4d4d4] mb-2">الصلاحيات</h4>
             <div className="space-y-4">
               {PERMISSION_GROUPS.map((grp) => (
-                <div key={grp.group} className="border border-slate-200 rounded-xl p-3">
-                  <p className="text-xs font-bold text-slate-500 mb-2">{grp.group}</p>
+                <div key={grp.group} className="border border-[#3e3e3e] rounded-xl p-3">
+                  <p className="text-xs font-bold text-[#a1a1a1] mb-2">{grp.group}</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     {grp.items.map((p) => (
-                      <label key={p.key} className="flex items-center gap-2 text-sm text-slate-700 cursor-pointer">
+                      <label key={p.key} className="flex items-center gap-2 text-sm text-[#d4d4d4] cursor-pointer">
                         <input type="checkbox" checked={form.permissions.includes(p.key)} onChange={() => togglePerm(p.key)} className="accent-emerald-600 w-4 h-4" />
                         {p.label}
                       </label>

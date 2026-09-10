@@ -139,19 +139,19 @@ const ActionButtons = ({ content, timestamp }: { content: string; timestamp: num
   };
 
   return (
-    <div className="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-slate-100">
+    <div className="flex items-center gap-1.5 mt-3 pt-2.5 border-t border-[#333333]">
       <button
         type="button"
         onClick={handleCopy}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-slate-50 hover:bg-emerald-50 text-slate-500 hover:text-emerald-700 border border-slate-100 hover:border-emerald-200"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-[rgba(8,66,160,0.1)] text-[#a1a1a1] hover:text-[#87a9ff] border border-[#333333] hover:border-[rgba(8,66,160,0.25)]"
       >
-        {copied ? <Check className="w-3.5 h-3.5 text-emerald-500" /> : <Copy className="w-3.5 h-3.5" />}
+        {copied ? <Check className="w-3.5 h-3.5 text-[#87a9ff]" /> : <Copy className="w-3.5 h-3.5" />}
         {copied ? 'تم النسخ' : 'نسخ'}
       </button>
       <button
         type="button"
         onClick={() => exportToWord(content, timestamp)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-slate-50 hover:bg-blue-50 text-slate-500 hover:text-blue-700 border border-slate-100 hover:border-blue-200"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-blue-50 text-[#a1a1a1] hover:text-[#60a5fa] border border-[#333333] hover:border-blue-200"
       >
         <FileText className="w-3.5 h-3.5" />
         حفظ كـ Word
@@ -159,7 +159,7 @@ const ActionButtons = ({ content, timestamp }: { content: string; timestamp: num
       <button
         type="button"
         onClick={() => exportToMarkdown(content, timestamp)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-slate-50 hover:bg-purple-50 text-slate-500 hover:text-purple-700 border border-slate-100 hover:border-purple-200"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-[rgba(192,132,252,0.12)] text-[#a1a1a1] hover:text-[#c084fc] border border-[#333333] hover:border-[rgba(192,132,252,0.25)]"
       >
         <Download className="w-3.5 h-3.5" />
         حفظ كـ Markdown
@@ -224,17 +224,17 @@ export const AdvisorChat = () => {
   return (
     <div className="flex flex-col h-[calc(100vh-12rem)] animate-in">
       {/* Header */}
-      <div className="rounded-2xl bg-gradient-to-l from-emerald-600 to-teal-600 text-white p-6 mb-4">
+      <div className="rounded-2xl bg-gradient-to-l from-[#0a1929] to-[#0a1929] text-white p-6 mb-4">
         <div className="flex items-center gap-3 mb-2">
-          <div className="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-[#252525]/20 flex items-center justify-center">
             <Bot className="w-7 h-7" />
           </div>
           <div>
             <h2 className="text-xl font-bold">المستشار الاستراتيجي الذكي</h2>
-            <p className="text-emerald-100 text-sm">خبير في المشاريع التنموية والقطاعية لمحافظة أبين</p>
+            <p className="text-[#87a9ff] text-sm">خبير في المشاريع التنموية والقطاعية لمحافظة أبين</p>
           </div>
         </div>
-        <p className="text-emerald-50 text-xs leading-relaxed max-w-2xl">
+        <p className="text-[#a1a1a1] text-xs leading-relaxed max-w-2xl">
           يعتمد على بيانات المنصة الحية، ملفات المديريات، المنظمات المعتمدة، والأهداف الاستراتيجية لتقديم استشارات احترافية.
         </p>
       </div>
@@ -242,8 +242,8 @@ export const AdvisorChat = () => {
       {/* Messages area */}
       <div className="flex-1 overflow-y-auto space-y-4 px-1 pb-4">
         {messages.length === 0 && (
-          <div className="flex flex-col items-center justify-center h-full text-slate-400">
-            <div className="w-20 h-20 rounded-2xl bg-emerald-50 flex items-center justify-center mb-4">
+          <div className="flex flex-col items-center justify-center h-full text-[#71717a]">
+            <div className="w-20 h-20 rounded-2xl bg-[rgba(8,66,160,0.1)] flex items-center justify-center mb-4">
               <Sparkles className="w-10 h-10 text-emerald-400" />
             </div>
             <p className="text-lg font-medium mb-2">مرحباً بك في المستشار الذكي</p>
@@ -256,10 +256,10 @@ export const AdvisorChat = () => {
                   key={qa.label}
                   type="button"
                   onClick={() => send(qa.prompt)}
-                  className="flex items-center gap-2 p-3 rounded-xl bg-white border border-slate-200 hover:border-emerald-300 hover:bg-emerald-50 transition-all text-right group"
+                  className="flex items-center gap-2 p-3 rounded-xl bg-[#252525] border border-[#3e3e3e] hover:border-emerald-300 hover:bg-[rgba(8,66,160,0.1)] transition-all text-right group"
                 >
-                  <qa.icon className="w-5 h-5 text-emerald-600 group-hover:scale-110 transition-transform flex-shrink-0" />
-                  <span className="text-sm text-slate-700 group-hover:text-emerald-700">{qa.label}</span>
+                  <qa.icon className="w-5 h-5 text-[#87a9ff] group-hover:scale-110 transition-transform flex-shrink-0" />
+                  <span className="text-sm text-[#d4d4d4] group-hover:text-[#87a9ff]">{qa.label}</span>
                 </button>
               ))}
             </div>
@@ -274,14 +274,14 @@ export const AdvisorChat = () => {
             <div
               className={`max-w-[85%] rounded-2xl px-4 py-3 ${
                 msg.role === 'user'
-                  ? 'bg-emerald-600 text-white rounded-bl-sm'
-                  : 'bg-white border border-slate-200 text-slate-800 rounded-br-sm shadow-sm'
+                  ? 'bg-[#0842A0] text-white rounded-bl-sm'
+                  : 'bg-[#252525] border border-[#3e3e3e] text-[#d4d4d4] rounded-br-sm'
               }`}
             >
               {msg.role === 'assistant' && (
-                <div className="flex items-center gap-1.5 mb-2 pb-2 border-b border-slate-100">
-                  <Bot className="w-4 h-4 text-emerald-600" />
-                  <span className="text-xs font-semibold text-emerald-700">المستشار الاستراتيجي</span>
+                <div className="flex items-center gap-1.5 mb-2 pb-2 border-b border-[#333333]">
+                  <Bot className="w-4 h-4 text-[#87a9ff]" />
+                  <span className="text-xs font-semibold text-[#87a9ff]">المستشار الاستراتيجي</span>
                 </div>
               )}
               {msg.role === 'user' ? (
@@ -289,7 +289,7 @@ export const AdvisorChat = () => {
               ) : (
                 <MarkdownRenderer content={msg.content} />
               )}
-              <div className={`text-xs mt-2 ${msg.role === 'user' ? 'text-emerald-200' : 'text-slate-400'}`}>
+              <div className={`text-xs mt-2 ${msg.role === 'user' ? 'text-emerald-200' : 'text-[#71717a]'}`}>
                 {formatTime(msg.timestamp)}
               </div>
               {msg.role === 'assistant' && <ActionButtons content={msg.content} timestamp={msg.timestamp} />}
@@ -299,10 +299,10 @@ export const AdvisorChat = () => {
 
         {loading && (
           <div className="flex justify-start">
-            <div className="bg-white border border-slate-200 rounded-2xl rounded-br-sm px-4 py-3 shadow-sm">
+            <div className="bg-[#252525] border border-[#3e3e3e] rounded-2xl rounded-br-sm px-4 py-3">
               <div className="flex items-center gap-2">
-                <Bot className="w-4 h-4 text-emerald-600" />
-                <span className="text-xs font-semibold text-emerald-700">المستشار الاستراتيجي</span>
+                <Bot className="w-4 h-4 text-[#87a9ff]" />
+                <span className="text-xs font-semibold text-[#87a9ff]">المستشار الاستراتيجي</span>
               </div>
               <div className="flex items-center gap-1.5 mt-2">
                 <div className="w-2 h-2 bg-emerald-400 rounded-full animate-bounce [animation-delay:0ms]" />
@@ -317,7 +317,7 @@ export const AdvisorChat = () => {
       </div>
 
       {/* Input area */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-3 shadow-sm">
+      <div className="bg-[#252525] border border-[#3e3e3e] rounded-2xl p-3">
         <div className="flex items-end gap-2">
           <textarea
             ref={inputRef}
@@ -326,14 +326,14 @@ export const AdvisorChat = () => {
             onKeyDown={handleKeyDown}
             placeholder="اكتب سؤالك هنا..."
             rows={1}
-            className="flex-1 resize-none rounded-xl border border-slate-200 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 placeholder:text-slate-400"
+            className="flex-1 resize-none rounded-xl border border-[#3e3e3e] px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#0842A0] focus:border-emerald-500 placeholder:text-[#71717a]"
             style={{ minHeight: '42px', maxHeight: '120px' }}
           />
           <button
             type="button"
             onClick={() => send()}
             disabled={!input.trim() || loading}
-            className="flex-shrink-0 w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#0842A0] hover:bg-[#0a52b5] text-white flex items-center justify-center transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
           </button>
@@ -341,14 +341,14 @@ export const AdvisorChat = () => {
             <button
               type="button"
               onClick={clearChat}
-              className="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition-colors text-xs font-medium"
+              className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#2a2a2a] hover:bg-[#3c3c3c] text-[#a1a1a1] flex items-center justify-center transition-colors text-xs font-medium"
               title="مسح المحادثة"
             >
               جديد
             </button>
           )}
         </div>
-        <p className="text-xs text-slate-400 mt-2 px-1">
+        <p className="text-xs text-[#71717a] mt-2 px-1">
           المستشار يعتمد على بيانات المنصة ويعمل بالذكاء الاصطناعي. الردود قد تحتوي على أخطاء — تحقق من المعلومات الحساسة.
         </p>
       </div>

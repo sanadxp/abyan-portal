@@ -138,8 +138,8 @@ export const UsersView = () => {
     <div className="space-y-6 animate-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">إدارة المستخدمين والصلاحيات</h2>
-          <p className="text-sm text-slate-500 mt-1">إضافة مستخدمين بأدوار مرنة ونطاق صلاحيات (مديرية/قطاع).</p>
+          <h2 className="text-2xl font-bold text-[#d4d4d4]">إدارة المستخدمين والصلاحيات</h2>
+          <p className="text-sm text-[#a1a1a1] mt-1">إضافة مستخدمين بأدوار مرنة ونطاق صلاحيات (مديرية/قطاع).</p>
         </div>
         <Button icon={UserPlus} onClick={openCreate}>مستخدم جديد</Button>
       </div>
@@ -147,7 +147,7 @@ export const UsersView = () => {
       {showForm && (
         <Card className="p-5">
           <form onSubmit={submitForm} className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {formErr && <div className="md:col-span-2 text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{formErr}</div>}
+            {formErr && <div className="md:col-span-2 text-sm text-[#ffb4ab] bg-[rgba(248,113,113,0.12)] border border-[rgba(255,180,171,0.25)] rounded-xl px-3 py-2">{formErr}</div>}
             <Field label="اسم المستخدم"><input className={inputCls} value={form.username} onChange={(e) => setForm({ ...form, username: e.target.value })} required disabled={!!editing} /></Field>
             <Field label="الاسم المعروض"><input className={inputCls} value={form.displayName} onChange={(e) => setForm({ ...form, displayName: e.target.value })} /></Field>
             <Field label={editing ? 'كلمة المرور (اتركها فارغة للإبقاء)' : 'كلمة المرور'}>
@@ -159,27 +159,27 @@ export const UsersView = () => {
               </select>
             </Field>
             <div className="md:col-span-2">
-              <p className="text-sm font-medium text-slate-600 mb-1.5">نطاق الصلاحيات (مديرية)</p>
+              <p className="text-sm font-medium text-[#a1a1a1] mb-1.5">نطاق الصلاحيات (مديرية)</p>
               <div className="flex flex-wrap gap-2">
                 {SCOPE_DISTRICTS.map((d) => (
                   <button type="button" key={d} onClick={() => toggle('districts', d)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.districts.includes(d) ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.districts.includes(d) ? 'bg-[#0842A0] text-white border-emerald-600' : 'bg-[#252525] text-[#a1a1a1] border-[#3e3e3e] hover:bg-[#2a2a2a]'}`}>
                     {d}
                   </button>
                 ))}
-                {form.scope.districts.length === 0 && <span className="text-xs text-slate-400">عام (كل المديريات)</span>}
+                {form.scope.districts.length === 0 && <span className="text-xs text-[#71717a]">عام (كل المديريات)</span>}
               </div>
             </div>
             <div className="md:col-span-2">
-              <p className="text-sm font-medium text-slate-600 mb-1.5">نطاق الصلاحيات (القطاع الفرعي)</p>
-              <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-1 border border-slate-200 rounded-xl">
+              <p className="text-sm font-medium text-[#a1a1a1] mb-1.5">نطاق الصلاحيات (القطاع الفرعي)</p>
+              <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-1 border border-[#3e3e3e] rounded-xl">
                 {SECTORS.map((s) => (
                   <button type="button" key={s} onClick={() => toggle('sectors', s)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.sectors.includes(s) ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}`}>
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.sectors.includes(s) ? 'bg-[#0842A0] text-white border-emerald-600' : 'bg-[#252525] text-[#a1a1a1] border-[#3e3e3e] hover:bg-[#2a2a2a]'}`}>
                     {s}
                   </button>
                 ))}
-                {form.scope.sectors.length === 0 && <span className="text-xs text-slate-400">عام (كل القطاعات)</span>}
+                {form.scope.sectors.length === 0 && <span className="text-xs text-[#71717a]">عام (كل القطاعات)</span>}
               </div>
             </div>
             <div className="md:col-span-2 flex gap-2 justify-end">
@@ -194,44 +194,44 @@ export const UsersView = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
-                <th className="px-4 py-3 font-semibold text-slate-600">اسم المستخدم</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الاسم المعروض</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الدور</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">النطاق</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الحالة</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">إجراءات</th>
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">اسم المستخدم</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الاسم المعروض</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الدور</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">النطاق</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحالة</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {users.map((u) => (
-                <tr key={u.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                  <td className="px-4 py-3 text-sm font-medium text-slate-800">{u.username}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600">{u.display_name}</td>
+                <tr key={u.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
+                  <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4]">{u.username}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{u.display_name}</td>
                   <td className="px-4 py-3">{u.role_name ? <Badge variant="info">{u.role_name}</Badge> : <Badge>{u.role}</Badge>}</td>
-                  <td className="px-4 py-3 text-xs text-slate-500 max-w-[260px]">
+                  <td className="px-4 py-3 text-xs text-[#a1a1a1] max-w-[260px]">
                     {(!u.scope || (!u.scope.districts?.length && !u.scope.sectors?.length)) ? 'عام' :
                       <>
-                        {u.scope.districts?.map((d) => <span key={d} className="inline-block bg-slate-100 rounded px-1.5 py-0.5 ml-1 mb-1">{d}</span>)}
-                        {u.scope.sectors?.map((s) => <span key={s} className="inline-block bg-emerald-50 text-emerald-700 rounded px-1.5 py-0.5 ml-1 mb-1">{s}</span>)}
+                        {u.scope.districts?.map((d) => <span key={d} className="inline-block bg-[#2a2a2a] rounded px-1.5 py-0.5 ml-1 mb-1">{d}</span>)}
+                        {u.scope.sectors?.map((s) => <span key={s} className="inline-block bg-[rgba(8,66,160,0.1)] text-[#87a9ff] rounded px-1.5 py-0.5 ml-1 mb-1">{s}</span>)}
                       </>}
                   </td>
                   <td className="px-4 py-3">
                     <button onClick={() => toggleActive(u)} className="text-xs font-medium underline-offset-2 hover:underline">
-                      {u.active === 1 || u.active === true ? <span className="text-emerald-600">نشط</span> : <span className="text-slate-400">معطّل</span>}
+                      {u.active === 1 || u.active === true ? <span className="text-[#87a9ff]">نشط</span> : <span className="text-[#71717a]">معطّل</span>}
                     </button>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex gap-1">
-                      <button onClick={() => { setPwUser(u); setPw({ current: '', next: '' }); setPwErr(''); }} className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600" title="تغيير كلمة المرور"><KeyRound className="w-4 h-4" /></button>
-                      <button onClick={() => openEdit(u)} className="p-2 rounded-lg hover:bg-slate-50 text-slate-600" title="تعديل"><ShieldCheck className="w-4 h-4" /></button>
-                      <button onClick={() => onDelete(u)} disabled={u.id === me?.id} className="p-2 rounded-lg hover:bg-red-50 text-red-600 disabled:opacity-40 disabled:cursor-not-allowed" title="حذف"><Trash2 className="w-4 h-4" /></button>
+                      <button onClick={() => { setPwUser(u); setPw({ current: '', next: '' }); setPwErr(''); }} className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]" title="تغيير كلمة المرور"><KeyRound className="w-4 h-4" /></button>
+                      <button onClick={() => openEdit(u)} className="p-2 rounded-lg hover:bg-[#2a2a2a] text-[#a1a1a1]" title="تعديل"><ShieldCheck className="w-4 h-4" /></button>
+                      <button onClick={() => onDelete(u)} disabled={u.id === me?.id} className="p-2 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab] disabled:opacity-40 disabled:cursor-not-allowed" title="حذف"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>
               ))}
               {!loading && users.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-slate-500">لا يوجد مستخدمون</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-[#a1a1a1]">لا يوجد مستخدمون</td></tr>
               )}
             </tbody>
           </table>
@@ -244,7 +244,7 @@ export const UsersView = () => {
             <Field label="كلمة المرور الحالية"><input type="password" className={inputCls} value={pw.current} onChange={(e) => setPw({ ...pw, current: e.target.value })} /></Field>
           )}
           <Field label="كلمة المرور الجديدة"><input type="password" className={inputCls} value={pw.next} onChange={(e) => setPw({ ...pw, next: e.target.value })} required /></Field>
-          {pwErr && <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{pwErr}</div>}
+          {pwErr && <div className="text-sm text-[#ffb4ab] bg-[rgba(248,113,113,0.12)] border border-[rgba(255,180,171,0.25)] rounded-xl px-3 py-2">{pwErr}</div>}
           <Button type="submit" className="w-full">حفظ كلمة المرور</Button>
         </form>
       </Modal>

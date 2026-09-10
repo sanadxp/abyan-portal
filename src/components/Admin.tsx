@@ -201,8 +201,8 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
     <div className="space-y-6 animate-in">
       <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-slate-800">لوحة تحكم المشاريع</h2>
-          <p className="text-sm text-slate-500 mt-1">
+          <h2 className="text-2xl font-bold text-[#d4d4d4]">لوحة تحكم المشاريع</h2>
+          <p className="text-sm text-[#a1a1a1] mt-1">
             إدارة كاملة: عرض، تعديل، وإضافة المشاريع. التعديلات تُحفظ على الخادم وتتطلب تسجيل الدخول.
           </p>
         </div>
@@ -262,20 +262,20 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <Card className="p-4">
-          <p className="text-xs text-slate-500">إجمالي المشاريع</p>
-          <p className="text-xl font-bold text-slate-800 tabular-nums">{formatNum(filtered.length)}</p>
+          <p className="text-xs text-[#a1a1a1]">إجمالي المشاريع</p>
+          <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">{formatNum(filtered.length)}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-slate-500">التكلفة المفلترة</p>
-          <p className="text-xl font-bold text-slate-800 tabular-nums">${formatNum(totalCost)}</p>
+          <p className="text-xs text-[#a1a1a1]">التكلفة المفلترة</p>
+          <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">${formatNum(totalCost)}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-slate-500">المضافة يدوياً</p>
-          <p className="text-xl font-bold text-slate-800 tabular-nums">{formatNum(projects.filter((p) => p.custom).length)}</p>
+          <p className="text-xs text-[#a1a1a1]">المضافة يدوياً</p>
+          <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">{formatNum(projects.filter((p) => p.custom).length)}</p>
         </Card>
         <Card className="p-4">
-          <p className="text-xs text-slate-500">الصفحة</p>
-          <p className="text-xl font-bold text-slate-800 tabular-nums">
+          <p className="text-xs text-[#a1a1a1]">الصفحة</p>
+          <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">
             {safePage} / {pageCount}
           </p>
         </Card>
@@ -284,7 +284,7 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
       <Card className="p-5">
         <div className="flex flex-col lg:flex-row gap-4">
           <div className="relative flex-1">
-            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+            <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 text-[#71717a]" />
             <input
               className={inputCls + ' pr-10'}
               placeholder="بحث بالاسم أو الكود أو المديرية أو القطاع..."
@@ -296,7 +296,7 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
             />
           </div>
           <div className="flex gap-2 flex-wrap items-center">
-            <Filter className="w-4 h-4 text-slate-400" />
+            <Filter className="w-4 h-4 text-[#71717a]" />
             <select className={inputCls + ' w-auto'} value={statusFilter} onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}>
               <option value="الكل">كل الحالات</option>
               {STATUS_LIST.map((s) => (
@@ -321,25 +321,25 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
-                <th className="px-4 py-3 font-semibold text-slate-600">الكود</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">اسم المشروع</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">القطاع</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">المديرية</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الحالة</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الأولوية</th>
-                <th className="px-4 py-3 font-semibold text-slate-600 w-40">الإنجاز</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">التكلفة</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">إجراءات</th>
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الكود</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">اسم المشروع</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">القطاع</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المديرية</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحالة</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الأولوية</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1] w-40">الإنجاز</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">التكلفة</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {pageItems.map((p) => (
-                <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
-                  <td className="px-4 py-3 text-xs font-mono font-bold text-slate-700 whitespace-nowrap">{p.id}</td>
-                  <td className="px-4 py-3 text-sm font-medium text-slate-800 max-w-xs">{p.name}</td>
-                  <td className="px-4 py-3 text-xs text-slate-600">{p.sector}</td>
-                  <td className="px-4 py-3 text-sm text-slate-600 whitespace-nowrap">{p.district}</td>
+                <tr key={p.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
+                  <td className="px-4 py-3 text-xs font-mono font-bold text-[#d4d4d4] whitespace-nowrap">{p.id}</td>
+                  <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4] max-w-xs">{p.name}</td>
+                  <td className="px-4 py-3 text-xs text-[#a1a1a1]">{p.sector}</td>
+                  <td className="px-4 py-3 text-sm text-[#a1a1a1] whitespace-nowrap">{p.district}</td>
                   <td className="px-4 py-3">
                     <Badge variant={statusVariant(p.status)}>{p.status}</Badge>
                   </td>
@@ -349,13 +349,13 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
                   <td className="px-4 py-3">
                     <ProgressBar value={p.progress} />
                   </td>
-                  <td className="px-4 py-3 text-sm font-bold text-slate-700 tabular-nums whitespace-nowrap">{formatCurrency(p.cost)}</td>
+                  <td className="px-4 py-3 text-sm font-bold text-[#d4d4d4] tabular-nums whitespace-nowrap">{formatCurrency(p.cost)}</td>
                   <td className="px-4 py-3">
                     <div className="flex gap-1">
-                      <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600" title="تعديل">
+                      <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]" title="تعديل">
                         <Pencil className="w-4 h-4" />
                       </button>
-                       <button onClick={() => onDelete(p)} disabled={!canDeleteP} className="p-2 rounded-lg hover:bg-red-50 text-red-600 disabled:opacity-40 disabled:cursor-not-allowed" title="حذف">
+                       <button onClick={() => onDelete(p)} disabled={!canDeleteP} className="p-2 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab] disabled:opacity-40 disabled:cursor-not-allowed" title="حذف">
                          <Trash2 className="w-4 h-4" />
                        </button>
                     </div>
@@ -364,7 +364,7 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
               ))}
               {pageItems.length === 0 && (
                 <tr>
-                  <td colSpan={9} className="px-4 py-12 text-center text-slate-500">
+                  <td colSpan={9} className="px-4 py-12 text-center text-[#a1a1a1]">
                     لا توجد مشاريع مطابقة
                   </td>
                 </tr>
@@ -373,11 +373,11 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
           </table>
         </div>
         {pageCount > 1 && (
-          <div className="flex items-center justify-center gap-2 p-4 border-t border-slate-100">
+          <div className="flex items-center justify-center gap-2 p-4 border-t border-[#333333]">
             <Button variant="outline" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={safePage === 1}>
               السابق
             </Button>
-            <span className="text-sm text-slate-500 tabular-nums">
+            <span className="text-sm text-[#a1a1a1] tabular-nums">
               {safePage} من {pageCount}
             </span>
             <Button variant="outline" onClick={() => setPage((p) => Math.min(pageCount, p + 1))} disabled={safePage === pageCount}>
@@ -391,7 +391,7 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
 
       <Modal open={importOpen} onClose={() => setImportOpen(false)} title="استيراد المشاريع من Excel" size="lg">
         <div className="space-y-4">
-          <p className="text-sm text-slate-500">
+          <p className="text-sm text-[#a1a1a1]">
             استخدم نفس أعمدة ملف التصدير (بدون عمود «الكود»). تشتق المنصة القطاع الاستراتيجي من عمود «القطاع» (الفرعي) وتولّد كودًا متسلسلًا لكل قطاع مثل <span className="font-mono">FSL-001</span>.
             الصفوف التي بها اسم فارغ أو حالة/أولوية غير صالحة تُتخطّى ويُبلَّغ عنها.
           </p>
@@ -404,12 +404,12 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
             <input
               type="file"
               accept=".xlsx"
-              className="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-medium hover:file:bg-emerald-100"
+              className="block w-full text-sm text-[#a1a1a1] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[rgba(8,66,160,0.1)] file:text-[#87a9ff] file:font-medium hover:file:bg-[rgba(8,66,160,0.15)]"
               onChange={(e) => setImportFile(e.target.files?.[0] ?? null)}
             />
           </Field>
           {importResult && (
-            <div className={`text-sm rounded-xl p-3 ${importResult.skipped ? 'bg-amber-50 text-amber-700' : 'bg-emerald-50 text-emerald-700'}`}>
+            <div className={`text-sm rounded-xl p-3 ${importResult.skipped ? 'bg-[rgba(251,191,36,0.12)] text-[#fbbf24]' : 'bg-[rgba(8,66,160,0.1)] text-[#87a9ff]'}`}>
               <p>تم استيراد <b>{importResult.inserted}</b> مشروعًا.</p>
               {importResult.skipped > 0 && (
                 <>
@@ -543,8 +543,8 @@ export const PublicationsManagerView = () => {
     <div className="space-y-4 animate-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">إدارة الإصدارات</h2>
-          <p className="text-sm text-slate-500 mt-1">رفع وتسجيل الإصدارات الرسمية وتعديل بياناتها أو حذفها.</p>
+          <h2 className="text-xl font-bold text-[#d4d4d4]">إدارة الإصدارات</h2>
+          <p className="text-sm text-[#a1a1a1] mt-1">رفع وتسجيل الإصدارات الرسمية وتعديل بياناتها أو حذفها.</p>
         </div>
         <Button icon={FilePlus} onClick={openAdd}>
           إضافة إصدار
@@ -555,43 +555,43 @@ export const PublicationsManagerView = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
-                <th className="px-4 py-3 font-semibold text-slate-600">الملف</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">العنوان</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">التصنيف</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">التاريخ</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">الحجم</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">إجراءات</th>
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الملف</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">العنوان</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">التصنيف</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">التاريخ</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحجم</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {items.map((p) => {
                 const Icon = pubIcon(p.mimeType);
                 return (
-                  <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
+                  <tr key={p.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
                     <td className="px-4 py-3">
-                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600">
+                      <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-[rgba(8,66,160,0.1)] text-[#87a9ff]">
                         <Icon className="w-4 h-4" />
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm font-medium text-slate-800 max-w-xs">{p.title}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{p.category || '—'}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">{formatDate(p.uploadedAt)}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">{formatBytes(p.sizeBytes)}</td>
+                    <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4] max-w-xs">{p.title}</td>
+                    <td className="px-4 py-3 text-xs text-[#a1a1a1]">{p.category || '—'}</td>
+                    <td className="px-4 py-3 text-xs text-[#a1a1a1] whitespace-nowrap">{formatDate(p.uploadedAt)}</td>
+                    <td className="px-4 py-3 text-xs text-[#a1a1a1] whitespace-nowrap">{formatBytes(p.sizeBytes)}</td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1">
                         <a
                           href={fileUrl(p.id, false)}
                           download
-                          className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600"
+                          className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]"
                           title="تنزيل"
                         >
                           <Download className="w-4 h-4" />
                         </a>
-                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600" title="تعديل">
+                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]" title="تعديل">
                           <Pencil className="w-4 h-4" />
                         </button>
-                        <button onClick={() => onDelete(p)} className="p-2 rounded-lg hover:bg-red-50 text-red-600" title="حذف">
+                        <button onClick={() => onDelete(p)} className="p-2 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab]" title="حذف">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -601,7 +601,7 @@ export const PublicationsManagerView = () => {
               })}
               {ready && items.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-12 text-center text-[#a1a1a1]">
                     لا توجد إصدارات بعد.
                   </td>
                 </tr>
@@ -636,10 +636,10 @@ export const PublicationsManagerView = () => {
             <input
               type="file"
               accept={ACCEPT}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-medium hover:file:bg-emerald-100"
+              className="block w-full text-sm text-[#a1a1a1] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[rgba(8,66,160,0.1)] file:text-[#87a9ff] file:font-medium hover:file:bg-[rgba(8,66,160,0.15)]"
               onChange={(e) => setFile(e.target.files?.[0] ?? null)}
             />
-            {editing && <p className="text-xs text-slate-400 mt-1">اتركه فارغاً للإبقاء على الملف الحالي.</p>}
+            {editing && <p className="text-xs text-[#71717a] mt-1">اتركه فارغاً للإبقاء على الملف الحالي.</p>}
           </Field>
           <div className="flex justify-end gap-2 pt-2">
             <Button variant="outline" onClick={() => setFormOpen(false)}>
@@ -656,9 +656,9 @@ export const PublicationsManagerView = () => {
 };
 
 const NEWS_ACCENTS = [
-  { label: 'أخضر', value: 'bg-emerald-100 text-emerald-700' },
-  { label: 'سماوي', value: 'bg-cyan-100 text-cyan-700' },
-  { label: 'كهرماني', value: 'bg-amber-100 text-amber-700' },
+  { label: 'أخضر', value: 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' },
+  { label: 'سماوي', value: 'bg-[rgba(103,232,249,0.15)] text-[#67e8f9]' },
+  { label: 'كهرماني', value: 'bg-[rgba(251,191,36,0.15)] text-[#fbbf24]' },
   { label: 'وردي', value: 'bg-rose-100 text-rose-700' },
   { label: 'نيلي', value: 'bg-indigo-100 text-indigo-700' },
 ];
@@ -768,8 +768,8 @@ export const NewsManagerView = () => {
     <div className="space-y-4 animate-in">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-bold text-slate-800">إدارة المستجدات</h2>
-          <p className="text-sm text-slate-500 mt-1">إضافة وتعديل وحذف الأخبار التي تظهر في الصفحة الرئيسية.</p>
+          <h2 className="text-xl font-bold text-[#d4d4d4]">إدارة المستجدات</h2>
+          <p className="text-sm text-[#a1a1a1] mt-1">إضافة وتعديل وحذف الأخبار التي تظهر في الصفحة الرئيسية.</p>
         </div>
         <Button icon={Plus} onClick={openAdd}>
           إضافة خبر
@@ -780,37 +780,37 @@ export const NewsManagerView = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
-              <tr className="bg-slate-50 border-b border-slate-200 text-xs">
-                <th className="px-4 py-3 font-semibold text-slate-600">الوسيط</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">العنوان</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">التصنيف</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">التاريخ</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">مثبّت</th>
-                <th className="px-4 py-3 font-semibold text-slate-600">إجراءات</th>
+              <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الوسيط</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">العنوان</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">التصنيف</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">التاريخ</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">مثبّت</th>
+                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {items.map((p) => {
                 const Icon = newsMediaIcon(p);
                 return (
-                  <tr key={p.id} className="border-b border-slate-100 hover:bg-slate-50/50 transition-colors">
+                  <tr key={p.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
                     <td className="px-4 py-3">
                       <span className={`inline-flex items-center justify-center w-9 h-9 rounded-lg ${p.accent}`}>
                         <Icon className="w-4 h-4" />
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm font-medium text-slate-800 max-w-xs">{p.title}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">{p.category || '—'}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600 whitespace-nowrap">{p.date}</td>
-                    <td className="px-4 py-3 text-xs text-slate-600">
-                      {p.pinned ? <span className="text-amber-600 font-semibold">نعم</span> : '—'}
+                    <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4] max-w-xs">{p.title}</td>
+                    <td className="px-4 py-3 text-xs text-[#a1a1a1]">{p.category || '—'}</td>
+                    <td className="px-4 py-3 text-xs text-[#a1a1a1] whitespace-nowrap">{p.date}</td>
+                    <td className="px-4 py-3 text-xs text-[#a1a1a1]">
+                      {p.pinned ? <span className="text-[#fbbf24] font-semibold">نعم</span> : '—'}
                     </td>
                     <td className="px-4 py-3">
                       <div className="flex gap-1">
-                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-emerald-50 text-emerald-600" title="تعديل">
+                        <button onClick={() => openEdit(p)} className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]" title="تعديل">
                           <Pencil className="w-4 h-4" />
                         </button>
-                        <button onClick={() => onDelete(p)} className="p-2 rounded-lg hover:bg-red-50 text-red-600" title="حذف">
+                        <button onClick={() => onDelete(p)} className="p-2 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab]" title="حذف">
                           <Trash2 className="w-4 h-4" />
                         </button>
                       </div>
@@ -820,7 +820,7 @@ export const NewsManagerView = () => {
               })}
               {ready && items.length === 0 && (
                 <tr>
-                  <td colSpan={6} className="px-4 py-12 text-center text-slate-500">
+                  <td colSpan={6} className="px-4 py-12 text-center text-[#a1a1a1]">
                     لا توجد مستجدات بعد.
                   </td>
                 </tr>
@@ -858,7 +858,7 @@ export const NewsManagerView = () => {
               ))}
             </select>
           </Field>
-          <label className="flex items-center gap-2 text-sm text-slate-700">
+          <label className="flex items-center gap-2 text-sm text-[#d4d4d4]">
             <input type="checkbox" checked={pinned} onChange={(e) => setPinned(e.target.checked)} />
             تثبيت الخبر في الأعلى
           </label>
@@ -866,16 +866,16 @@ export const NewsManagerView = () => {
             <input
               type="file"
               accept={NEWS_ACCEPT}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-medium hover:file:bg-emerald-100"
+              className="block w-full text-sm text-[#a1a1a1] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[rgba(8,66,160,0.1)] file:text-[#87a9ff] file:font-medium hover:file:bg-[rgba(8,66,160,0.15)]"
               onChange={(e) => setImage(e.target.files?.[0] ?? null)}
             />
-            {editing && <p className="text-xs text-slate-400 mt-1">اتركه فارغاً للإبقاء على الوسيط الحالي.</p>}
+            {editing && <p className="text-xs text-[#71717a] mt-1">اتركه فارغاً للإبقاء على الوسيط الحالي.</p>}
           </Field>
           <Field label={editing ? 'استبدال الفيديو (اختياري)' : 'فيديو (اختياري)'}>
             <input
               type="file"
               accept={NEWS_ACCEPT}
-              className="block w-full text-sm text-slate-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-emerald-50 file:text-emerald-700 file:font-medium hover:file:bg-emerald-100"
+              className="block w-full text-sm text-[#a1a1a1] file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-[rgba(8,66,160,0.1)] file:text-[#87a9ff] file:font-medium hover:file:bg-[rgba(8,66,160,0.15)]"
               onChange={(e) => setVideo(e.target.files?.[0] ?? null)}
             />
           </Field>

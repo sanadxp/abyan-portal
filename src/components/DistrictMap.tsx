@@ -20,7 +20,7 @@ interface DistrictStat {
   stalled: number;
 }
 
-const COLOR_STOPS = ['#d1fae5', '#a7f3d0', '#6ee7b7', '#34d399', '#10b981', '#059669', '#047857'];
+const COLOR_STOPS = ['#1a3a2a', '#1f4d3a', '#2a6650', '#358068', '#4db6ac', '#5cc4b8', '#6dd5ca'];
 
 const ABYAN_BOUNDS: L.LatLngBoundsExpression = [
   [13.0, 45.05],
@@ -108,7 +108,7 @@ export const DistrictMapView = ({ projects, onSelectDistrict }: Props) => {
     return {
       fillColor: colorFor(cost),
       weight: isSel ? 3 : 1.5,
-      color: isSel ? '#065f46' : '#ffffff',
+      color: isSel ? '#0842A0' : '#3e3e3e',
       fillOpacity: 0.82,
     };
   };
@@ -153,18 +153,18 @@ export const DistrictMapView = ({ projects, onSelectDistrict }: Props) => {
               تعذّر تحميل طبقات الخريطة الجغرافية. يُعرض التحليل في القائمة أدناه.
             </div>
           ) : (
-            <div className="h-[50vh] lg:h-[460px] rounded-xl overflow-hidden">
+            <div className="h-[50vh] lg:h-[460px] rounded-xl overflow-hidden bg-[#1f1f1f]">
               <MapContainer center={[13.45, 45.85]} zoom={9} scrollWheelZoom={false} minZoom={8} maxZoom={13} style={{ height: '100%', width: '100%' }}>
                 <TileLayer
-                  attribution='&copy; OpenStreetMap'
-                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                  attribution='&copy; CartoDB'
+                  url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
                   bounds={ABYAN_BOUNDS}
                   noWrap
                 />
                 {geo && maskFeature && (
                   <GeoJSON
                     data={maskFeature}
-                    style={{ fillColor: '#0f172a', fillOpacity: 0.55, stroke: false, interactive: false, className: 'map-mask' }}
+                    style={{ fillColor: '#1f1f1f', fillOpacity: 0.55, stroke: false, interactive: false, className: 'map-mask' }}
                   />
                 )}
                 {geo && (
@@ -185,8 +185,8 @@ export const DistrictMapView = ({ projects, onSelectDistrict }: Props) => {
                       });
                       layer.on('mouseover', () => {
                         (layer as L.Path).setStyle({
-                          fillColor: '#047857',
-                          color: '#065f46',
+                          fillColor: '#0842A0',
+                          color: '#0842A0',
                           weight: 2,
                           fillOpacity: 0.95,
                         });

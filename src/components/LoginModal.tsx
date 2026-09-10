@@ -29,7 +29,7 @@ export const LoginModal = ({ open, onClose }: { open: boolean; onClose: () => vo
     <Modal open={open} onClose={onClose} title="تسجيل الدخول">
       <form onSubmit={submit} className="space-y-4">
         {err && (
-          <div className="text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">{err}</div>
+          <div className="text-sm text-[#ffb4ab] bg-[rgba(248,113,113,0.12)] border border-[rgba(255,180,171,0.25)] rounded-xl px-3 py-2">{err}</div>
         )}
         <Field label="اسم المستخدم">
           <input className={inputCls} value={username} onChange={(e) => setUsername(e.target.value)} autoFocus />

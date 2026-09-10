@@ -44,10 +44,10 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
 
   if (sent) {
     return (
-      <div className="flex flex-col items-center justify-center text-center py-10 text-emerald-600">
+      <div className="flex flex-col items-center justify-center text-center py-10 text-[#87a9ff]">
         <CheckCircle2 className="w-12 h-12 mb-3" />
-        <p className="text-lg font-bold text-slate-800">تم استلام {isComplaint ? 'شكواك' : 'مقترحك'} بنجاح</p>
-        <p className="text-sm text-slate-500 mt-1">شكراً لمشاركتك؛ ستتم متابعة الطلب من قبل الجهة المختصة.</p>
+        <p className="text-lg font-bold text-[#d4d4d4]">تم استلام {isComplaint ? 'شكواك' : 'مقترحك'} بنجاح</p>
+        <p className="text-sm text-[#a1a1a1] mt-1">شكراً لمشاركتك؛ ستتم متابعة الطلب من قبل الجهة المختصة.</p>
         <Button variant="outline" className="mt-4" onClick={() => setSent(false)}>
           تقديم {isComplaint ? 'شكوى' : 'مقترح'} آخر
         </Button>
@@ -80,7 +80,7 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
       <Field label={isComplaint ? 'تفاصيل الشكوى' : 'تفاصيل المقترح'}>
         <textarea rows={5} className={inputCls} value={detail} onChange={(e) => setDetail(e.target.value)} placeholder="اكتب التفاصيل هنا..." />
       </Field>
-      {err && <p className="text-sm text-red-600">{err}</p>}
+      {err && <p className="text-sm text-[#ffb4ab]">{err}</p>}
       <div className="flex justify-end">
         <Button type="submit" icon={Send} disabled={busy}>
           {busy ? 'جارٍ الإرسال...' : isComplaint ? 'إرسال الشكوى' : 'إرسال المقترح'}
@@ -108,50 +108,50 @@ export const ContactView = () => {
   return (
     <div className="space-y-6 animate-in">
       <div>
-        <h2 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-          <Mail className="w-6 h-6 text-emerald-600" />
+        <h2 className="text-2xl font-bold text-[#d4d4d4] flex items-center gap-2">
+          <Mail className="w-6 h-6 text-[#87a9ff]" />
           تواصل معنا
         </h2>
-        <p className="text-sm text-slate-500 mt-1">يسعدنا تلقي استفساراتكم وملاحظاتكم، وشكاواكم ومقترحاتكم حول بوابة أبين للتنمية.</p>
+        <p className="text-sm text-[#a1a1a1] mt-1">يسعدنا تلقي استفساراتكم وملاحظاتكم، وشكاواكم ومقترحاتكم حول بوابة أبين للتنمية.</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-1 space-y-4">
           <Card className="p-5 flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[rgba(8,66,160,0.15)] text-[#87a9ff]">
               <MapPin className="w-5 h-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-slate-700">العنوان</p>
-              <p className="text-sm text-slate-500 mt-0.5">محافظة أبين — مركز المحافظة</p>
+              <p className="text-sm font-semibold text-[#d4d4d4]">العنوان</p>
+              <p className="text-sm text-[#a1a1a1] mt-0.5">محافظة أبين — مركز المحافظة</p>
             </div>
           </Card>
           <Card className="p-5 flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[rgba(8,66,160,0.15)] text-[#87a9ff]">
               <Phone className="w-5 h-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-slate-700">الهاتف</p>
-              <p className="text-sm text-slate-500 mt-0.5" dir="ltr">+967 XXX XXX XXX</p>
+              <p className="text-sm font-semibold text-[#d4d4d4]">الهاتف</p>
+              <p className="text-sm text-[#a1a1a1] mt-0.5" dir="ltr">+967 XXX XXX XXX</p>
             </div>
           </Card>
           <Card className="p-5 flex items-start gap-3">
-            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600">
+            <span className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-[rgba(8,66,160,0.15)] text-[#87a9ff]">
               <Mail className="w-5 h-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-slate-700">البريد الإلكتروني</p>
-              <p className="text-sm text-slate-500 mt-0.5" dir="ltr">info@abyan.gov.ye</p>
+              <p className="text-sm font-semibold text-[#d4d4d4]">البريد الإلكتروني</p>
+              <p className="text-sm text-[#a1a1a1] mt-0.5" dir="ltr">info@abyan.gov.ye</p>
             </div>
           </Card>
         </div>
 
         <Card className="lg:col-span-2 p-6">
           {sent ? (
-            <div className="flex flex-col items-center justify-center text-center py-12 text-emerald-600">
+            <div className="flex flex-col items-center justify-center text-center py-12 text-[#87a9ff]">
               <CheckCircle2 className="w-14 h-14 mb-3" />
-              <p className="text-lg font-bold text-slate-800">تم إرسال رسالتك بنجاح</p>
-              <p className="text-sm text-slate-500 mt-1">شكراً لتواصلك معنا، سنرد عليك في أقرب وقت.</p>
+              <p className="text-lg font-bold text-[#d4d4d4]">تم إرسال رسالتك بنجاح</p>
+              <p className="text-sm text-[#a1a1a1] mt-1">شكراً لتواصلك معنا، سنرد عليك في أقرب وقت.</p>
               <Button variant="outline" className="mt-4" onClick={() => setSent(false)}>
                 إرسال رسالة أخرى
               </Button>
@@ -179,19 +179,19 @@ export const ContactView = () => {
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-6">
-          <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
-            <MessageSquareWarning className="w-5 h-5 text-amber-600" />
+          <h3 className="text-lg font-bold text-[#d4d4d4] flex items-center gap-2 mb-4">
+            <MessageSquareWarning className="w-5 h-5 text-[#fbbf24]" />
             تقديم شكوى
           </h3>
-          <p className="text-sm text-slate-500 mb-4">يمكنك تقديم شكوى حول أي مشروع أو خدمة دون تسجيل دخول.</p>
+          <p className="text-sm text-[#a1a1a1] mb-4">يمكنك تقديم شكوى حول أي مشروع أو خدمة دون تسجيل دخول.</p>
           <PublicForm kind="complaint" />
         </Card>
         <Card className="p-6">
-          <h3 className="text-lg font-bold text-slate-800 flex items-center gap-2 mb-4">
-            <Lightbulb className="w-5 h-5 text-emerald-600" />
+          <h3 className="text-lg font-bold text-[#d4d4d4] flex items-center gap-2 mb-4">
+            <Lightbulb className="w-5 h-5 text-[#87a9ff]" />
             مقترح مواطن
           </h3>
-          <p className="text-sm text-slate-500 mb-4">شاركنا أفكارك ومقترحاتك التطويرية للمحافظة.</p>
+          <p className="text-sm text-[#a1a1a1] mb-4">شاركنا أفكارك ومقترحاتك التطويرية للمحافظة.</p>
           <PublicForm kind="proposal" />
         </Card>
       </div>

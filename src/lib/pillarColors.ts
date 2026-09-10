@@ -1,8 +1,8 @@
 export const PILLAR_BAR: Record<string, string> = {
-  FSL: 'bg-emerald-500',
-  INFRA: 'bg-amber-500',
-  WASH: 'bg-cyan-500',
-  HUMAN: 'bg-rose-500',
-  SOCIAL: 'bg-pink-500',
-  GOV: 'bg-slate-500',
+  FSL: 'bg-[#4db6ac]',
+  INFRA: 'bg-[#fbbf24]',
+  WASH: 'bg-[#67e8f9]',
+  HUMAN: 'bg-[#f87171]',
+  SOCIAL: 'bg-[#f472b6]',
+  GOV: 'bg-[#94a3b8]',
 };

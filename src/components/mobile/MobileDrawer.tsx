@@ -115,20 +115,20 @@ export const MobileDrawer = ({
         aria-modal="true"
         aria-label="قائمة التنقل"
         tabIndex={-1}
-        className={`fixed top-0 right-0 bottom-0 z-[950] w-[min(85vw,320px)] bg-white shadow-2xl transition-transform duration-300 ease-out lg:hidden ${
+        className={`fixed top-0 right-0 bottom-0 z-[950] w-[min(85vw,320px)] bg-[#252525] transition-transform duration-300 ease-out lg:hidden ${
           open ? 'translate-x-0' : 'translate-x-full'
         }`}
         style={{ willChange: 'transform' }}
       >
-        <div className="flex items-center justify-between px-4 py-4 border-b border-slate-100">
+        <div className="flex items-center justify-between px-4 py-4 border-b border-[#333333]">
           <div className="flex items-center gap-2.5">
             <Logo size={32} className="rounded-lg" />
-            <span className="text-sm font-bold text-slate-800">أبين للتنمية</span>
+            <span className="text-sm font-bold text-[#d4d4d4]">أبين للتنمية</span>
           </div>
           <button
             type="button"
             onClick={handleClose}
-            className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-slate-100 text-slate-500 transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-[#2a2a2a] text-[#a1a1a1] transition-colors"
             aria-label="إغلاق القائمة"
           >
             <X className="w-5 h-5" />
@@ -136,16 +136,16 @@ export const MobileDrawer = ({
         </div>
 
         {user && (
-          <div className="px-4 py-3 border-b border-slate-100 bg-emerald-50/30">
+          <div className="px-4 py-3 border-b border-[#333333] bg-[rgba(8,66,160,0.08)]">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700 font-bold text-sm">
+              <div className="w-9 h-9 rounded-full bg-[rgba(8,66,160,0.15)] flex items-center justify-center text-[#87a9ff] font-bold text-sm">
                 {(user.display_name || user.username).charAt(0)}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-slate-700 truncate">
+                <p className="text-sm font-semibold text-[#d4d4d4] truncate">
                   {user.display_name || user.username}
                 </p>
-                <p className="text-xs text-emerald-600">{user.role_name}</p>
+                <p className="text-xs text-[#87a9ff]">{user.role_name}</p>
               </div>
             </div>
           </div>
@@ -167,7 +167,7 @@ export const MobileDrawer = ({
           ))}
         </nav>
 
-        <div className="absolute bottom-0 left-0 right-0 border-t border-slate-100 bg-white px-4 py-3 safe-area-bottom">
+        <div className="absolute bottom-0 left-0 right-0 border-t border-[#333333] bg-[#252525] px-4 py-3 safe-area-bottom">
           {user ? (
             <button
               type="button"
@@ -175,7 +175,7 @@ export const MobileDrawer = ({
                 onLogout?.();
                 handleClose();
               }}
-              className="w-full py-2.5 text-sm font-medium text-red-600 hover:bg-red-50 rounded-xl transition-colors"
+              className="w-full py-2.5 text-sm font-medium text-[#ffb4ab] hover:bg-[rgba(248,113,113,0.12)] rounded-xl transition-colors"
             >
               تسجيل الخروج
             </button>
@@ -186,7 +186,7 @@ export const MobileDrawer = ({
                 onLogin?.();
                 handleClose();
               }}
-              className="w-full py-2.5 text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition-colors"
+              className="w-full py-2.5 text-sm font-medium text-[#87a9ff] bg-[rgba(8,66,160,0.1)] hover:bg-[rgba(8,66,160,0.15)] rounded-xl transition-colors"
             >
               تسجيل الدخول
             </button>

@@ -13,7 +13,7 @@ export const Card = ({
 }) => (
   <div
     onClick={onClick}
-    className={`bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/60 shadow-sm hover:shadow-lg transition-all duration-300 ${className}`}
+    className={`bg-[#252525]/90 backdrop-blur-md rounded-2xl border border-[#3e3e3e]/60 hover:bg-[#2a2a2a] transition-colors duration-200 ${className}`}
   >
     {children}
   </div>
@@ -29,12 +29,12 @@ export const Badge = ({
   className?: string;
 }) => {
   const variants: Record<string, string> = {
-    default: 'bg-slate-100 text-slate-700',
-    danger: 'bg-red-100 text-red-700',
-    warning: 'bg-amber-100 text-amber-700',
-    success: 'bg-emerald-100 text-emerald-700',
-    primary: 'bg-blue-100 text-blue-700',
-    info: 'bg-cyan-100 text-cyan-700',
+    default: 'bg-[rgba(148,163,184,0.15)] text-[#a1a1a1]',
+    danger: 'bg-[rgba(248,113,113,0.15)] text-[#f87171]',
+    warning: 'bg-[rgba(251,191,36,0.15)] text-[#fbbf24]',
+    success: 'bg-[rgba(77,182,172,0.15)] text-[#4db6ac]',
+    primary: 'bg-[rgba(8,66,160,0.2)] text-[#87a9ff]',
+    info: 'bg-[rgba(103,232,249,0.15)] text-[#67e8f9]',
   };
   return (
     <span
@@ -63,13 +63,13 @@ export const Button = ({
   disabled?: boolean;
 }) => {
   const base =
-    'inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed';
+    'inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-xl transition-all duration-200 outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-[#1f1f1f] disabled:opacity-50 disabled:cursor-not-allowed';
   const variants: Record<string, string> = {
-    primary: 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-md focus:ring-emerald-500',
-    secondary: 'bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 focus:ring-slate-200',
-    outline: 'bg-transparent hover:bg-slate-50 text-slate-700 border border-slate-300 focus:ring-slate-200',
-    ghost: 'bg-transparent hover:bg-slate-100 text-slate-600',
-    danger: 'bg-red-600 hover:bg-red-700 text-white shadow-md focus:ring-red-500',
+    primary: 'bg-[#0842A0] hover:bg-[#0a52b5] text-[#e2e2e5] focus:ring-[#0842A0]',
+    secondary: 'bg-[#252525] hover:bg-[#2a2a2a] text-[#d4d4d4] border border-[#3e3e3e] focus:ring-[#3e3e3e]',
+    outline: 'bg-transparent hover:bg-[#2a2a2a] text-[#d4d4d4] border border-[#3e3e3e] focus:ring-[#3e3e3e]',
+    ghost: 'bg-transparent hover:bg-[#2a2a2a] text-[#a1a1a1]',
+    danger: 'bg-[#c62828] hover:bg-[#b71c1c] text-[#ffb4ab] focus:ring-[#f87171]',
   };
   return (
     <button type={type} onClick={onClick} disabled={disabled} className={`${base} ${variants[variant]} ${className}`}>
@@ -137,28 +137,28 @@ export const Modal = ({
         visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
-      <div className="absolute inset-0 bg-slate-900/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-[rgba(0,0,0,0.6)] backdrop-blur-sm" onClick={onClose} />
       <div
         ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-label={title}
         tabIndex={-1}
-        className={`relative w-full ${widths[size]} max-h-[90vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200 outline-none transition-all duration-200 ${
+        className={`relative w-full ${widths[size]} max-h-[90vh] overflow-y-auto bg-[#252525] rounded-2xl border border-[#3e3e3e] outline-none transition-all duration-200 ${
           visible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-2'
         }`}
       >
-        <div className="flex items-center justify-between sticky top-0 bg-white/95 backdrop-blur border-b border-slate-100 px-6 py-4 z-10">
-          <h3 className="text-lg font-bold text-slate-800">{title}</h3>
+        <div className="flex items-center justify-between sticky top-0 bg-[#252525]/95 backdrop-blur border-b border-[#3e3e3e] px-6 py-4 z-10">
+          <h3 className="text-lg font-bold text-[#d4d4d4]">{title}</h3>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-100 text-slate-500 text-xl leading-none transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#3c3c3c] text-[#a1a1a1] text-xl leading-none transition-colors"
             aria-label="إغلاق"
           >
             ×
           </button>
         </div>
-        <div className="p-6 text-[15px] leading-7">{children}</div>
+        <div className="p-6 text-[15px] leading-7 text-[#d4d4d4]">{children}</div>
       </div>
     </div>,
     document.body,
@@ -195,13 +195,13 @@ export const priorityVariant = (priority: Priority): string => {
 
 export const ProgressBar = ({ value, height = 'h-2' }: { value: number; height?: string }) => {
   const v = Math.max(0, Math.min(100, value));
-  const color = v >= 100 ? 'bg-emerald-500' : v > 0 ? 'bg-amber-500' : 'bg-slate-300';
+  const color = v >= 100 ? 'bg-[#4db6ac]' : v > 0 ? 'bg-[#fbbf24]' : 'bg-[#3c3c3c]';
   return (
     <div className="flex items-center gap-3">
-      <div className={`flex-1 bg-slate-100 rounded-full ${height} overflow-hidden`}>
+      <div className={`flex-1 bg-[#2a2a2a] rounded-full ${height} overflow-hidden`}>
         <div className={`${height} rounded-full transition-all duration-500 ${color}`} style={{ width: `${v}%` }} />
       </div>
-      <span className="text-xs font-bold text-slate-500 tabular-nums whitespace-nowrap">{v}%</span>
+      <span className="text-xs font-bold text-[#a1a1a1] tabular-nums whitespace-nowrap">{v}%</span>
     </div>
   );
 };
@@ -214,13 +214,13 @@ export const Field = ({
   children: React.ReactNode;
 }) => (
   <label className="block">
-    <span className="block text-sm font-medium text-slate-600 mb-1.5">{label}</span>
+    <span className="block text-sm font-medium text-[#a1a1a1] mb-1.5">{label}</span>
     {children}
   </label>
 );
 
 export const inputCls =
-  'w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition text-sm';
+  'w-full px-3 py-2.5 rounded-xl border border-[#3e3e3e] bg-[#252525] text-[#d4d4d4] focus:outline-none focus:ring-2 focus:ring-[#0842A0] focus:border-[#0842A0] transition text-sm';
 
 export const useDebounced = <T,>(value: T, delay = 250): T => {
   const [debounced, setDebounced] = useState(value);

@@ -61,20 +61,20 @@ export default function BriefTicker({ posts, onSelect, intervalMs = AUTOPLAY_MS 
   };
 
   return (
-    <div className="no-print bg-emerald-50/70 border-t border-emerald-100/80">
+    <div className="no-print bg-[rgba(8,66,160,0.08)] border-t border-emerald-100/80">
       <div
         role="button"
         tabIndex={0}
         onClick={() => onSelect(current)}
         onKeyDown={onKeyDown}
         aria-label="آخر المستجدات — اضغط لعرض التفاصيل"
-        className="relative h-11 flex items-center gap-3 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+        className="relative h-11 flex items-center gap-3 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#0842A0]"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         onFocusCapture={() => setPaused(true)}
         onBlurCapture={() => setPaused(false)}
       >
-        <span className="flex items-center gap-1.5 text-emerald-700 font-semibold whitespace-nowrap text-sm">
+        <span className="flex items-center gap-1.5 text-[#87a9ff] font-semibold whitespace-nowrap text-sm">
           <Newspaper className="w-4 h-4" />
           <span className="hidden sm:inline">آخر المستجدات</span>
         </span>
@@ -88,15 +88,15 @@ export default function BriefTicker({ posts, onSelect, intervalMs = AUTOPLAY_MS 
               } ${i === index ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1 pointer-events-none'}`}
             >
               <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${p.accent}`}>{p.category}</span>
-              <span className="text-xs text-slate-400 tabular-nums whitespace-nowrap">{fmt(p.date)}</span>
-              <span className="text-sm text-slate-700 truncate">{p.title}</span>
+              <span className="text-xs text-[#71717a] tabular-nums whitespace-nowrap">{fmt(p.date)}</span>
+              <span className="text-sm text-[#d4d4d4] truncate">{p.title}</span>
               <button
                 type="button"
                   onClick={(e) => {
                     e.stopPropagation();
                     onSelect(current);
                   }}
-                className="shrink-0 text-xs font-semibold text-emerald-600 inline-flex items-center gap-0.5 hover:gap-1.5 transition-all rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                className="shrink-0 text-xs font-semibold text-[#87a9ff] inline-flex items-center gap-0.5 hover:gap-1.5 transition-all rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0842A0]"
               >
                 باقي التفاصيل
                 <ArrowLeft className="w-3.5 h-3.5" />
@@ -105,12 +105,12 @@ export default function BriefTicker({ posts, onSelect, intervalMs = AUTOPLAY_MS 
           ))}
         </div>
 
-        <ArrowLeft className="w-4 h-4 text-emerald-500 shrink-0" aria-hidden />
+        <ArrowLeft className="w-4 h-4 text-[#87a9ff] shrink-0" aria-hidden />
 
         {!reduceMotion && (
           <div
             key={index}
-            className="absolute bottom-0 right-0 left-0 h-0.5 bg-emerald-500/70 origin-right"
+            className="absolute bottom-0 right-0 left-0 h-0.5 bg-[rgba(8,66,160,0.1)]0/70 origin-right"
             style={{
               animation: `tickerProgress ${intervalMs}ms linear`,
               animationPlayState: paused ? 'paused' : 'running',
