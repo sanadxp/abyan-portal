@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" font-family="'Cairo','Segoe UI',sans-serif" direction="rtl">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(232,4)">
+    <rect x="1" y="1" width="56" height="56" rx="14" fill="url(#g)"/>
+    <rect x="1" y="1" width="56" height="56" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+    <path d="M29 14c-6.1 0-10.5 4.4-10.5 10.5 0 7.7 10.5 18.4 10.5 18.4s10.5-10.7 10.5-18.4C39.5 18.4 35.1 14 29 14Z" fill="#ffffff" fill-opacity="0.96"/>
+    <circle cx="29" cy="23.4" r="5.4" fill="url(#g)"/>
+    <path d="M29 21.3c0-1.8 1.4-3 3-2.8-.1 1.9-1.6 3.3-3.3 3.3.5-.3.3-.5.3-.5Z" fill="#ffffff"/>
+  </g>
+  <text x="216" y="30" text-anchor="end" font-size="22" font-weight="700" fill="#064e3b">أبين للتنمية</text>
+  <text x="216" y="48" text-anchor="end" font-size="13" font-weight="600" fill="#047857">البوابة التفاعلية 2026</text>
+</svg>

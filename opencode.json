@@ -1,0 +1,62 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["AGENTS.md"],
+  "mcp": {
+    "playwright": {
+      "type": "local",
+      "command": ["npx", "-y", "@playwright/mcp@latest", "--browser", "chrome", "--headless"],
+      "enabled": true
+    }
+  },
+  "agent": {
+    "reviewer": {
+      "description": "Senior code reviewer for the Abyan portal — reviews code quality, security, and best practices",
+      "mode": "subagent",
+      "temperature": 0.1,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "debugger": {
+      "description": "Debug specialist for the Abyan portal — investigates and fixes bugs",
+      "mode": "subagent",
+      "temperature": 0.2,
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "ask",
+          "node --check*": "allow",
+          "npm run build": "allow"
+        }
+      }
+    },
+    "architect": {
+      "description": "Software architect for the Abyan portal — designs solutions and plans implementations",
+      "mode": "subagent",
+      "temperature": 0.3,
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    },
+    "test-engineer": {
+      "description": "Test engineer for the Abyan portal — designs and implements testing strategies",
+      "mode": "subagent",
+      "temperature": 0.2,
+      "permission": {
+        "edit": "allow",
+        "bash": {
+          "*": "ask",
+          "npm run build": "allow",
+          "npx vitest*": "allow"
+        }
+      }
+    }
+  },
+  "permission": {
+    "skill": {
+      "*": "allow"
+    }
+  }
+}

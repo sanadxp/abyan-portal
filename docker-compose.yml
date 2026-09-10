@@ -1,0 +1,16 @@
+services:
+  abyan:
+    build: .
+    container_name: abyan-portal
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - NODE_ENV=production
+      - SESSION_TTL_DAYS=7
+      - IDLE_TIMEOUT_MIN=30
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in environment or .env}
+    volumes:
+      - ./server:/app/server
+    restart: unless-stopped

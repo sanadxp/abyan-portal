@@ -1,0 +1,14 @@
+node_modules
+dist
+.git
+.gitignore
+.env
+*.db
+*.db-journal
+backups
+server/uploads
+server/admin_password.txt
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md

@@ -1,0 +1,9 @@
+node_modules
+dist
+backups
+data
+*.db
+*.db-wal
+*.db-shm
+coverage
+.vitest-cache

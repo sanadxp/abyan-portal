@@ -1,0 +1,84 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Abyan Portal API",
+    "version": "1.0.0",
+    "description": "واجهة برمجية لبوابة أبين للتنمية: المشاريع، المستخدمون، الإصدارات، المستجدات، الجلسات، والمدقق (Audit).",
+    "contact": { "name": "Abyan Dev Group" }
+  },
+  "servers": [{ "url": "/" }],
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": { "type": "apiKey", "in": "cookie", "name": "sid" },
+      "csrf": { "type": "apiKey", "in": "header", "name": "x-csrf-token" }
+    }
+  },
+  "security": [{ "cookieAuth": [] }],
+  "paths": {
+    "/api/projects": {
+      "get": { "summary": "جلب كل المشاريع", "responses": { "200": { "description": "قائمة المشاريع" } } },
+      "post": { "summary": "إنشاء مشروع (admin/editor)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "تم الإنشاء" } } }
+    },
+    "/api/projects/{id}": {
+      "put": { "summary": "تحديث مشروع (admin/editor)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم التحديث" } } },
+      "delete": { "summary": "حذف مشروع (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم الحذف" } } }
+    },
+    "/api/projects/missing": {
+      "get": { "summary": "لوحة البيانات الناقصة (admin/editor)", "responses": { "200": { "description": "ملخص النواقص" } } }
+    },
+    "/api/reset": {
+      "post": { "summary": "إعادة تعيين البيانات (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تمت الاستعادة" } } }
+    },
+    "/api/backup": {
+      "post": { "summary": "نسخة احتياطية (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تمت النسخة" } } }
+    },
+    "/api/backups": {
+      "get": { "summary": "قائمة النسخ الاحتياطية (admin)", "responses": { "200": { "description": "الملفات" } } }
+    },
+    "/api/auth/login": {
+      "post": { "summary": "تسجيل الدخول", "responses": { "200": { "description": "ناجح" } } }
+    },
+    "/api/auth/logout": {
+      "post": { "summary": "تسجيل الخروج", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم الخروج" } } }
+    },
+    "/api/auth/me": {
+      "get": { "summary": "المستخدم الحالي", "responses": { "200": { "description": "بيانات الجلسة" } } }
+    },
+    "/api/auth/sessions": {
+      "get": { "summary": "الجلسات النشطة (admin)", "responses": { "200": { "description": "الجلسات" } } }
+    },
+    "/api/auth/sessions/{id}": {
+      "delete": { "summary": "إلغاء جلسة (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم الإلغاء" } } }
+    },
+    "/api/users": {
+      "get": { "summary": "قائمة المستخدمين (admin)", "responses": { "200": { "description": "المستخدمون" } } },
+      "post": { "summary": "إنشاء مستخدم (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "أنشئ" } } }
+    },
+    "/api/users/{id}": {
+      "put": { "summary": "تعديل مستخدم (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّث" } } },
+      "delete": { "summary": "حذف مستخدم (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُذف" } } }
+    },
+    "/api/users/{id}/password": {
+      "post": { "summary": "تغيير كلمة مرور (admin/self)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّثت" } } }
+    },
+    "/api/publications": {
+      "get": { "summary": "قائمة الإصدارات (عام)", "responses": { "200": { "description": "الإصدارات" } } },
+      "post": { "summary": "رفع إصدار (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "أُنشئ" } } }
+    },
+    "/api/publications/{id}": {
+      "put": { "summary": "تعديل إصدار (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّث" } } },
+      "delete": { "summary": "حذف إصدار (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُذف" } } }
+    },
+    "/api/news": {
+      "get": { "summary": "قائمة المستجدات (عام)", "responses": { "200": { "description": "الأخبار" } } },
+      "post": { "summary": "إضافة خبر (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "أُنشئ" } } }
+    },
+    "/api/news/{id}": {
+      "put": { "summary": "تعديل خبر (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّث" } } },
+      "delete": { "summary": "حذف خبر (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُذف" } } }
+    },
+    "/api/audit": {
+      "get": { "summary": "سجل العمليات (admin)", "responses": { "200": { "description": "السجل" } } }
+    }
+  }
+}
