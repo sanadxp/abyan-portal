@@ -29,7 +29,7 @@ export const Badge = ({
   className?: string;
 }) => {
   const variants: Record<string, string> = {
-    default: 'bg-[rgba(148,163,184,0.15)] text-[#a1a1a1]',
+    default: 'bg-[rgba(148,163,184,0.15)] text-[#b8b8b8]',
     danger: 'bg-[rgba(248,113,113,0.15)] text-[#f87171]',
     warning: 'bg-[rgba(251,191,36,0.15)] text-[#fbbf24]',
     success: 'bg-[rgba(77,182,172,0.15)] text-[#4db6ac]',
@@ -68,7 +68,7 @@ export const Button = ({
     primary: 'bg-[#0842A0] hover:bg-[#0a52b5] text-[#e2e2e5] focus:ring-[#0842A0]',
     secondary: 'bg-[#252525] hover:bg-[#2a2a2a] text-[#d4d4d4] border border-[#3e3e3e] focus:ring-[#3e3e3e]',
     outline: 'bg-transparent hover:bg-[#2a2a2a] text-[#d4d4d4] border border-[#3e3e3e] focus:ring-[#3e3e3e]',
-    ghost: 'bg-transparent hover:bg-[#2a2a2a] text-[#a1a1a1]',
+    ghost: 'bg-transparent hover:bg-[#2a2a2a] text-[#b8b8b8]',
     danger: 'bg-[#c62828] hover:bg-[#b71c1c] text-[#ffb4ab] focus:ring-[#f87171]',
   };
   return (
@@ -152,7 +152,7 @@ export const Modal = ({
           <h3 className="text-lg font-bold text-[#d4d4d4]">{title}</h3>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#3c3c3c] text-[#a1a1a1] text-xl leading-none transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-[#3c3c3c] text-[#b8b8b8] text-xl leading-none transition-colors"
             aria-label="إغلاق"
           >
             ×
@@ -201,7 +201,7 @@ export const ProgressBar = ({ value, height = 'h-2' }: { value: number; height?:
       <div className={`flex-1 bg-[#2a2a2a] rounded-full ${height} overflow-hidden`}>
         <div className={`${height} rounded-full transition-all duration-500 ${color}`} style={{ width: `${v}%` }} />
       </div>
-      <span className="text-xs font-bold text-[#a1a1a1] tabular-nums whitespace-nowrap">{v}%</span>
+      <span className="text-xs font-bold text-[#b8b8b8] tabular-nums whitespace-nowrap">{v}%</span>
     </div>
   );
 };
@@ -214,7 +214,7 @@ export const Field = ({
   children: React.ReactNode;
 }) => (
   <label className="block">
-    <span className="block text-sm font-medium text-[#a1a1a1] mb-1.5">{label}</span>
+    <span className="block text-sm font-medium text-[#b8b8b8] mb-1.5">{label}</span>
     {children}
   </label>
 );

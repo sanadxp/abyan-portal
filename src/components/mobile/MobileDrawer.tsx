@@ -128,7 +128,7 @@ export const MobileDrawer = ({
           <button
             type="button"
             onClick={handleClose}
-            className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-[#2a2a2a] text-[#a1a1a1] transition-colors"
+            className="w-9 h-9 flex items-center justify-center rounded-xl hover:bg-[#2a2a2a] text-[#b8b8b8] transition-colors"
             aria-label="إغلاق القائمة"
           >
             <X className="w-5 h-5" />

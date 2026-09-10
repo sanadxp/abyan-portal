@@ -143,7 +143,7 @@ const ActionButtons = ({ content, timestamp }: { content: string; timestamp: num
       <button
         type="button"
         onClick={handleCopy}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-[rgba(8,66,160,0.1)] text-[#a1a1a1] hover:text-[#87a9ff] border border-[#333333] hover:border-[rgba(8,66,160,0.25)]"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-[rgba(8,66,160,0.1)] text-[#b8b8b8] hover:text-[#87a9ff] border border-[#333333] hover:border-[rgba(8,66,160,0.25)]"
       >
         {copied ? <Check className="w-3.5 h-3.5 text-[#87a9ff]" /> : <Copy className="w-3.5 h-3.5" />}
         {copied ? 'تم النسخ' : 'نسخ'}
@@ -151,7 +151,7 @@ const ActionButtons = ({ content, timestamp }: { content: string; timestamp: num
       <button
         type="button"
         onClick={() => exportToWord(content, timestamp)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-blue-50 text-[#a1a1a1] hover:text-[#60a5fa] border border-[#333333] hover:border-blue-200"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-blue-50 text-[#b8b8b8] hover:text-[#60a5fa] border border-[#333333] hover:border-blue-200"
       >
         <FileText className="w-3.5 h-3.5" />
         حفظ كـ Word
@@ -159,7 +159,7 @@ const ActionButtons = ({ content, timestamp }: { content: string; timestamp: num
       <button
         type="button"
         onClick={() => exportToMarkdown(content, timestamp)}
-        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-[rgba(192,132,252,0.12)] text-[#a1a1a1] hover:text-[#c084fc] border border-[#333333] hover:border-[rgba(192,132,252,0.25)]"
+        className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all bg-[#2a2a2a] hover:bg-[rgba(192,132,252,0.12)] text-[#b8b8b8] hover:text-[#c084fc] border border-[#333333] hover:border-[rgba(192,132,252,0.25)]"
       >
         <Download className="w-3.5 h-3.5" />
         حفظ كـ Markdown
@@ -234,7 +234,7 @@ export const AdvisorChat = () => {
             <p className="text-[#87a9ff] text-sm">خبير في المشاريع التنموية والقطاعية لمحافظة أبين</p>
           </div>
         </div>
-        <p className="text-[#a1a1a1] text-xs leading-relaxed max-w-2xl">
+        <p className="text-[#b8b8b8] text-xs leading-relaxed max-w-2xl">
           يعتمد على بيانات المنصة الحية، ملفات المديريات، المنظمات المعتمدة، والأهداف الاستراتيجية لتقديم استشارات احترافية.
         </p>
       </div>
@@ -341,7 +341,7 @@ export const AdvisorChat = () => {
             <button
               type="button"
               onClick={clearChat}
-              className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#2a2a2a] hover:bg-[#3c3c3c] text-[#a1a1a1] flex items-center justify-center transition-colors text-xs font-medium"
+              className="flex-shrink-0 w-10 h-10 rounded-xl bg-[#2a2a2a] hover:bg-[#3c3c3c] text-[#b8b8b8] flex items-center justify-center transition-colors text-xs font-medium"
               title="مسح المحادثة"
             >
               جديد

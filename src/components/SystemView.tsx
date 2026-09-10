@@ -61,7 +61,7 @@ export const SystemView = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold text-[#d4d4d4]">صحة المنصة وأمانها</h2>
-          <p className="text-sm text-[#a1a1a1] mt-1">لوحة لجودة البيانات، الجلسات النشطة، وسجل العمليات.</p>
+          <p className="text-sm text-[#b8b8b8] mt-1">لوحة لجودة البيانات، الجلسات النشطة، وسجل العمليات.</p>
         </div>
         <Button icon={RefreshCw} variant="secondary" onClick={load} disabled={loading}>
           تحديث
@@ -77,19 +77,19 @@ export const SystemView = () => {
           <>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
               <div className="p-3 rounded-xl bg-[#2a2a2a]">
-                <p className="text-xs text-[#a1a1a1]">إجمالي المشاريع</p>
+                <p className="text-xs text-[#b8b8b8]">إجمالي المشاريع</p>
                 <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">{missing.total}</p>
               </div>
               <div className="p-3 rounded-xl bg-[#2a2a2a]">
-                <p className="text-xs text-[#a1a1a1]">مشاريع ناقصة</p>
+                <p className="text-xs text-[#b8b8b8]">مشاريع ناقصة</p>
                 <p className="text-xl font-bold text-[#fbbf24] tabular-nums">{missing.count}</p>
               </div>
               <div className="p-3 rounded-xl bg-[#2a2a2a]">
-                <p className="text-xs text-[#a1a1a1]">بدون نسبة إنجاز</p>
+                <p className="text-xs text-[#b8b8b8]">بدون نسبة إنجاز</p>
                 <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">{missing.summary.progress}</p>
               </div>
               <div className="p-3 rounded-xl bg-[#2a2a2a]">
-                <p className="text-xs text-[#a1a1a1]">بدون مستفيدين</p>
+                <p className="text-xs text-[#b8b8b8]">بدون مستفيدين</p>
                 <p className="text-xl font-bold text-[#d4d4d4] tabular-nums">{missing.summary.beneficiaries}</p>
               </div>
             </div>
@@ -97,9 +97,9 @@ export const SystemView = () => {
               <table className="w-full text-right">
                 <thead>
                   <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
-                    <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الكود</th>
-                    <th className="px-4 py-3 font-semibold text-[#a1a1a1]">اسم المشروع</th>
-                    <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحقول الناقصة</th>
+                    <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الكود</th>
+                    <th className="px-4 py-3 font-semibold text-[#b8b8b8]">اسم المشروع</th>
+                    <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الحقول الناقصة</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -144,11 +144,11 @@ export const SystemView = () => {
           <table className="w-full text-right">
             <thead>
               <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المستخدم</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">آخر نشاط</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">العنوان IP</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المتصفح</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراء</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">المستخدم</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">آخر نشاط</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">العنوان IP</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">المتصفح</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">إجراء</th>
               </tr>
             </thead>
             <tbody>
@@ -158,11 +158,11 @@ export const SystemView = () => {
                     {s.display_name || s.username}
                     <span className="block text-xs text-[#71717a]">{s.username}</span>
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#a1a1a1] whitespace-nowrap" title={fmt(s.last_seen)}>
+                  <td className="px-4 py-3 text-xs text-[#b8b8b8] whitespace-nowrap" title={fmt(s.last_seen)}>
                     {relativeTime(s.last_seen)}
                   </td>
-                  <td className="px-4 py-3 text-xs font-mono text-[#a1a1a1] whitespace-nowrap">{s.ip || '—'}</td>
-                  <td className="px-4 py-3 text-xs text-[#a1a1a1] max-w-[200px] truncate" title={s.user_agent}>
+                  <td className="px-4 py-3 text-xs font-mono text-[#b8b8b8] whitespace-nowrap">{s.ip || '—'}</td>
+                  <td className="px-4 py-3 text-xs text-[#b8b8b8] max-w-[200px] truncate" title={s.user_agent}>
                     {s.user_agent || '—'}
                   </td>
                   <td className="px-4 py-3">
@@ -174,7 +174,7 @@ export const SystemView = () => {
               ))}
               {sessions.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-[#a1a1a1]">
+                  <td colSpan={5} className="px-4 py-10 text-center text-[#b8b8b8]">
                     لا توجد جلسات نشطة.
                   </td>
                 </tr>
@@ -193,17 +193,17 @@ export const SystemView = () => {
           <table className="w-full text-right">
             <thead>
               <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الوقت</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المستخدم</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">العملية</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الكيان</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">IP</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الوقت</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">المستخدم</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">العملية</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الكيان</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">IP</th>
               </tr>
             </thead>
             <tbody>
               {audit.map((a) => (
                 <tr key={a.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50">
-                  <td className="px-4 py-3 text-xs text-[#a1a1a1] whitespace-nowrap" title={fmt(a.ts)}>
+                  <td className="px-4 py-3 text-xs text-[#b8b8b8] whitespace-nowrap" title={fmt(a.ts)}>
                     {relativeTime(a.ts)}
                   </td>
                   <td className="px-4 py-3 text-sm text-[#d4d4d4] whitespace-nowrap">
@@ -213,16 +213,16 @@ export const SystemView = () => {
                   <td className="px-4 py-3">
                     <Badge variant="default">{a.action}</Badge>
                   </td>
-                  <td className="px-4 py-3 text-xs text-[#a1a1a1] whitespace-nowrap">
+                  <td className="px-4 py-3 text-xs text-[#b8b8b8] whitespace-nowrap">
                     {a.entity}
                     {a.entity_id ? <span className="block text-[11px] text-[#71717a]">{a.entity_id}</span> : null}
                   </td>
-                  <td className="px-4 py-3 text-xs font-mono text-[#a1a1a1] whitespace-nowrap">{a.ip || '—'}</td>
+                  <td className="px-4 py-3 text-xs font-mono text-[#b8b8b8] whitespace-nowrap">{a.ip || '—'}</td>
                 </tr>
               ))}
               {audit.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="px-4 py-10 text-center text-[#a1a1a1]">
+                  <td colSpan={5} className="px-4 py-10 text-center text-[#b8b8b8]">
                     لا توجد عمليات مسجّلة بعد.
                   </td>
                 </tr>

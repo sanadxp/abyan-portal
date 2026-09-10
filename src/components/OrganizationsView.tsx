@@ -30,7 +30,7 @@ function OrgLogo({ org }: { org: Organization }) {
 
 function Field({ icon: Icon, label, children }: { icon: typeof Phone; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex items-start gap-2 text-sm text-[#a1a1a1]">
+    <div className="flex items-start gap-2 text-sm text-[#b8b8b8]">
       <Icon className="w-4 h-4 mt-0.5 text-[#71717a] shrink-0" />
       <span className="min-w-0">
         <span className="block text-[#71717a] text-xs mb-0.5">{label}</span>
@@ -46,7 +46,7 @@ export const OrganizationsView = ({ title, orgs }: { title: string; orgs: Organi
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div>
           <h2 className="text-2xl font-bold text-[#d4d4d4]">{title}</h2>
-          <p className="text-sm text-[#a1a1a1] mt-1">المنظمات العاملة في محافظة أبين</p>
+          <p className="text-sm text-[#b8b8b8] mt-1">المنظمات العاملة في محافظة أبين</p>
         </div>
         <Badge variant="primary">{orgs.length} منظمة</Badge>
       </div>

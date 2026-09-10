@@ -44,7 +44,7 @@ const nameToId = new Map(districts.map((d) => [d.name, d.id] as const));
 function Kpi({ label, value, sub, accent }: { label: string; value: string; sub?: string; accent?: string }) {
   return (
     <div className="bg-[#252525] rounded-2xl border border-[#3e3e3e] p-4 flex flex-col gap-1">
-      <span className="text-xs text-[#a1a1a1]">{label}</span>
+      <span className="text-xs text-[#b8b8b8]">{label}</span>
       <span className={`text-2xl font-bold ${accent || 'text-[#d4d4d4]'}`}>{value}</span>
       {sub && <span className="text-[11px] text-[#71717a]">{sub}</span>}
     </div>
@@ -127,7 +127,7 @@ export function GovernorateDashboard({
       <div className="flex items-end justify-between flex-wrap gap-3 mb-4">
         <div>
           <h2 className="text-xl font-bold text-[#d4d4d4]">لوحة معلومات محافظة أبين</h2>
-          <p className="text-sm text-[#a1a1a1]">
+          <p className="text-sm text-[#b8b8b8]">
             تحليلات استراتيجية للمشاريع واحتياجات المديريات — منصة أبين للتنمية 2026–2031
           </p>
         </div>
@@ -181,13 +181,13 @@ export function GovernorateDashboard({
           right={
             <div className="flex gap-1 text-xs">
               <button
-                className={`px-2 py-1 rounded ${distMetric === 'count' ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'text-[#a1a1a1]'}`}
+                className={`px-2 py-1 rounded ${distMetric === 'count' ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'text-[#b8b8b8]'}`}
                 onClick={() => setDistMetric('count')}
               >
                 العدد
               </button>
               <button
-                className={`px-2 py-1 rounded ${distMetric === 'cost' ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'text-[#a1a1a1]'}`}
+                className={`px-2 py-1 rounded ${distMetric === 'cost' ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'text-[#b8b8b8]'}`}
                 onClick={() => setDistMetric('cost')}
               >
                 التكلفة
@@ -231,7 +231,7 @@ export function GovernorateDashboard({
           <h3 className="font-semibold text-[#d4d4d4] text-sm mb-3">التحليل الاستراتيجي</h3>
           <ul className="space-y-2">
             {insights.map((t, i) => (
-              <li key={i} className="flex gap-2 text-sm text-[#a1a1a1] leading-relaxed">
+              <li key={i} className="flex gap-2 text-sm text-[#b8b8b8] leading-relaxed">
                 <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[rgba(8,66,160,0.1)]0 shrink-0" />
                 {t}
               </li>

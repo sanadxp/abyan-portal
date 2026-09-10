@@ -5,11 +5,11 @@ import type { PillarAgg, DistrictAgg, YearAgg } from '../../lib/analytics';
 
 export const FONT = "'Cairo', 'Tajawal', sans-serif";
 const DARK_THEME = {
-  textStyle: { color: '#a1a1a1', fontFamily: FONT },
+  textStyle: { color: '#b8b8b8', fontFamily: FONT },
   tooltip: { backgroundColor: '#2a2a2a', borderColor: '#3e3e3e', textStyle: { color: '#d4d4d4' } },
-  legend: { textStyle: { color: '#a1a1a1', fontFamily: FONT } },
-  xAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#a1a1a1' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
-  yAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#a1a1a1' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
+  legend: { textStyle: { color: '#b8b8b8', fontFamily: FONT } },
+  xAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#b8b8b8' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
+  yAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#b8b8b8' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
 };
 
 export const PILLAR_HEX: Record<string, string> = {

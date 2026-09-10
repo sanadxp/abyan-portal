@@ -52,7 +52,7 @@ export const NavMenu = ({ label, icon: Icon, items, activeId, onSelect }: NavMen
         className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-all ${
           isActive
             ? 'bg-[rgba(8,66,160,0.1)] text-[#87a9ff]'
-            : 'text-[#a1a1a1] hover:text-[#d4d4d4] hover:bg-[#2a2a2a]'
+            : 'text-[#b8b8b8] hover:text-[#d4d4d4] hover:bg-[#2a2a2a]'
         }`}
       >
         <Icon className="w-4 h-4" />
@@ -78,10 +78,10 @@ export const NavMenu = ({ label, icon: Icon, items, activeId, onSelect }: NavMen
                   className={`flex items-center gap-3 w-full px-3 py-2.5 rounded-xl text-sm transition-colors text-right ${
                     active
                       ? 'bg-[rgba(8,66,160,0.1)] text-[#87a9ff] font-semibold'
-                      : 'text-[#a1a1a1] hover:bg-[#2a2a2a] hover:text-[#d4d4d4]'
+                      : 'text-[#b8b8b8] hover:bg-[#2a2a2a] hover:text-[#d4d4d4]'
                   }`}
                 >
-                  <span className={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${active ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'bg-[#2a2a2a] text-[#a1a1a1]'}`}>
+                  <span className={`inline-flex items-center justify-center w-8 h-8 rounded-lg ${active ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'bg-[#2a2a2a] text-[#b8b8b8]'}`}>
                     <ItemIcon className="w-4 h-4" />
                   </span>
                   {item.name}

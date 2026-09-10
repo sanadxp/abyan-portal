@@ -25,7 +25,7 @@ export const ComplaintsView = () => {
     return (
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-[#d4d4d4]">الشكاوي</h2>
-        <Card className="p-8 text-center text-[#a1a1a1]">ليس لديك صلاحية للوصول إلى الشكاوي.</Card>
+        <Card className="p-8 text-center text-[#b8b8b8]">ليس لديك صلاحية للوصول إلى الشكاوي.</Card>
       </div>
     );
   }
@@ -52,28 +52,28 @@ export const ComplaintsView = () => {
     <div className="space-y-6 animate-in">
       <div>
         <h2 className="text-2xl font-bold text-[#d4d4d4]">الشكاوي</h2>
-        <p className="text-sm text-[#a1a1a1] mt-1">شكاوي المواطنين الواردة عبر صفحة التواصل (مُصفاة حسب مديريتك).</p>
+        <p className="text-sm text-[#b8b8b8] mt-1">شكاوي المواطنين الواردة عبر صفحة التواصل (مُصفاة حسب مديريتك).</p>
       </div>
       <Card className="overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-right">
             <thead>
               <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المرجع</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المواطن</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">المديرية</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">التصنيف</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحالة</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراء</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">المرجع</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">المواطن</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">المديرية</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">التصنيف</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الحالة</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">إجراء</th>
               </tr>
             </thead>
             <tbody>
               {items.map((c) => (
                 <tr key={c.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
                   <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4]">{c.ref_code}</td>
-                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{c.citizen_name || '—'}</td>
-                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{c.district || '—'}</td>
-                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{c.category || '—'}</td>
+                  <td className="px-4 py-3 text-sm text-[#b8b8b8]">{c.citizen_name || '—'}</td>
+                  <td className="px-4 py-3 text-sm text-[#b8b8b8]">{c.district || '—'}</td>
+                  <td className="px-4 py-3 text-sm text-[#b8b8b8]">{c.category || '—'}</td>
                   <td className="px-4 py-3"><Badge variant={statusVariant((c.status as any) || 'بحاجة لدراسة')}>{c.status}</Badge></td>
                   <td className="px-4 py-3">
                     <Button variant="outline" icon={CheckCircle2} onClick={() => openRespond(c)}>رد</Button>
@@ -81,7 +81,7 @@ export const ComplaintsView = () => {
                 </tr>
               ))}
               {!loading && items.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-[#a1a1a1]">لا توجد شكاوي</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-[#b8b8b8]">لا توجد شكاوي</td></tr>
               )}
             </tbody>
           </table>
@@ -91,7 +91,7 @@ export const ComplaintsView = () => {
       <Modal open={!!sel} onClose={() => setSel(null)} title={`رد على الشكوى ${sel?.ref_code || ''}`} size="lg">
         {sel && (
           <form onSubmit={submit} className="space-y-4">
-            <div className="text-sm text-[#a1a1a1] bg-[#2a2a2a] rounded-xl p-3 border border-[#3e3e3e]">
+            <div className="text-sm text-[#b8b8b8] bg-[#2a2a2a] rounded-xl p-3 border border-[#3e3e3e]">
               <p><span className="font-medium">الوصف:</span> {sel.description}</p>
               {sel.response && <p className="mt-2"><span className="font-medium">رد سابق:</span> {sel.response}</p>}
             </div>

@@ -15,7 +15,7 @@ function Select({
   options: { value: string; label: string }[];
 }) {
   return (
-    <label className="flex flex-col gap-1 text-xs text-[#a1a1a1]">
+    <label className="flex flex-col gap-1 text-xs text-[#b8b8b8]">
       {label}
       <select
         value={value}

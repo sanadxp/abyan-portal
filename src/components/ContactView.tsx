@@ -47,7 +47,7 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
       <div className="flex flex-col items-center justify-center text-center py-10 text-[#87a9ff]">
         <CheckCircle2 className="w-12 h-12 mb-3" />
         <p className="text-lg font-bold text-[#d4d4d4]">تم استلام {isComplaint ? 'شكواك' : 'مقترحك'} بنجاح</p>
-        <p className="text-sm text-[#a1a1a1] mt-1">شكراً لمشاركتك؛ ستتم متابعة الطلب من قبل الجهة المختصة.</p>
+        <p className="text-sm text-[#b8b8b8] mt-1">شكراً لمشاركتك؛ ستتم متابعة الطلب من قبل الجهة المختصة.</p>
         <Button variant="outline" className="mt-4" onClick={() => setSent(false)}>
           تقديم {isComplaint ? 'شكوى' : 'مقترح'} آخر
         </Button>
@@ -112,7 +112,7 @@ export const ContactView = () => {
           <Mail className="w-6 h-6 text-[#87a9ff]" />
           تواصل معنا
         </h2>
-        <p className="text-sm text-[#a1a1a1] mt-1">يسعدنا تلقي استفساراتكم وملاحظاتكم، وشكاواكم ومقترحاتكم حول بوابة أبين للتنمية.</p>
+        <p className="text-sm text-[#b8b8b8] mt-1">يسعدنا تلقي استفساراتكم وملاحظاتكم، وشكاواكم ومقترحاتكم حول بوابة أبين للتنمية.</p>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
@@ -123,7 +123,7 @@ export const ContactView = () => {
             </span>
             <div>
               <p className="text-sm font-semibold text-[#d4d4d4]">العنوان</p>
-              <p className="text-sm text-[#a1a1a1] mt-0.5">محافظة أبين — مركز المحافظة</p>
+              <p className="text-sm text-[#b8b8b8] mt-0.5">محافظة أبين — مركز المحافظة</p>
             </div>
           </Card>
           <Card className="p-5 flex items-start gap-3">
@@ -132,7 +132,7 @@ export const ContactView = () => {
             </span>
             <div>
               <p className="text-sm font-semibold text-[#d4d4d4]">الهاتف</p>
-              <p className="text-sm text-[#a1a1a1] mt-0.5" dir="ltr">+967 XXX XXX XXX</p>
+              <p className="text-sm text-[#b8b8b8] mt-0.5" dir="ltr">+967 XXX XXX XXX</p>
             </div>
           </Card>
           <Card className="p-5 flex items-start gap-3">
@@ -141,7 +141,7 @@ export const ContactView = () => {
             </span>
             <div>
               <p className="text-sm font-semibold text-[#d4d4d4]">البريد الإلكتروني</p>
-              <p className="text-sm text-[#a1a1a1] mt-0.5" dir="ltr">info@abyan.gov.ye</p>
+              <p className="text-sm text-[#b8b8b8] mt-0.5" dir="ltr">info@abyan.gov.ye</p>
             </div>
           </Card>
         </div>
@@ -151,7 +151,7 @@ export const ContactView = () => {
             <div className="flex flex-col items-center justify-center text-center py-12 text-[#87a9ff]">
               <CheckCircle2 className="w-14 h-14 mb-3" />
               <p className="text-lg font-bold text-[#d4d4d4]">تم إرسال رسالتك بنجاح</p>
-              <p className="text-sm text-[#a1a1a1] mt-1">شكراً لتواصلك معنا، سنرد عليك في أقرب وقت.</p>
+              <p className="text-sm text-[#b8b8b8] mt-1">شكراً لتواصلك معنا، سنرد عليك في أقرب وقت.</p>
               <Button variant="outline" className="mt-4" onClick={() => setSent(false)}>
                 إرسال رسالة أخرى
               </Button>
@@ -183,7 +183,7 @@ export const ContactView = () => {
             <MessageSquareWarning className="w-5 h-5 text-[#fbbf24]" />
             تقديم شكوى
           </h3>
-          <p className="text-sm text-[#a1a1a1] mb-4">يمكنك تقديم شكوى حول أي مشروع أو خدمة دون تسجيل دخول.</p>
+          <p className="text-sm text-[#b8b8b8] mb-4">يمكنك تقديم شكوى حول أي مشروع أو خدمة دون تسجيل دخول.</p>
           <PublicForm kind="complaint" />
         </Card>
         <Card className="p-6">
@@ -191,7 +191,7 @@ export const ContactView = () => {
             <Lightbulb className="w-5 h-5 text-[#87a9ff]" />
             مقترح مواطن
           </h3>
-          <p className="text-sm text-[#a1a1a1] mb-4">شاركنا أفكارك ومقترحاتك التطويرية للمحافظة.</p>
+          <p className="text-sm text-[#b8b8b8] mb-4">شاركنا أفكارك ومقترحاتك التطويرية للمحافظة.</p>
           <PublicForm kind="proposal" />
         </Card>
       </div>

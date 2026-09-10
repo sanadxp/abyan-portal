@@ -36,7 +36,7 @@ export const FaqView = () => {
           <HelpCircle className="w-6 h-6 text-[#87a9ff]" />
           الأسئلة الشائعة
         </h2>
-        <p className="text-sm text-[#a1a1a1] mt-1">إجابات عن أكثر الاستفسارات شيوعاً حول استخدام البوابة.</p>
+        <p className="text-sm text-[#b8b8b8] mt-1">إجابات عن أكثر الاستفسارات شيوعاً حول استخدام البوابة.</p>
       </div>
 
       <div className="space-y-3">
@@ -47,7 +47,7 @@ export const FaqView = () => {
                 <span>{f.q}</span>
                 <span className="text-[#87a9ff] text-xl leading-none transition-transform duration-200 group-open:rotate-45">+</span>
               </summary>
-              <div className="px-5 pb-5 text-sm text-[#a1a1a1] leading-relaxed border-t border-[#333333] pt-4">
+              <div className="px-5 pb-5 text-sm text-[#b8b8b8] leading-relaxed border-t border-[#333333] pt-4">
                 {f.a}
               </div>
             </details>

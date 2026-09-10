@@ -36,7 +36,7 @@ export const HomeView = ({
             <h1 className="text-3xl sm:text-5xl font-bold mb-4 leading-tight">
               نحو تنمية مستدامة ومستقبل واعد لمحافظة أبين
             </h1>
-            <p className="text-[#a1a1a1] text-lg mb-8 leading-relaxed">
+            <p className="text-[#b8b8b8] text-lg mb-8 leading-relaxed">
               منصة رقمية لربط المانحين بالاحتياجات الفعلية والمشاريع المتعثرة، لضمان استجابة تنموية شفافة، عادلة، وموجهة بالبيانات.
             </p>
           </div>
@@ -59,7 +59,7 @@ export const HomeView = ({
             <Newspaper className="w-6 h-6 text-[#87a9ff]" />
             آخر المستجدات
           </h2>
-          <p className="text-sm text-[#a1a1a1] mt-1">أحدث الإعلانات والمشاريع والفعاليات في محافظة أبين.</p>
+          <p className="text-sm text-[#b8b8b8] mt-1">أحدث الإعلانات والمشاريع والفعاليات في محافظة أبين.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           {categories.map((c) => (
@@ -67,7 +67,7 @@ export const HomeView = ({
               key={c}
               onClick={() => setCat(c)}
               className={`px-3 py-1.5 rounded-full text-sm font-medium transition-colors ${
-                cat === c ? 'bg-[#0842A0] text-white' : 'bg-[#2a2a2a] text-[#a1a1a1] hover:bg-[#3c3c3c]'
+                cat === c ? 'bg-[#0842A0] text-white' : 'bg-[#2a2a2a] text-[#b8b8b8] hover:bg-[#3c3c3c]'
               }`}
             >
               {c}
@@ -116,7 +116,7 @@ export const HomeView = ({
                 <span className="text-xs text-[#71717a]">{fmt(p.date)}</span>
               </div>
               <h3 className="text-lg font-bold text-[#d4d4d4] leading-snug mb-2 line-clamp-2">{p.title}</h3>
-              <p className="text-sm text-[#a1a1a1] leading-relaxed line-clamp-3">{p.excerpt}</p>
+              <p className="text-sm text-[#b8b8b8] leading-relaxed line-clamp-3">{p.excerpt}</p>
               <span className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#87a9ff] group-hover:gap-2 transition-all">
                 اقرأ المزيد
                 <ArrowLeft className="w-4 h-4" />

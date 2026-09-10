@@ -32,7 +32,7 @@ function Stat({ icon: Icon, label, value }: { icon: LucideIcon; label: string; v
       <div className="mx-auto mb-2 flex h-9 w-9 items-center justify-center rounded-full bg-[rgba(8,66,160,0.15)] text-[#87a9ff]">
         <Icon className="w-5 h-5" />
       </div>
-      <p className="text-[11px] text-[#a1a1a1]">{label}</p>
+      <p className="text-[11px] text-[#b8b8b8]">{label}</p>
       <p className="text-sm font-bold text-[#d4d4d4] tabular-nums">{value}</p>
     </div>
   );
@@ -95,7 +95,7 @@ export default function DistrictView({ districtId }: Props) {
                     (e.currentTarget as HTMLImageElement).style.display = 'none';
                   }}
                 />
-                <figcaption className="px-2 py-1 text-[11px] leading-snug text-[#a1a1a1]">
+                <figcaption className="px-2 py-1 text-[11px] leading-snug text-[#b8b8b8]">
                   مصدر: {img.credit}
                 </figcaption>
               </figure>

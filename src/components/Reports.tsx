@@ -62,13 +62,13 @@ export const ReportsView = ({ projects }: Props) => {
       <div className="bg-[#252525] rounded-2xl border border-[#3e3e3e] p-8 print:shadow-none">
         <div className="text-center border-b border-[#333333] pb-6 mb-6">
           <h1 className="text-2xl font-bold text-[#d4d4d4]">التقرير التحليلي الشامل</h1>
-          <p className="text-[#a1a1a1] mt-1">الخطة الاستراتيجية لمحافظة أبين 2026 - 2031</p>
+          <p className="text-[#b8b8b8] mt-1">الخطة الاستراتيجية لمحافظة أبين 2026 - 2031</p>
           <p className="text-xs text-[#71717a] mt-2">تاريخ الإصدار: {new Date().toLocaleDateString('ar-EG')}</p>
         </div>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <Summary icon={TrendingUp} color="text-[#60a5fa]" bg="bg-[rgba(96,165,250,0.15)]" title="إجمالي الاحتياج" value={`$${formatNum(report.totalCost)}`} />
-          <Summary icon={FileText} color="text-[#a1a1a1]" bg="bg-[#2a2a2a]" title="عدد المشاريع" value={formatNum(report.count)} />
+          <Summary icon={FileText} color="text-[#b8b8b8]" bg="bg-[#2a2a2a]" title="عدد المشاريع" value={formatNum(report.count)} />
           <Summary icon={AlertTriangle} color="text-[#ffb4ab]" bg="bg-[rgba(248,113,113,0.15)]" title="مشاريع متعثرة/قيد التنفيذ" value={formatNum(report.stalled)} />
           <Summary icon={Users} color="text-[#87a9ff]" bg="bg-[rgba(8,66,160,0.15)]" title="متوسط المستفيدين لكل مشروع" value={formatNum(report.totalBen)} />
         </div>
@@ -97,7 +97,7 @@ export const ReportsView = ({ projects }: Props) => {
             <div className="space-y-2">
               {STATUS_LIST.map((k) => (
                 <div key={k} className="flex justify-between border-b border-[#333333] pb-2">
-                  <span className="text-sm text-[#a1a1a1]">{k}</span>
+                  <span className="text-sm text-[#b8b8b8]">{k}</span>
                   <Badge>{formatNum(report.byStatus[k] || 0)}</Badge>
                 </div>
               ))}
@@ -108,7 +108,7 @@ export const ReportsView = ({ projects }: Props) => {
             <div className="space-y-2">
               {PRIORITY_LIST.map((k) => (
                 <div key={k} className="flex justify-between border-b border-[#333333] pb-2">
-                  <span className="text-sm text-[#a1a1a1]">{k}</span>
+                  <span className="text-sm text-[#b8b8b8]">{k}</span>
                   <Badge variant={k === 'طارئ' ? 'danger' : k === 'متوسط' ? 'warning' : 'default'}>{formatNum(report.byPriority[k] || 0)}</Badge>
                 </div>
               ))}
@@ -128,7 +128,7 @@ const Summary = ({ icon: Icon, color, bg, title, value }: { icon: React.Componen
   <div className="bg-[#2a2a2a] rounded-xl p-4 flex items-center gap-3">
     <div className={`p-3 rounded-xl ${bg} ${color}`}><Icon className="w-5 h-5" /></div>
     <div>
-      <p className="text-xs text-[#a1a1a1]">{title}</p>
+      <p className="text-xs text-[#b8b8b8]">{title}</p>
       <p className="text-lg font-bold text-[#d4d4d4] tabular-nums">{value}</p>
     </div>
   </div>

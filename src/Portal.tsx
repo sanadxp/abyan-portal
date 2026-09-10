@@ -33,7 +33,7 @@ import { AuthProvider, useAuth, usePermissions } from './auth';
 import { LoginModal } from './components/LoginModal';
 import { HomeView } from './components/Dashboard';
 const GovernorateDashboard = lazy(() => import('./components/GovernorateDashboard').then(m => ({ default: m.GovernorateDashboard })));
-import { ProjectsDirectoryView } from './components/ProjectsDirectory';
+const ProjectsDirectoryView = lazy(() => import('./components/ProjectsDirectory').then(m => ({ default: m.ProjectsDirectoryView })));
 const DistrictMapView = lazy(() => import('./components/DistrictMap').then(m => ({ default: m.DistrictMapView })));
 import DistrictView from './components/DistrictView';
 import { OrganizationsView } from './components/OrganizationsView';
@@ -41,15 +41,15 @@ const ReportsView = lazy(() => import('./components/Reports').then(m => ({ defau
 const AdminView = lazy(() => import('./components/Admin').then(m => ({ default: m.AdminView })));
 const PublicationsManagerView = lazy(() => import('./components/Admin').then(m => ({ default: m.PublicationsManagerView })));
 const NewsManagerView = lazy(() => import('./components/Admin').then(m => ({ default: m.NewsManagerView })));
-import { UsersView } from './components/UsersView';
-import { SystemView } from './components/SystemView';
+const UsersView = lazy(() => import('./components/UsersView').then(m => ({ default: m.UsersView })));
+const SystemView = lazy(() => import('./components/SystemView').then(m => ({ default: m.SystemView })));
 import { RolesView } from './components/RolesView';
 import { ComplaintsView } from './components/ComplaintsView';
 import { ProposalsView } from './components/ProposalsView';
-import PublicationsView from './components/PublicationsView';
+const PublicationsView = lazy(() => import('./components/PublicationsView'));
 import { StrategicGoalsView } from './components/StrategicGoalsView';
 import { FaqView } from './components/FaqView';
-import { ContactView } from './components/ContactView';
+const ContactView = lazy(() => import('./components/ContactView').then(m => ({ default: m.ContactView })));
 import { NavMenu, type NavItem } from './components/NavMenu';
 import { MobileHeader } from './components/mobile/MobileHeader';
 import { MobileDrawer } from './components/mobile/MobileDrawer';
@@ -255,7 +255,7 @@ const Shell = () => {
               <Logo size={40} className="shadow-lg rounded-xl transition-transform duration-300 group-hover:scale-105" />
               <div className="text-right">
                 <h1 className="text-lg font-bold text-[#d4d4d4] leading-tight">أبين للتنمية</h1>
-                <p className="text-xs text-[#a1a1a1]">البوابة التفاعلية 2026</p>
+                <p className="text-xs text-[#b8b8b8]">البوابة التفاعلية 2026</p>
               </div>
             </button>
             <div className="flex items-center gap-2">
@@ -271,12 +271,12 @@ const Shell = () => {
                   <div className="w-8 h-8 rounded-full bg-[rgba(8,66,160,0.15)] flex items-center justify-center text-[#87a9ff] font-bold">
                     {(user.display_name || user.username).charAt(0)}
                   </div>
-                  <Button variant="ghost" onClick={logout} className="text-[#a1a1a1]">
+                  <Button variant="ghost" onClick={logout} className="text-[#b8b8b8]">
                     خروج
                   </Button>
                 </div>
               ) : (
-                <Button icon={LogIn} variant="ghost" className="text-[#a1a1a1]" onClick={() => setLoginOpen(true)}>
+                <Button icon={LogIn} variant="ghost" className="text-[#b8b8b8]" onClick={() => setLoginOpen(true)}>
                   دخول
                 </Button>
               )}
@@ -410,7 +410,7 @@ const Shell = () => {
           <footer className="no-print border-t border-[#3e3e3e] bg-[#252525] mt-auto">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
             <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-              <p className="text-sm text-[#a1a1a1]">© 2026 أبين للتنمية - جميع الحقوق محفوظة</p>
+              <p className="text-sm text-[#b8b8b8]">© 2026 أبين للتنمية - جميع الحقوق محفوظة</p>
               <p className="text-xs text-[#71717a]">الخطة الاستراتيجية لمحافظة أبين 2026 - 2031</p>
             </div>
           </div>

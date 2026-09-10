@@ -106,7 +106,7 @@ export default function PublicationsView() {
             </span>
             <h1 className="text-2xl font-bold">الإصدارات الرسمية</h1>
           </div>
-          <p className="text-[#a1a1a1]/90 max-w-2xl">
+          <p className="text-[#b8b8b8]/90 max-w-2xl">
             الكتب الرسمية، إصدارات الخطط التنموية، تقارير المسوحات وتقارير الأمن الغذائي وغيرها من الإصدارات
             الرسمية للمحافظة. تصفّح وحمّل الوثائق بسهولة.
           </p>
@@ -129,7 +129,7 @@ export default function PublicationsView() {
             className={`px-3 py-1.5 text-sm rounded-full border transition ${
               category === null
                 ? 'bg-[#0842A0] text-white border-emerald-600'
-                : 'bg-[#252525] text-[#a1a1a1] border-[#3e3e3e] hover:bg-[#2a2a2a]'
+                : 'bg-[#252525] text-[#b8b8b8] border-[#3e3e3e] hover:bg-[#2a2a2a]'
             }`}
           >
             الكل
@@ -141,7 +141,7 @@ export default function PublicationsView() {
               className={`px-3 py-1.5 text-sm rounded-full border transition ${
                 category === c
                   ? 'bg-[#0842A0] text-white border-emerald-600'
-                  : 'bg-[#252525] text-[#a1a1a1] border-[#3e3e3e] hover:bg-[#2a2a2a]'
+                  : 'bg-[#252525] text-[#b8b8b8] border-[#3e3e3e] hover:bg-[#2a2a2a]'
               }`}
             >
               {c}
@@ -155,7 +155,7 @@ export default function PublicationsView() {
       )}
 
       {ready && !error && displayed.length === 0 && (
-        <div className="text-center text-[#a1a1a1] py-16">
+        <div className="text-center text-[#b8b8b8] py-16">
           <File className="w-12 h-12 mx-auto mb-3 text-[#52525b]" />
           <p>لا توجد إصدارات مطابقة لبحثك.</p>
         </div>
@@ -179,7 +179,7 @@ export default function PublicationsView() {
                 )}
 
                 {p.description && (
-                  <p className="text-sm text-[#a1a1a1] mt-3 line-clamp-3 leading-relaxed">{p.description}</p>
+                  <p className="text-sm text-[#b8b8b8] mt-3 line-clamp-3 leading-relaxed">{p.description}</p>
                 )}
 
                 <div className="flex items-center gap-4 text-xs text-[#71717a] mt-3">
@@ -220,7 +220,7 @@ export default function PublicationsView() {
       <Modal open={!!preview} onClose={() => setPreview(null)} title={preview?.title || ''} size="xl">
         {preview && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between text-sm text-[#a1a1a1]">
+            <div className="flex items-center justify-between text-sm text-[#b8b8b8]">
               <span>{preview.category}</span>
               <a href={fileUrl(preview.id, false)} download>
                 <Button variant="primary" icon={Download}>
@@ -241,7 +241,7 @@ export default function PublicationsView() {
                 className="max-h-[70vh] mx-auto rounded-xl border border-[#3e3e3e]"
               />
             ) : (
-              <div className="text-center text-[#a1a1a1] py-16">
+              <div className="text-center text-[#b8b8b8] py-16">
                 <File className="w-12 h-12 mx-auto mb-3 text-[#52525b]" />
                 <p>معاينة هذا النوع غير متاحة داخل المتصفح. استخدم زر التنزيل لفتح الملف.</p>
               </div>

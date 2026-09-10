@@ -139,7 +139,7 @@ export const UsersView = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold text-[#d4d4d4]">إدارة المستخدمين والصلاحيات</h2>
-          <p className="text-sm text-[#a1a1a1] mt-1">إضافة مستخدمين بأدوار مرنة ونطاق صلاحيات (مديرية/قطاع).</p>
+          <p className="text-sm text-[#b8b8b8] mt-1">إضافة مستخدمين بأدوار مرنة ونطاق صلاحيات (مديرية/قطاع).</p>
         </div>
         <Button icon={UserPlus} onClick={openCreate}>مستخدم جديد</Button>
       </div>
@@ -159,11 +159,11 @@ export const UsersView = () => {
               </select>
             </Field>
             <div className="md:col-span-2">
-              <p className="text-sm font-medium text-[#a1a1a1] mb-1.5">نطاق الصلاحيات (مديرية)</p>
+              <p className="text-sm font-medium text-[#b8b8b8] mb-1.5">نطاق الصلاحيات (مديرية)</p>
               <div className="flex flex-wrap gap-2">
                 {SCOPE_DISTRICTS.map((d) => (
                   <button type="button" key={d} onClick={() => toggle('districts', d)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.districts.includes(d) ? 'bg-[#0842A0] text-white border-emerald-600' : 'bg-[#252525] text-[#a1a1a1] border-[#3e3e3e] hover:bg-[#2a2a2a]'}`}>
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.districts.includes(d) ? 'bg-[#0842A0] text-white border-emerald-600' : 'bg-[#252525] text-[#b8b8b8] border-[#3e3e3e] hover:bg-[#2a2a2a]'}`}>
                     {d}
                   </button>
                 ))}
@@ -171,11 +171,11 @@ export const UsersView = () => {
               </div>
             </div>
             <div className="md:col-span-2">
-              <p className="text-sm font-medium text-[#a1a1a1] mb-1.5">نطاق الصلاحيات (القطاع الفرعي)</p>
+              <p className="text-sm font-medium text-[#b8b8b8] mb-1.5">نطاق الصلاحيات (القطاع الفرعي)</p>
               <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto p-1 border border-[#3e3e3e] rounded-xl">
                 {SECTORS.map((s) => (
                   <button type="button" key={s} onClick={() => toggle('sectors', s)}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.sectors.includes(s) ? 'bg-[#0842A0] text-white border-emerald-600' : 'bg-[#252525] text-[#a1a1a1] border-[#3e3e3e] hover:bg-[#2a2a2a]'}`}>
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition ${form.scope.sectors.includes(s) ? 'bg-[#0842A0] text-white border-emerald-600' : 'bg-[#252525] text-[#b8b8b8] border-[#3e3e3e] hover:bg-[#2a2a2a]'}`}>
                     {s}
                   </button>
                 ))}
@@ -195,21 +195,21 @@ export const UsersView = () => {
           <table className="w-full text-right">
             <thead>
               <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">اسم المستخدم</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الاسم المعروض</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الدور</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">النطاق</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الحالة</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">اسم المستخدم</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الاسم المعروض</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الدور</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">النطاق</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الحالة</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {users.map((u) => (
                 <tr key={u.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
                   <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4]">{u.username}</td>
-                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{u.display_name}</td>
+                  <td className="px-4 py-3 text-sm text-[#b8b8b8]">{u.display_name}</td>
                   <td className="px-4 py-3">{u.role_name ? <Badge variant="info">{u.role_name}</Badge> : <Badge>{u.role}</Badge>}</td>
-                  <td className="px-4 py-3 text-xs text-[#a1a1a1] max-w-[260px]">
+                  <td className="px-4 py-3 text-xs text-[#b8b8b8] max-w-[260px]">
                     {(!u.scope || (!u.scope.districts?.length && !u.scope.sectors?.length)) ? 'عام' :
                       <>
                         {u.scope.districts?.map((d) => <span key={d} className="inline-block bg-[#2a2a2a] rounded px-1.5 py-0.5 ml-1 mb-1">{d}</span>)}
@@ -224,14 +224,14 @@ export const UsersView = () => {
                   <td className="px-4 py-3">
                     <div className="flex gap-1">
                       <button onClick={() => { setPwUser(u); setPw({ current: '', next: '' }); setPwErr(''); }} className="p-2 rounded-lg hover:bg-[rgba(8,66,160,0.1)] text-[#87a9ff]" title="تغيير كلمة المرور"><KeyRound className="w-4 h-4" /></button>
-                      <button onClick={() => openEdit(u)} className="p-2 rounded-lg hover:bg-[#2a2a2a] text-[#a1a1a1]" title="تعديل"><ShieldCheck className="w-4 h-4" /></button>
+                      <button onClick={() => openEdit(u)} className="p-2 rounded-lg hover:bg-[#2a2a2a] text-[#b8b8b8]" title="تعديل"><ShieldCheck className="w-4 h-4" /></button>
                       <button onClick={() => onDelete(u)} disabled={u.id === me?.id} className="p-2 rounded-lg hover:bg-[rgba(248,113,113,0.12)] text-[#ffb4ab] disabled:opacity-40 disabled:cursor-not-allowed" title="حذف"><Trash2 className="w-4 h-4" /></button>
                     </div>
                   </td>
                 </tr>
               ))}
               {!loading && users.length === 0 && (
-                <tr><td colSpan={6} className="px-4 py-12 text-center text-[#a1a1a1]">لا يوجد مستخدمون</td></tr>
+                <tr><td colSpan={6} className="px-4 py-12 text-center text-[#b8b8b8]">لا يوجد مستخدمون</td></tr>
               )}
             </tbody>
           </table>

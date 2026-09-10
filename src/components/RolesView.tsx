@@ -28,7 +28,7 @@ export const RolesView = () => {
     return (
       <div className="space-y-6">
         <h2 className="text-2xl font-bold text-[#d4d4d4]">الأدوار والصلاحيات</h2>
-        <Card className="p-8 text-center text-[#a1a1a1]">ليس لديك صلاحية للوصول إلى تعريف الأدوار.</Card>
+        <Card className="p-8 text-center text-[#b8b8b8]">ليس لديك صلاحية للوصول إلى تعريف الأدوار.</Card>
       </div>
     );
   }
@@ -85,7 +85,7 @@ export const RolesView = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-2xl font-bold text-[#d4d4d4]">الأدوار والصلاحيات</h2>
-          <p className="text-sm text-[#a1a1a1] mt-1">عرّف أدوارًا بصلاحيات مرنة قابلة للتعديل.</p>
+          <p className="text-sm text-[#b8b8b8] mt-1">عرّف أدوارًا بصلاحيات مرنة قابلة للتعديل.</p>
         </div>
         <Button icon={Plus} onClick={openCreate}>دور جديد</Button>
       </div>
@@ -95,19 +95,19 @@ export const RolesView = () => {
           <table className="w-full text-right">
             <thead>
               <tr className="bg-[#2a2a2a] border-b border-[#3e3e3e] text-xs">
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الدور</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">الوصف</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">عدد الصلاحيات</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">النوع</th>
-                <th className="px-4 py-3 font-semibold text-[#a1a1a1]">إجراءات</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الدور</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">الوصف</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">عدد الصلاحيات</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">النوع</th>
+                <th className="px-4 py-3 font-semibold text-[#b8b8b8]">إجراءات</th>
               </tr>
             </thead>
             <tbody>
               {roles.map((r) => (
                 <tr key={r.id} className="border-b border-[#333333] hover:bg-[#2a2a2a]/50 transition-colors">
                   <td className="px-4 py-3 text-sm font-medium text-[#d4d4d4]">{r.name}</td>
-                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">{r.description}</td>
-                  <td className="px-4 py-3 text-sm text-[#a1a1a1]">
+                  <td className="px-4 py-3 text-sm text-[#b8b8b8]">{r.description}</td>
+                  <td className="px-4 py-3 text-sm text-[#b8b8b8]">
                     {r.permissions.includes('*') ? 'كل الصلاحيات' : r.permissions.length}
                   </td>
                   <td className="px-4 py-3">
@@ -126,7 +126,7 @@ export const RolesView = () => {
                 </tr>
               ))}
               {!loading && roles.length === 0 && (
-                <tr><td colSpan={5} className="px-4 py-12 text-center text-[#a1a1a1]">لا توجد أدوار</td></tr>
+                <tr><td colSpan={5} className="px-4 py-12 text-center text-[#b8b8b8]">لا توجد أدوار</td></tr>
               )}
             </tbody>
           </table>
@@ -145,7 +145,7 @@ export const RolesView = () => {
             <div className="space-y-4">
               {PERMISSION_GROUPS.map((grp) => (
                 <div key={grp.group} className="border border-[#3e3e3e] rounded-xl p-3">
-                  <p className="text-xs font-bold text-[#a1a1a1] mb-2">{grp.group}</p>
+                  <p className="text-xs font-bold text-[#b8b8b8] mb-2">{grp.group}</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
                     {grp.items.map((p) => (
                       <label key={p.key} className="flex items-center gap-2 text-sm text-[#d4d4d4] cursor-pointer">

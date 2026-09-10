@@ -42,7 +42,7 @@ export const MobileNavAccordion = ({
       >
         <span
           className={`inline-flex items-center justify-center w-9 h-9 rounded-xl ${
-            isActive ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'bg-[#2a2a2a] text-[#a1a1a1]'
+            isActive ? 'bg-[rgba(8,66,160,0.15)] text-[#87a9ff]' : 'bg-[#2a2a2a] text-[#b8b8b8]'
           }`}
         >
           <GroupIcon className="w-4.5 h-4.5" />
@@ -74,7 +74,7 @@ export const MobileNavAccordion = ({
                 className={`flex items-center gap-3 w-full px-4 py-3 pe-12 text-right transition-colors ${
                   active
                     ? 'bg-[rgba(8,66,160,0.1)] text-[#87a9ff] font-semibold'
-                    : 'text-[#a1a1a1] hover:bg-[#2a2a2a]'
+                    : 'text-[#b8b8b8] hover:bg-[#2a2a2a]'
                 }`}
               >
                 <span

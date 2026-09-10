@@ -31,7 +31,7 @@ export const StrategicGoalsView = () => {
           <Target className="w-7 h-7" />
           <h2 className="text-2xl font-bold">الأهداف الاستراتيجية 2026–2031</h2>
         </div>
-        <p className="text-[#a1a1a1] leading-relaxed max-w-3xl">{VISION}</p>
+        <p className="text-[#b8b8b8] leading-relaxed max-w-3xl">{VISION}</p>
       </div>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -46,7 +46,7 @@ export const StrategicGoalsView = () => {
                 <span className="text-xs font-bold text-[#71717a] tabular-nums">الهدف {i + 1}</span>
               </div>
               <h3 className="text-base font-bold text-[#d4d4d4] leading-snug mb-2">{p.name}</h3>
-              <p className="text-sm text-[#a1a1a1] leading-relaxed">{DESCRIPTIONS[p.id] ?? ''}</p>
+              <p className="text-sm text-[#b8b8b8] leading-relaxed">{DESCRIPTIONS[p.id] ?? ''}</p>
             </Card>
           );
         })}

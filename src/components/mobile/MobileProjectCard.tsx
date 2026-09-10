@@ -21,7 +21,7 @@ export const MobileProjectCard = ({ project, onClick }: MobileProjectCardProps) 
       <ChevronLeft className="w-5 h-5 text-[#52525b] shrink-0 mt-1" />
     </div>
 
-    <div className="flex items-center gap-2 text-xs text-[#a1a1a1] mb-3">
+    <div className="flex items-center gap-2 text-xs text-[#b8b8b8] mb-3">
       <span className="inline-flex items-center gap-1">
         <MapPin className="w-3.5 h-3.5" />
         {project.district}
@@ -42,7 +42,7 @@ export const MobileProjectCard = ({ project, onClick }: MobileProjectCardProps) 
 
     <div className="flex items-center justify-between mt-3 pt-3 border-t border-[#333333]">
       <span className="text-sm font-bold text-[#d4d4d4] tabular-nums">{formatCurrency(project.cost)}</span>
-      <span className="text-xs text-[#a1a1a1] tabular-nums">{formatNum(project.beneficiaries)} مستفيد</span>
+      <span className="text-xs text-[#b8b8b8] tabular-nums">{formatNum(project.beneficiaries)} مستفيد</span>
     </div>
   </button>
 );

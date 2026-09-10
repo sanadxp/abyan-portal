@@ -22,7 +22,7 @@ export const NewsDetailView = ({ id, onBack }: { id: string; onBack: () => void 
 
   return (
     <div className="space-y-6 animate-in">
-      <Button variant="ghost" icon={ArrowRight} onClick={onBack} className="text-[#a1a1a1]">
+      <Button variant="ghost" icon={ArrowRight} onClick={onBack} className="text-[#b8b8b8]">
         رجوع
       </Button>
 
@@ -70,7 +70,7 @@ export const NewsDetailView = ({ id, onBack }: { id: string; onBack: () => void 
             <h1 className="text-2xl sm:text-3xl font-bold text-[#d4d4d4] leading-snug mb-4">{post.title}</h1>
 
             {post.excerpt && (
-              <p className="text-base text-[#a1a1a1] leading-relaxed mb-6 border-r-4 border-[rgba(8,66,160,0.25)] pr-4">
+              <p className="text-base text-[#b8b8b8] leading-relaxed mb-6 border-r-4 border-[rgba(8,66,160,0.25)] pr-4">
                 {post.excerpt}
               </p>
             )}

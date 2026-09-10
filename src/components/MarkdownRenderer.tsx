@@ -12,7 +12,7 @@ const components = {
     <h3 className="text-base font-bold text-[#d4d4d4] mb-2 mt-3">{children}</h3>
   ),
   h4: ({ children }: { children?: React.ReactNode }) => (
-    <h4 className="text-sm font-bold text-[#a1a1a1] mb-1 mt-2">{children}</h4>
+    <h4 className="text-sm font-bold text-[#b8b8b8] mb-1 mt-2">{children}</h4>
   ),
   p: ({ children }: { children?: React.ReactNode }) => (
     <p className="text-sm leading-relaxed mb-3 last:mb-0">{children}</p>
@@ -21,7 +21,7 @@ const components = {
     <strong className="font-bold text-[#d4d4d4]">{children}</strong>
   ),
   em: ({ children }: { children?: React.ReactNode }) => (
-    <em className="italic text-[#a1a1a1]">{children}</em>
+    <em className="italic text-[#b8b8b8]">{children}</em>
   ),
   ul: ({ children }: { children?: React.ReactNode }) => (
     <ul className="list-disc mr-5 mb-3 space-y-1 text-sm">{children}</ul>
@@ -33,7 +33,7 @@ const components = {
     <li className="leading-relaxed">{children}</li>
   ),
   blockquote: ({ children }: { children?: React.ReactNode }) => (
-    <blockquote className="border-r-4 border-emerald-400 pr-4 py-2 mb-3 bg-[rgba(8,66,160,0.1)]/50 rounded-lg text-[#a1a1a1] text-sm">{children}</blockquote>
+    <blockquote className="border-r-4 border-emerald-400 pr-4 py-2 mb-3 bg-[rgba(8,66,160,0.1)]/50 rounded-lg text-[#b8b8b8] text-sm">{children}</blockquote>
   ),
   code: ({ className, children }: { className?: string; children?: React.ReactNode }) => {
     const isBlock = className?.includes('language-');
