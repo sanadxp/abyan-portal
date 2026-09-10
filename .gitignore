@@ -69,6 +69,9 @@ desktop-home.png
 mobile-home.png
 mobile-projects.png
 
+# Playwright test results
+test-results/
+
 # Excel source files
 update_new.xlsx
 *نسخة.xlsx
