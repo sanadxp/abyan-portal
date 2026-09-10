@@ -12,7 +12,6 @@ const DARK_THEME = {
   yAxis: { axisLine: { lineStyle: { color: '#3e3e3e' } }, axisTick: { lineStyle: { color: '#3e3e3e' } }, axisLabel: { color: '#a1a1a1' }, splitLine: { lineStyle: { color: '#2a2a2a' } } },
 };
 
-
 export const PILLAR_HEX: Record<string, string> = {
   FSL: '#4db6ac',
   INFRA: '#fbbf24',
@@ -24,18 +23,18 @@ export const PILLAR_HEX: Record<string, string> = {
 
 const STATUS_HEX = ['#f87171', '#fbbf24', '#67e8f9', '#c084fc', '#94a3b8', '#4db6ac'];
 const PRIORITY_HEX: Record<string, string> = {
-  طارئ: '#ef4444',
-  متوسط: '#f59e0b',
-  منخفض: '#10b981',
+  طارئ: '#f87171',
+  متوسط: '#fbbf24',
+  منخفض: '#4db6ac',
 };
 
 const statusColor = (name: string) => STATUS_HEX[STATUS_LIST.findIndex((s) => s === name)] || '#4db6ac';
 
 export function statusPieOption(rows: CountCost[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
-    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-    legend: { bottom: 0, textStyle: { fontFamily: FONT }, type: 'scroll' },
+    ...DARK_THEME,
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    legend: { ...DARK_THEME.legend, bottom: 0, type: 'scroll' },
     series: [
       {
         type: 'pie',
@@ -50,11 +49,11 @@ export function statusPieOption(rows: CountCost[]): EChartsOption {
 
 export function statusBarOption(rows: CountCost[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 16, bottom: 8, top: 24, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    xAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT, interval: 0, fontSize: 10, hideOverlap: true } },
-    yAxis: { type: 'value' },
+    xAxis: { ...DARK_THEME.xAxis, type: 'category', data: rows.map((r) => r.name), axisLabel: { ...DARK_THEME.xAxis.axisLabel, fontFamily: FONT, interval: 0, fontSize: 10, hideOverlap: true } },
+    yAxis: { ...DARK_THEME.yAxis, type: 'value' },
     series: [
       {
         type: 'bar',
@@ -67,14 +66,14 @@ export function statusBarOption(rows: CountCost[]): EChartsOption {
 
 export function pillarBarOption(rows: PillarAgg[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 8, bottom: 8, top: 32, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['عدد المشاريع', 'التكلفة'] },
-    xAxis: { type: 'category', data: rows.map((r) => r.id), axisLabel: { fontFamily: FONT } },
+    legend: { ...DARK_THEME.legend, top: 0, data: ['عدد المشاريع', 'التكلفة'] },
+    xAxis: { ...DARK_THEME.xAxis, type: 'category', data: rows.map((r) => r.id) },
     yAxis: [
-      { type: 'value', name: 'عدد' },
-      { type: 'value', name: 'تكلفة', axisLabel: { formatter: (v: any) => (v / 1e6).toFixed(0) + 'M' } },
+      { ...DARK_THEME.yAxis, type: 'value', name: 'عدد' },
+      { ...DARK_THEME.yAxis, type: 'value', name: 'تكلفة', axisLabel: { formatter: (v: any) => (v / 1e6).toFixed(0) + 'M' } },
     ],
     series: [
       {
@@ -91,7 +90,7 @@ export function pillarBarOption(rows: PillarAgg[]): EChartsOption {
 export function pillarRadarOption(rows: PillarAgg[]): EChartsOption {
   const max = Math.max(...rows.map((r) => r.count), 1);
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     tooltip: { ...DARK_THEME.tooltip },
     radar: { indicator: rows.map((r) => ({ name: r.id, max })), radius: '65%' },
     series: [
@@ -113,9 +112,9 @@ export function pillarRadarOption(rows: PillarAgg[]): EChartsOption {
 
 export function priorityDoughnutOption(rows: CountCost[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
-    tooltip: { trigger: 'item', formatter: '{b}: {c} ({d}%)' },
-    legend: { bottom: 0, textStyle: { fontFamily: FONT } },
+    ...DARK_THEME,
+    tooltip: { ...DARK_THEME.tooltip, trigger: 'item', formatter: '{b}: {c} ({d}%)' },
+    legend: { ...DARK_THEME.legend, bottom: 0 },
     series: [
       {
         type: 'pie',
@@ -133,11 +132,11 @@ export function districtBarOption(rows: DistrictAgg[], metric: 'count' | 'cost' 
   const GREEN_STOPS = ['#1a3a2a', '#1f4d3a', '#2a6650', '#358068', '#4db6ac', '#5cc4b8', '#6dd5ca'];
   const max = Math.max(1, ...data.map((r) => (metric === 'cost' ? r.cost : r.count)));
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 24, bottom: 8, top: 16, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    xAxis: { type: 'value' },
-    yAxis: { type: 'category', data: data.map((r) => r.name), axisLabel: { fontFamily: FONT } },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'category', data: data.map((r) => r.name) },
     series: [
       {
         type: 'bar',
@@ -156,14 +155,15 @@ export function districtBarOption(rows: DistrictAgg[], metric: 'count' | 'cost' 
 export function sectorBarOption(rows: CountCost[]): EChartsOption {
   const data = [...rows].reverse();
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 16, bottom: 8, top: 16, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    xAxis: { type: 'value' },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
     yAxis: {
+      ...DARK_THEME.yAxis,
       type: 'category',
       data: data.map((r) => r.name),
-      axisLabel: { fontFamily: FONT, fontSize: 10, width: 170, overflow: 'truncate' },
+      axisLabel: { ...DARK_THEME.yAxis.axisLabel, fontSize: 10, width: 170, overflow: 'truncate' },
     },
     series: [
       {
@@ -177,11 +177,11 @@ export function sectorBarOption(rows: CountCost[]): EChartsOption {
 
 export function timelineLineOption(rows: YearAgg[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 16, bottom: 8, top: 24, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis' },
-    xAxis: { type: 'category', data: rows.map((r) => r.year), axisLabel: { fontFamily: FONT } },
-    yAxis: { type: 'value', name: 'مشاريع' },
+    xAxis: { ...DARK_THEME.xAxis, type: 'category', data: rows.map((r) => r.year) },
+    yAxis: { ...DARK_THEME.yAxis, type: 'value', name: 'مشاريع' },
     series: [
       {
         type: 'line',
@@ -199,15 +199,16 @@ const SOURCE_COLORS = ['#f87171', '#67e8f9', '#94a3b8', '#c084fc', '#4db6ac'];
 
 export function sourceBarOption(rows: CountCost[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 16, bottom: 8, top: 24, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
     xAxis: {
+      ...DARK_THEME.xAxis,
       type: 'category',
       data: rows.map((r) => r.name),
-      axisLabel: { fontFamily: FONT, interval: 0, fontSize: 9, hideOverlap: true },
+      axisLabel: { ...DARK_THEME.xAxis.axisLabel, interval: 0, fontSize: 9, hideOverlap: true },
     },
-    yAxis: { type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'value' },
     series: [
       {
         type: 'bar',
@@ -224,11 +225,11 @@ export function sourceBarOption(rows: CountCost[]): EChartsOption {
 export function populationBarOption(rows: { name: string; population: number }[]): EChartsOption {
   const data = [...rows].sort((a, b) => b.population - a.population);
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 24, bottom: 8, top: 16, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p: any) => `${p[0].name}: ${formatNum(p[0].value)} نسمة` },
-    xAxis: { type: 'value' },
-    yAxis: { type: 'category', data: data.map((r) => r.name), axisLabel: { fontFamily: FONT } },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'category', data: data.map((r) => r.name) },
     series: [
       {
         type: 'bar',
@@ -241,12 +242,12 @@ export function populationBarOption(rows: { name: string; population: number }[]
 
 export function genderStackedOption(rows: { name: string; males: number; females: number }[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 24, bottom: 8, top: 32, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['ذكور', 'إناث'] },
-    xAxis: { type: 'value' },
-    yAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT } },
+    legend: { ...DARK_THEME.legend, top: 0, data: ['ذكور', 'إناث'] },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'category', data: rows.map((r) => r.name) },
     series: [
       { name: 'ذكور', type: 'bar', stack: 'g', data: rows.map((r) => r.males), itemStyle: { color: '#60a5fa' }, barWidth: '60%' },
       { name: 'إناث', type: 'bar', stack: 'g', data: rows.map((r) => r.females), itemStyle: { color: '#f472b6' } },
@@ -256,18 +257,18 @@ export function genderStackedOption(rows: { name: string; males: number; females
 
 export function areaBarOption(rows: { name: string; area: number; density: number }[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 8, bottom: 8, top: 32, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['المساحة (كم²)', 'الكثافة/كم²'] },
-    xAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT, fontSize: 10, hideOverlap: true } },
+    legend: { ...DARK_THEME.legend, top: 0, data: ['المساحة (كم²)', 'الكثافة/كم²'] },
+    xAxis: { ...DARK_THEME.xAxis, type: 'category', data: rows.map((r) => r.name), axisLabel: { ...DARK_THEME.xAxis.axisLabel, fontSize: 10, hideOverlap: true } },
     yAxis: [
-      { type: 'value', name: 'كم²' },
-      { type: 'value', name: 'نسمة/كم²' },
+      { ...DARK_THEME.yAxis, type: 'value', name: 'كم²' },
+      { ...DARK_THEME.yAxis, type: 'value', name: 'نسمة/كم²' },
     ],
     series: [
       { name: 'المساحة (كم²)', type: 'bar', data: rows.map((r) => r.area), itemStyle: { color: '#4db6ac', borderRadius: [6, 6, 0, 0] }, barWidth: '50%' },
-      { name: 'الكثافة/كم²', type: 'line', yAxisIndex: 1, data: rows.map((r) => r.density), itemStyle: { color: '#f59e0b' }, smooth: true },
+      { name: 'الكثافة/كم²', type: 'line', yAxisIndex: 1, data: rows.map((r) => r.density), itemStyle: { color: '#fbbf24' }, smooth: true },
     ],
   };
 }
@@ -275,11 +276,11 @@ export function areaBarOption(rows: { name: string; area: number; density: numbe
 export function displacedBarOption(rows: { name: string; displaced: number }[]): EChartsOption {
   const data = [...rows].sort((a, b) => b.displaced - a.displaced);
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 24, bottom: 8, top: 16, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: (p: any) => `${p[0].name}: ${formatNum(p[0].value)} نازح` },
-    xAxis: { type: 'value' },
-    yAxis: { type: 'category', data: data.map((r) => r.name), axisLabel: { fontFamily: FONT } },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'category', data: data.map((r) => r.name) },
     series: [
       {
         type: 'bar',
@@ -292,27 +293,27 @@ export function displacedBarOption(rows: { name: string; displaced: number }[]):
 
 export function livelihoodStackedOption(rows: { name: string; farmers: number; fishermen: number }[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 24, bottom: 8, top: 32, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['مزارعون', 'صيادون'] },
-    xAxis: { type: 'value' },
-    yAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT } },
+    legend: { ...DARK_THEME.legend, top: 0, data: ['مزارعون', 'صيادون'] },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'category', data: rows.map((r) => r.name) },
     series: [
       { name: 'مزارعون', type: 'bar', stack: 'l', data: rows.map((r) => r.farmers), itemStyle: { color: '#4db6ac' }, barWidth: '60%' },
-      { name: 'صيادون', type: 'bar', stack: 'l', data: rows.map((r) => r.fishermen), itemStyle: { color: '#06b6d4' } },
+      { name: 'صيادون', type: 'bar', stack: 'l', data: rows.map((r) => r.fishermen), itemStyle: { color: '#67e8f9' } },
     ],
   };
 }
 
 export function coverageBarOption(rows: { name: string; ben: number; population: number }[]): EChartsOption {
   return {
-    textStyle: { fontFamily: FONT },
+    ...DARK_THEME,
     grid: { left: 8, right: 24, bottom: 8, top: 32, containLabel: true },
     tooltip: { ...DARK_THEME.tooltip, trigger: 'axis', axisPointer: { type: 'shadow' } },
-    legend: { top: 0, textStyle: { fontFamily: FONT }, data: ['المستفيدون', 'السكان'] },
-    xAxis: { type: 'value' },
-    yAxis: { type: 'category', data: rows.map((r) => r.name), axisLabel: { fontFamily: FONT } },
+    legend: { ...DARK_THEME.legend, top: 0, data: ['المستفيدون', 'السكان'] },
+    xAxis: { ...DARK_THEME.xAxis, type: 'value' },
+    yAxis: { ...DARK_THEME.yAxis, type: 'category', data: rows.map((r) => r.name) },
     series: [
       { name: 'المستفيدون', type: 'bar', data: rows.map((r) => r.ben), itemStyle: { color: '#5cc4b8', borderRadius: [0, 6, 6, 0] }, barWidth: '55%' },
       { name: 'السكان', type: 'bar', data: rows.map((r) => r.population), itemStyle: { color: '#52525b', borderRadius: [0, 6, 6, 0] } },
