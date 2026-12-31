@@ -26,7 +26,7 @@ const empty: ProjectInput = {
   pillar: 'GOV',
   district: DISTRICTS[0],
   location: '',
-  status: 'بحاجة لدراسة',
+  status: 'مسودة',
   priority: 'متوسط',
   progress: 0,
   cost: 0,

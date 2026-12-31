@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { API_BASE } from './store';
+import { csrfHeaders } from './lib/csrf';
 import { PUBLIC_PERMS, type Scope, inScope } from './lib/rbac';
 
 export interface AuthUser {
@@ -68,7 +69,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const login = useCallback(async (username: string, password: string) => {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 15_000);
-    const r = await fetch('/api/auth/login', {
+    const r = await fetch(`${API_BASE}/api/auth/login`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       credentials: 'include',
@@ -91,7 +92,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+    await fetch(`${API_BASE}/api/auth/logout`, { method: 'POST', credentials: 'include', headers: csrfHeaders() });
     setUser(null);
   }, []);
 
@@ -111,14 +112,18 @@ function hasPerm(user: AuthUser | null, p: string): boolean {
 
 // Compatibility helpers (derived from permissions).
 export const canEdit = (u?: AuthUser | null): boolean => !!u && (hasPerm(u, 'projects:update') || hasPerm(u, 'projects:create'));
-export const canDelete = (u?: AuthUser | null): boolean => !!u && hasPerm(u, 'projects:delete');
+export const canDelete = (u?: AuthUser | null): boolean => !!u && ['super_admin', 'admin'].includes(u.role);
 export const canManageUsers = (u?: AuthUser | null): boolean => !!u && hasPerm(u, 'users:manage');
+export const isAdminRole = (u?: AuthUser | null): boolean => !!u && ['super_admin', 'admin'].includes(u.role);
 
 export function usePermissions() {
   const { user } = useAuth();
   const can = (p: string) => hasPerm(user, p);
   const canAny = (ps: string[]) => ps.some((p) => hasPerm(user, p));
-  const isGlobal = !user || (!user.scope?.districts?.length && !user.scope?.sectors?.length);
+  const isGlobal =
+    !user ||
+    (!user.scope?.districts?.length && !user.scope?.sectors?.length) ||
+    (user.scope?.districts || []).includes('كل المديريات');
   const scopeMatches = (project: { district?: string; sector?: string; pillar?: string }) => inScope(user?.scope, project);
   return { can, canAny, isGlobal, inScope: scopeMatches, user };
 }

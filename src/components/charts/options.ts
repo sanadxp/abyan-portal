@@ -21,7 +21,18 @@ export const PILLAR_HEX: Record<string, string> = {
   GOV: '#94a3b8',
 };
 
-const STATUS_HEX = ['#f87171', '#fbbf24', '#67e8f9', '#c084fc', '#94a3b8', '#4db6ac'];
+const STATUS_HEX = [
+  '#94a3b8',
+  '#67e8f9',
+  '#a78bfa',
+  '#818cf8',
+  '#fbbf24',
+  '#22c55e',
+  '#f59e0b',
+  '#f87171',
+  '#4db6ac',
+  '#71717a',
+];
 const PRIORITY_HEX: Record<string, string> = {
   طارئ: '#f87171',
   متوسط: '#fbbf24',
