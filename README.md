@@ -34,7 +34,7 @@
 - **المشاركة المجتمعية**: وحدة **الشكاوى** و**المقترحات** (عرض والرد) بصلاحيات مخصصة (`complaints:view/respond`، `proposals:view/respond`)، مع إرسال عام للجمهور.
 - **إدارة الصلاحيات (RBAC)**: واجهة `RolesView` لتعريف الأدوار وتخصيص صلاحياتها ونطاقاتها (مديريات/قطاعات) عبر `roles:manage`.
 - **إدارة المستخدمين**: `UsersView` بصلاحيات ونطاقات (`users:manage`).
-- **صحة المنصة/المدقق**: `SystemView` يعرض سجل المدقق والجلسات (`system:view`) + `GET /api/health` للتحقق من الحالة.
+- **صحة المنصة/المدقق**: `SystemView` يعرض سجل المدقق والجلسات (`system:view`) + `GET /health` للتحقق من الحالة.
 - **شعارات الجهات الداعمة** معروضة في الترويسة (غير تفاعلية).
 - **هوية بصرية**: أيقونة العلامة (favicon/og) بتدرّج أخضر، وشعار SVG مضمّن في `Logo.tsx`.
 - **أداء محسّن**: Code splitting عبر `React.lazy()` (الحزمة الرئيسية ~354 KB بدلاً من ~2,800 KB) وتحميل كسول للمكونات الثقيلة.
@@ -76,7 +76,7 @@
 - `node:crypto` باستخدام scrypt لتجزئة كلمات المرور
 - حماية CSRF + ملفات تعريف ارتباط للجلسات (HttpOnly / SameSite / Secure) + حدّ معدّل لتسجيل الدخول
 - **Shutdown رشيق**: معالجات `SIGTERM`/`SIGINT` لإغلاق متواصل مع فاصل 10 ثوانٍ
-- **`GET /api/health`**: نقطة نهاية للتحقق من صحة الخادم وقاعدة البيانات
+- **`GET /health`**: نقطة نهاية للتحقق من صحة الخادم وقاعدة البيانات
 
 **أدوات الفحص (Lint):**
 
@@ -164,7 +164,7 @@ npm run server
 
 | الملف | الغرض |
 | --- | --- |
-| `server/index.mjs` | خادم `node:http`؛ يحوي كل معالجات المسارات (مشاريع/مصادقة/مستخدمون/إصدارات/مستجدات)، يبدأ البذر من `src/data/projects.json` إن كانت فارغة، يخدم SPA المبني، ويُشغّل نسخًا احتياطيًا دوريًا. يشمل: `GET /api/health` للتحقق من الحالة، shutdown رشيق (`SIGTERM`/`SIGINT`)، وفهرسة SQLite محسّنة. |
+| `server/index.mjs` | خادم `node:http`؛ يحوي كل معالجات المسارات (مشاريع/مصادقة/مستخدمون/إصدارات/مستجدات)، يبدأ البذر من `src/data/projects.json` إن كانت فارغة، يخدم SPA المبني، ويُشغّل نسخًا احتياطيًا دوريًا. يشمل: `GET /health` للتحقق من الحالة، shutdown رشيق (`SIGTERM`/`SIGINT`)، وفهرسة SQLite محسّنة. |
 | `server/auth.mjs` | جداول `users`/`sessions`، تجزئة scrypt، جلسات/CSRF، RBAC، حدّ محاولات الدخول، بذر المدير من متغيرات البيئة. |
 | `server/news.mjs` | قاعدة `data/news.db` + رفع صور/فيديو (busboy) + بذر المستجدات. |
 | `server/publications.mjs` | قاعدة `data/publications.db` + تخزين الملفات في `data/files`. |
@@ -212,7 +212,7 @@ npm run server
 - **المقترحات**: `GET /api/proposals` · `POST /api/proposals` (عام، يعيد الرقم المرجعي) · `PUT/DELETE /api/proposals/:id` (رد مع خيار النشر).
 - **المدقق**: `GET /api/audit` (admin).
 - **النسخ الاحتياطي**: `POST /api/backup` · `GET /api/backups` (admin).
-- **الصحة**: `GET /api/health` (عام) — يتحقق من اتصال قاعدة البيانات ويعيد `{"ok":true}`.
+- **الصحة**: `GET /health` (عام) — يتحقق من اتصال قاعدة البيانات ويعيد `{"status":"ok","timestamp":"…"}`.
 
 ## البيانات (Data)
 
