@@ -1,4 +1,5 @@
-import { apiForm } from '../store';
+import { api, apiForm } from '../store';
+import type { Project } from '../data/meta';
 
 export interface ImportRowError {
   row: number;
@@ -13,4 +14,8 @@ export interface ImportResult {
 
 export async function importProjects(form: FormData): Promise<ImportResult> {
   return apiForm<ImportResult>('/api/projects/import', form, 'POST');
+}
+
+export async function listProjects(): Promise<Project[]> {
+  return api<Project[]>('/api/projects');
 }

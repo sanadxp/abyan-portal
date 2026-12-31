@@ -7,9 +7,9 @@ async function authFetch(url: string, options: RequestInit = {}) {
   const { headers: optHeaders, ...rest } = options;
   const full = url.startsWith('http') ? url : `${API_BASE}${url}`;
   const r = await fetch(full, {
+    ...rest,
     credentials: 'include',
     headers: { 'Content-Type': 'application/json', ...extra, ...(optHeaders || {}) },
-    ...rest,
   });
   if (!r.ok) {
     let m = 'تعذر تنفيذ العملية';
@@ -37,6 +37,11 @@ export interface Complaint {
   response: string;
   status: string;
   assigned_to: string;
+  due_date?: string;
+  published?: number;
+  response_published_at?: string;
+  overdue?: boolean;
+  days_left?: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -53,6 +58,11 @@ export interface Proposal {
   response: string;
   status: string;
   assigned_to: string;
+  due_date?: string;
+  published?: number;
+  response_published_at?: string;
+  overdue?: boolean;
+  days_left?: number | null;
   created_at: string;
   updated_at: string;
 }
@@ -96,7 +106,7 @@ export const submitComplaint = (p: ComplaintSubmit) =>
     body: JSON.stringify(p),
   }).then((r) => {
     if (!r.ok) throw new Error('تعذر الإرسال');
-    return r.json();
+    return r.json() as Promise<{ ok: boolean; id: string; ref_code?: string }>;
   });
 export const submitProposal = (p: ProposalSubmit) =>
   fetch(`${API_BASE}/api/proposals`, {
@@ -105,14 +115,14 @@ export const submitProposal = (p: ProposalSubmit) =>
     body: JSON.stringify(p),
   }).then((r) => {
     if (!r.ok) throw new Error('تعذر الإرسال');
-    return r.json();
+    return r.json() as Promise<{ ok: boolean; id: string; ref_code?: string }>;
   });
 
 export const listComplaints = () => authFetch('/api/complaints') as Promise<{ items: Complaint[] }>;
-export const respondComplaint = (id: string, b: { status?: string; response?: string }) =>
+export const respondComplaint = (id: string, b: { status?: string; response?: string; published?: boolean; due_date?: string }) =>
   authFetch(`/api/complaints/${id}`, { method: 'PUT', body: JSON.stringify(b) });
 export const listProposals = () => authFetch('/api/proposals') as Promise<{ items: Proposal[] }>;
-export const respondProposal = (id: string, b: { status?: string; response?: string }) =>
+export const respondProposal = (id: string, b: { status?: string; response?: string; published?: boolean; due_date?: string }) =>
   authFetch(`/api/proposals/${id}`, { method: 'PUT', body: JSON.stringify(b) });
 
 export const listDocuments = (projectId: string) =>

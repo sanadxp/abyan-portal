@@ -24,7 +24,7 @@ interface Props {
 const PAGE_SIZE = 20;
 
 export const AdminView = ({ projects, addProject, updateProject, deleteProject, resetData, reload }: Props) => {
-  const { can, inScope } = usePermissions();
+  const { can, inScope, user } = usePermissions();
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('الكل');
   const [pillarFilter, setPillarFilter] = useState('الكل');
@@ -109,9 +109,9 @@ export const AdminView = ({ projects, addProject, updateProject, deleteProject, 
 
   const totalCost = filtered.reduce((s, p) => s + (p.cost || 0), 0);
   const canCreate = can('projects:create');
-  const canImport = can('projects:import');
-  const canExport = can('projects:export');
-  const canDeleteP = can('projects:delete');
+  const canImport = !!user && ['super_admin', 'admin'].includes(user.role);
+  const canExport = can('projects:view');
+  const canDeleteP = !!user && ['super_admin', 'admin'].includes(user.role);
 
   const downloadBlob = (blob: Blob, filename: string) => {
     const url = URL.createObjectURL(blob);

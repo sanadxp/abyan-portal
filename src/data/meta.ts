@@ -1,12 +1,27 @@
 // Auto-generated metadata & taxonomy for the Abyan development portal.
 // Derived from abyan_data.xlsx (4 sheets, 1383 projects).
+// الحالات والمراحل معتمدة من «دليل منصة بوابة أبين للتنمية» (2026).
 
 export type ProjectSource = 'stalled' | 'completed_study' | 'estimated_value' | 'needs_study' | 'custom';
-export type ProjectStatus = 'متعثر' | 'قيد التنفيذ' | 'دراسة مكتملة' | 'بحاجة لدراسة' | 'قيمة تقديرية' | 'مكتمل';
+
+// الحالات العشر للطلب الواردة في المادّة 7.9 من دليل الاستخدام.
+export type ProjectStatus =
+  | 'مسودة'
+  | 'بانتظار المراجعة'
+  | 'قيد المراجعة القطاعية'
+  | 'قيد المراجعة التخطيطية'
+  | 'بانتظار الاعتماد'
+  | 'معتمد'
+  | 'قيد التنفيذ'
+  | 'متعثر'
+  | 'مكتمل'
+  | 'مغلق / ملغى';
+
 export type Priority = 'طارئ' | 'متوسط' | 'منخفض';
 
 export interface Project {
   id: string;
+  ref_code?: string;
   source: ProjectSource;
   name: string;
   sector: string;
@@ -15,6 +30,7 @@ export interface Project {
   districtRaw: string;
   location: string;
   status: ProjectStatus;
+  stage?: string;
   priority: Priority;
   progress: number;
   cost: number;
@@ -22,9 +38,19 @@ export interface Project {
   components: string;
   studyStatus: string;
   agency: string;
+  executor?: string;
   notes: string;
   custom: boolean;
   updatedAt?: string;
+  last_action_at?: string;
+  planned_start?: string;
+  planned_end?: string;
+  approval_note?: string;
+  approval_by?: string;
+  approval_at?: string;
+  closure_type?: string;
+  closure_note?: string;
+  actual_beneficiaries?: number;
 }
 
 export interface Pillar {
@@ -88,18 +114,24 @@ export const PILLARS: Pillar[] = [
 ];
 
 export const STATUS_LIST: ProjectStatus[] = [
-  "متعثر",
-  "قيد التنفيذ",
-  "دراسة مكتملة",
-  "بحاجة لدراسة",
-  "قيمة تقديرية",
-  "مكتمل"
+  'مسودة',
+  'بانتظار المراجعة',
+  'قيد المراجعة القطاعية',
+  'قيد المراجعة التخطيطية',
+  'بانتظار الاعتماد',
+  'معتمد',
+  'قيد التنفيذ',
+  'متعثر',
+  'مكتمل',
+  'مغلق / ملغى',
 ];
+
 export const PRIORITY_LIST: Priority[] = [
   "طارئ",
   "متوسط",
   "منخفض"
 ];
+
 export const SOURCE_LIST: { id: ProjectSource; name: string }[] = [
   { id: 'stalled', name: 'المشاريع المتعثرة' },
   { id: 'completed_study', name: 'ذات دراسة مكتملة' },

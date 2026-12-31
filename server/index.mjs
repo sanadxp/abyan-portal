@@ -58,6 +58,35 @@ import ExcelJS from 'exceljs';
 import { mapSectorToPillar } from './taxonomy.mjs';
 import { parseMultipart } from './uploads.mjs';
 import { handleAdvisorMessage } from './advisor.mjs';
+import {
+  PROJECT_STATUSES,
+  PROJECT_PRIORITIES,
+  PROJECT_PILLARS,
+  PROJECT_DISTRICTS,
+  STAGES,
+  STAGE_BY_KEY,
+  TRANSITION_RULES,
+  CLOSURE_TYPES,
+  STATUS_TO_STAGE,
+  LEGACY_STATUS_MAP,
+  stageOf,
+  initLifecycleTables,
+  migrateProjects,
+  logAction,
+  listActions,
+  listAllActions,
+  computeDataQuality,
+  buildMatchingMatrix,
+  buildMonthlyReport,
+  listMonthlyReports,
+  getMonthlyReport,
+  nextRefCode,
+  makeRef,
+  defaultDueDate,
+  listCitizenRequests,
+  listPublishedResponses,
+  trackCitizenRequest,
+} from './lifecycle.mjs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 try {
@@ -78,18 +107,16 @@ const NO_LISTEN = process.env.NO_LISTEN === '1';
 const DISABLE_BACKUP_SCHEDULER = process.env.DISABLE_BACKUP_SCHEDULER === '1';
 
 const COLUMNS = [
-  'id', 'source', 'name', 'sector', 'pillar', 'district', 'districtRaw',
-  'location', 'status', 'priority', 'progress', 'cost', 'beneficiaries',
-  'components', 'studyStatus', 'agency', 'notes', 'custom', 'updatedAt',
+  'id', 'ref_code', 'source', 'name', 'sector', 'pillar', 'district', 'districtRaw',
+  'location', 'status', 'stage', 'priority', 'progress', 'cost', 'beneficiaries',
+  'components', 'studyStatus', 'agency', 'executor', 'notes', 'custom', 'updatedAt',
+  'last_action_at', 'planned_start', 'planned_end', 'approval_note', 'approval_by',
+  'approval_at', 'closure_type', 'closure_note', 'actual_beneficiaries', 'legacy_status',
 ];
-
-const PROJECT_STATUSES = ['متعثر','قيد التنفيذ','دراسة مكتملة','بحاجة لدراسة','قيمة تقديرية','مكتمل'];
-const PROJECT_PRIORITIES = ['طارئ','متوسط','منخفض'];
-const PROJECT_PILLARS = ['FSL','INFRA','WASH','HUMAN','SOCIAL','GOV'];
-const PROJECT_DISTRICTS = ['زنجبار','خنفر','لودر','مودية','المحفد','أحور','الوضيع','رصد','سرار','سباح','جيشان','كل المديريات'];
 function validateProjectFields(body) {
   const errors = [];
-  if (body.status != null && body.status !== '' && !PROJECT_STATUSES.includes(body.status)) errors.push('الحالة غير صالحة');
+  const statusOk = (s) => PROJECT_STATUSES.includes(s) || Object.prototype.hasOwnProperty.call(LEGACY_STATUS_MAP, s);
+  if (body.status != null && body.status !== '' && !statusOk(body.status)) errors.push('الحالة غير صالحة');
   if (body.priority != null && body.priority !== '' && !PROJECT_PRIORITIES.includes(body.priority)) errors.push('الأولوية غير صالحة');
   if (body.pillar != null && body.pillar !== '' && !PROJECT_PILLARS.includes(body.pillar)) errors.push('الركيزة غير صالحة');
   if (body.district != null && body.district !== '' && !PROJECT_DISTRICTS.includes(body.district)) errors.push('المديرية غير صالحة');
@@ -218,6 +245,8 @@ db.exec(`
 initAuth(db);
 initRBAC(db);
 initAudit();
+initLifecycleTables(db);
+migrateProjects(db);
 
 // Initialize knowledge base
 try {
@@ -230,20 +259,29 @@ try {
 
 db.exec(`
   CREATE TABLE IF NOT EXISTS complaints (
-    id TEXT PRIMARY KEY, ref_code TEXT, citizen_name TEXT, contact TEXT,
+    id TEXT PRIMARY KEY, ref_code TEXT UNIQUE, citizen_name TEXT, contact TEXT,
     district TEXT, sector TEXT, category TEXT, description TEXT, response TEXT,
-    status TEXT, assigned_to TEXT, created_at TEXT, updated_at TEXT
+    status TEXT, assigned_to TEXT, due_date TEXT, published INTEGER DEFAULT 0,
+    response_published_at TEXT, created_at TEXT, updated_at TEXT
   );
   CREATE TABLE IF NOT EXISTS proposals (
-    id TEXT PRIMARY KEY, ref_code TEXT, citizen_name TEXT, contact TEXT,
+    id TEXT PRIMARY KEY, ref_code TEXT UNIQUE, citizen_name TEXT, contact TEXT,
     district TEXT, sector TEXT, title TEXT, description TEXT, response TEXT,
-    status TEXT, assigned_to TEXT, created_at TEXT, updated_at TEXT
+    status TEXT, assigned_to TEXT, due_date TEXT, published INTEGER DEFAULT 0,
+    response_published_at TEXT, created_at TEXT, updated_at TEXT
   );
   CREATE TABLE IF NOT EXISTS project_documents (
     id TEXT PRIMARY KEY, project_id TEXT, title TEXT, category TEXT,
     file_name TEXT, original_name TEXT, file_path TEXT, uploaded_by TEXT, created_at TEXT
   );
 `);
+// إضافة أعمدة المهلة والنشر للجداول القائمة (ترحيل بسيط).
+for (const t of ['complaints', 'proposals']) {
+  const cols = new Set(db.prepare(`PRAGMA table_info(${t})`).all().map((r) => r.name));
+  for (const [c, type] of [['due_date', 'TEXT'], ['published', 'INTEGER DEFAULT 0'], ['response_published_at', 'TEXT']]) {
+    if (!cols.has(c)) db.exec(`ALTER TABLE ${t} ADD COLUMN ${c} ${type}`);
+  }
+}
 
 db.exec(`
   CREATE INDEX IF NOT EXISTS idx_projects_district ON projects(district);
@@ -275,7 +313,14 @@ function seedIfEmpty() {
     `INSERT INTO projects (${COLUMNS.join(',')}) VALUES (${COLUMNS.map(() => '?').join(',')})`,
   );
   for (const r of raw) {
-    insert.run(...COLUMNS.map((c) => (c === 'custom' ? (r.custom ? 1 : 0) : r[c] ?? null)));
+    insert.run(...COLUMNS.map((c) => {
+      if (c === 'custom') return r.custom ? 1 : 0;
+      if (c === 'updatedAt') return r.updatedAt ?? null;
+      if (c === 'status') return LEGACY_STATUS_MAP[r.status] || (PROJECT_STATUSES.includes(r.status) ? r.status : 'مسودة');
+      if (c === 'legacy_status') return Object.prototype.hasOwnProperty.call(LEGACY_STATUS_MAP, r.status) ? r.status : null;
+      if (c === 'stage') return stageOf(LEGACY_STATUS_MAP[r.status] || r.status);
+      return r[c] ?? null;
+    }));
   }
   console.log(`Seeded ${raw.length} projects into SQLite.`);
 }
@@ -325,6 +370,17 @@ function guard(res, user, roles) {
   }
   if (!roles.includes(user.role) && user.role !== 'super_admin') {
     send(res, 403, { error: 'ممنوع' });
+    return true;
+  }
+  return false;
+}
+
+// صلاحيات التشغيل الخاصة بالإدارة (حذف/استيراد/استعادة/نسخ احتياطي)
+// تُقيّد على المسؤول الأعلى ومدير النظام دون قيد في كتالوج الصلاحيات العامة.
+const ADMIN_ROLE_KEYS = ['super_admin', 'admin'];
+function requireAdminRole(res, user) {
+  if (!user || !ADMIN_ROLE_KEYS.includes(user.role)) {
+    send(res, 403, { error: 'ممنوع: يتطلب دور مدير النظام' });
     return true;
   }
   return false;
@@ -534,8 +590,12 @@ const server = http.createServer(async (req, res) => {
       if (fieldErrors.length) return send(res, 400, { error: fieldErrors.join('، ') });
       const pillar = body.pillar || mapSectorToPillar(body.sector || '');
       const id = nextProjectCode(db, pillar);
+      const rawStatus = body.status || 'مسودة';
+      const status = LEGACY_STATUS_MAP[rawStatus] || rawStatus;
+      const now = new Date().toISOString();
       const row = {
         id,
+        ref_code: body.ref_code || nextRefCode(db, body.district || ''),
         source: 'custom',
         name: body.name.trim(),
         sector: body.sector || '',
@@ -543,7 +603,8 @@ const server = http.createServer(async (req, res) => {
         district: body.district || '',
         districtRaw: body.district || '',
         location: body.location || '',
-        status: body.status || 'بحاجة لدراسة',
+        status,
+        stage: stageOf(status),
         priority: body.priority || 'متوسط',
         progress: Math.max(0, Math.min(100, Number(body.progress) || 0)),
         cost: Number(body.cost) || 0,
@@ -551,19 +612,38 @@ const server = http.createServer(async (req, res) => {
         components: body.components || '',
         studyStatus: body.studyStatus || '',
         agency: body.agency || '',
+        executor: body.executor || '',
         notes: body.notes || '',
         custom: 1,
-        updatedAt: new Date().toISOString(),
+        updatedAt: now,
+        last_action_at: now,
+        planned_start: body.planned_start || '',
+        planned_end: body.planned_end || '',
+        approval_note: '',
+        approval_by: '',
+        approval_at: '',
+        closure_type: '',
+        closure_note: '',
+        actual_beneficiaries: Number(body.actual_beneficiaries) || 0,
       };
       db.prepare(`INSERT INTO projects (${COLUMNS.join(',')}) VALUES (${COLUMNS.map(() => '?').join(',')})`).run(
-        ...COLUMNS.map((c) => (c === 'custom' ? 1 : row[c])),
+        ...COLUMNS.map((c) => (c === 'custom' ? 1 : row[c] ?? null)),
       );
+      logAction(db, {
+        project_id: id,
+        actor: req.user?.username || 'anonymous',
+        actor_role: req.user?.role || '',
+        action: 'create',
+        to_status: row.status,
+        to_stage: row.stage,
+        note: 'تسجيل احتياج جديد',
+      });
       auditEvent(req, 'create', 'project', id, { name: row.name });
       return send(res, 201, rowToProject(row));
     }
 
     if (req.method === 'POST' && path === '/api/projects/import') {
-      if (!requirePerm(res, req.user, 'projects:import')) return;
+      if (requireAdminRole(res, req.user)) return;
       const impScope = scopeOf(req.user);
       try {
         const buf = await parseXlsxUpload(req);
@@ -616,7 +696,10 @@ const server = http.createServer(async (req, res) => {
             errors.push({ row: r, reason: 'الاسم فارغ' });
             continue;
           }
-          if (status && !PROJECT_STATUSES.includes(status)) {
+          const lifecycleStatus = status
+            ? (LEGACY_STATUS_MAP[status] || (PROJECT_STATUSES.includes(status) ? status : null))
+            : null;
+          if (status && !lifecycleStatus) {
             errors.push({ row: r, reason: `حالة غير صالحة: ${status}` });
             continue;
           }
@@ -626,8 +709,11 @@ const server = http.createServer(async (req, res) => {
           }
           const pillar = mapSectorToPillar(sector);
           const id = nextProjectCode(db, pillar);
+          const st = lifecycleStatus || 'مسودة';
+          const now = new Date().toISOString();
           const newRow = {
             id,
+            ref_code: nextRefCode(db, district),
             source: 'custom',
             name,
             sector,
@@ -635,7 +721,8 @@ const server = http.createServer(async (req, res) => {
             district,
             districtRaw: district,
             location,
-            status: status || 'بحاجة لدراسة',
+            status: st,
+            stage: stageOf(st),
             priority: priority || 'متوسط',
             progress: Math.max(0, Math.min(100, Number(progressRaw) || 0)),
             cost: Number(costRaw) || 0,
@@ -643,15 +730,25 @@ const server = http.createServer(async (req, res) => {
             components: '',
             studyStatus: study,
             agency: study,
+            executor: '',
             notes: '',
             custom: 1,
-            updatedAt: new Date().toISOString(),
+            updatedAt: now,
+            last_action_at: now,
+            planned_start: '',
+            planned_end: '',
+            approval_note: '',
+            approval_by: '',
+            approval_at: '',
+            closure_type: '',
+            closure_note: '',
+            actual_beneficiaries: 0,
           };
           if ((impScope.districts.length || impScope.sectors.length) && !inScope(impScope, newRow)) {
             errors.push({ row: r, reason: 'خارج نطاق الصلاحيات' });
             continue;
           }
-          insert.run(...COLUMNS.map((c) => (c === 'custom' ? 1 : newRow[c])));
+          insert.run(...COLUMNS.map((c) => (c === 'custom' ? 1 : newRow[c] ?? null)));
           inserted++;
         }
         auditEvent(req, 'import', 'project', null, { inserted, skipped: errors.length });
@@ -678,6 +775,10 @@ const server = http.createServer(async (req, res) => {
       const fieldErrors = validateProjectFields(body);
       if (fieldErrors.length) return send(res, 400, { error: fieldErrors.join('، ') });
       const full = canUpdate;
+      const rawStatus = body.status ?? existing.status;
+      const status = LEGACY_STATUS_MAP[rawStatus] || rawStatus;
+      const stage = body.stage ?? stageOf(status, existing.stage);
+      const now = new Date().toISOString();
       const upd = {
         name: full ? (body.name ?? existing.name) : existing.name,
         sector: full ? (body.sector ?? existing.sector) : existing.sector,
@@ -685,7 +786,8 @@ const server = http.createServer(async (req, res) => {
         district: full ? (body.district ?? existing.district) : existing.district,
         districtRaw: full ? (body.district ?? existing.districtRaw) : existing.districtRaw,
         location: full ? (body.location ?? existing.location) : existing.location,
-        status: body.status ?? existing.status,
+        status,
+        stage,
         priority: full ? (body.priority ?? existing.priority) : existing.priority,
         progress: body.progress != null ? Math.max(0, Math.min(100, Number(body.progress))) : existing.progress,
         cost: full ? (body.cost != null ? Number(body.cost) : existing.cost) : existing.cost,
@@ -693,23 +795,43 @@ const server = http.createServer(async (req, res) => {
         components: full ? (body.components ?? existing.components) : existing.components,
         studyStatus: full ? (body.studyStatus ?? existing.studyStatus) : existing.studyStatus,
         agency: full ? (body.agency ?? existing.agency) : existing.agency,
+        executor: full ? (body.executor ?? existing.executor) : existing.executor,
         notes: full ? (body.notes ?? existing.notes) : existing.notes,
-        updatedAt: new Date().toISOString(),
+        planned_start: full ? (body.planned_start ?? existing.planned_start ?? '') : (existing.planned_start ?? ''),
+        planned_end: full ? (body.planned_end ?? existing.planned_end ?? '') : (existing.planned_end ?? ''),
+        actual_beneficiaries: body.actual_beneficiaries != null ? Number(body.actual_beneficiaries) : (existing.actual_beneficiaries ?? 0),
+        last_action_at: now,
+        updatedAt: now,
       };
       db.prepare(
         `UPDATE projects SET name=?, sector=?, pillar=?, district=?, districtRaw=?, location=?, status=?,
-         priority=?, progress=?, cost=?, beneficiaries=?, components=?, studyStatus=?, agency=?, notes=?, updatedAt=?
+         stage=?, priority=?, progress=?, cost=?, beneficiaries=?, components=?, studyStatus=?, agency=?, executor=?,
+         notes=?, planned_start=?, planned_end=?, actual_beneficiaries=?, last_action_at=?, updatedAt=?
          WHERE id=?`,
       ).run(
         upd.name, upd.sector, upd.pillar, upd.district, upd.districtRaw, upd.location, upd.status,
-        upd.priority, upd.progress, upd.cost, upd.beneficiaries, upd.components, upd.studyStatus, upd.agency, upd.notes, upd.updatedAt, id,
+        upd.stage, upd.priority, upd.progress, upd.cost, upd.beneficiaries, upd.components, upd.studyStatus, upd.agency,
+        upd.executor, upd.notes, upd.planned_start, upd.planned_end, upd.actual_beneficiaries, upd.last_action_at, upd.updatedAt, id,
       );
+      if (status !== existing.status) {
+        logAction(db, {
+          project_id: id,
+          actor: req.user?.username || 'anonymous',
+          actor_role: req.user?.role || '',
+          action: 'transition',
+          from_status: existing.status,
+          to_status: status,
+          from_stage: stageOf(existing.status, existing.stage),
+          to_stage: stage,
+          note: body.note || 'تحديث الحالة من لوحة التحكم',
+        });
+      }
       auditEvent(req, 'update', 'project', id, { name: upd.name, scopeLimited: !full });
       return send(res, 200, rowToProject({ ...existing, ...upd, id, custom: existing.custom }));
     }
 
     if (req.method === 'DELETE' && path.startsWith('/api/projects/')) {
-      if (!requirePerm(res, req.user, 'projects:delete')) return;
+      if (requireAdminRole(res, req.user)) return;
       const id = decodeURIComponent(path.replace(/\/+$/, '').split('/').pop());
       const existing = db.prepare('SELECT * FROM projects WHERE id = ?').get(id);
       if (!existing) return send(res, 404, { error: 'غير موجود' });
@@ -720,7 +842,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && path === '/api/reset') {
-      if (guard(res, req.user, ['admin'])) return;
+      if (requireAdminRole(res, req.user)) return;
       db.exec('DELETE FROM projects');
       seedIfEmpty();
       auditEvent(req, 'reset', 'projects', null);
@@ -728,7 +850,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && path === '/api/backup') {
-      if (guard(res, req.user, ['admin'])) return;
+      if (requireAdminRole(res, req.user)) return;
       try {
         const files = runAllBackups(db);
         auditEvent(req, 'backup', 'db', null);
@@ -740,7 +862,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && path === '/api/backups') {
-      if (guard(res, req.user, ['admin'])) return;
+      if (requireAdminRole(res, req.user)) return;
       try {
         const files = readdirSync(BACKUP_DIR)
           .filter((f) => f.endsWith('.db'))
@@ -918,7 +1040,7 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && path === '/api/projects/export') {
-      if (!requirePerm(res, req.user, 'projects:export')) return;
+      if (!requirePerm(res, req.user, 'projects:view')) return;
       const scope = scopeOf(req.user);
       const { clause, params } = scopeWhere(scope, 'p');
       const rows = db.prepare(`SELECT * FROM projects p WHERE 1=1 ${clause} ORDER BY id`).all(...params).map(rowToProject);
@@ -988,22 +1110,15 @@ const server = http.createServer(async (req, res) => {
       if (!description) return send(res, 400, { error: 'الوصف مطلوب' });
       const id = 'comp-' + randomBytes(6).toString('hex');
       const now = new Date().toISOString();
+      const ref = makeRef('C');
       db.prepare(
-        'INSERT INTO complaints (id,ref_code,citizen_name,contact,district,sector,category,description,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-      ).run(id, 'C-' + now.slice(0, 10).replace(/-/g, ''), b.citizen_name || b.name || '', b.contact || '', b.district || '', b.sector || '', b.category || b.subject || '', description, 'جديد', now, now);
-      return send(res, 201, { ok: true, id });
+        'INSERT INTO complaints (id,ref_code,citizen_name,contact,district,sector,category,description,status,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+      ).run(id, ref, b.citizen_name || b.name || '', b.contact || '', b.district || '', b.sector || '', b.category || b.subject || '', description, 'جديد', defaultDueDate(), now, now);
+      return send(res, 201, { ok: true, id, ref_code: ref });
     }
     if (path === '/api/complaints') {
       if (!requirePerm(res, req.user, 'complaints:view')) return;
-      const scope = scopeOf(req.user);
-      const params = [];
-      let q = 'SELECT * FROM complaints WHERE 1=1';
-      if (scope.districts.length) {
-        q += ' AND district IN (' + scope.districts.map(() => '?').join(',') + ')';
-        params.push(...scope.districts);
-      }
-      q += ' ORDER BY created_at DESC';
-      return send(res, 200, { items: db.prepare(q).all(...params) });
+      return send(res, 200, { items: listCitizenRequests(db, 'complaints', scopeOf(req.user)) });
     }
     if (path.startsWith('/api/complaints/')) {
       if (!requirePerm(res, req.user, 'complaints:respond')) return;
@@ -1014,8 +1129,11 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       const status = b.status || cur.status;
       const response = b.response !== undefined ? b.response : cur.response;
-      db.prepare('UPDATE complaints SET status=?, response=?, assigned_to=?, updated_at=? WHERE id=?')
-        .run(status, response, req.user.id, new Date().toISOString(), id);
+      const published = b.published !== undefined ? (b.published ? 1 : 0) : Number(cur.published || 0);
+      const pubAt = published ? (cur.response_published_at || new Date().toISOString()) : cur.response_published_at;
+      const due = b.due_date !== undefined ? b.due_date : (cur.due_date || '');
+      db.prepare('UPDATE complaints SET status=?, response=?, assigned_to=?, due_date=?, published=?, response_published_at=?, updated_at=? WHERE id=?')
+        .run(status, response, req.user.id, due, published, pubAt, new Date().toISOString(), id);
       auditEvent(req, 'update', 'complaint', id);
       return send(res, 200, { ok: true });
     }
@@ -1028,22 +1146,15 @@ const server = http.createServer(async (req, res) => {
       if (!b.title || !b.title.trim()) return send(res, 400, { error: 'العنوان مطلوب' });
       const id = 'prop-' + randomBytes(6).toString('hex');
       const now = new Date().toISOString();
+      const ref = makeRef('P');
       db.prepare(
-        'INSERT INTO proposals (id,ref_code,citizen_name,contact,district,sector,title,description,status,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)',
-      ).run(id, 'P-' + now.slice(0, 10).replace(/-/g, ''), b.citizen_name || b.name || '', b.contact || '', b.district || '', b.sector || '', b.title.trim(), description, 'جديد', now, now);
-      return send(res, 201, { ok: true, id });
+        'INSERT INTO proposals (id,ref_code,citizen_name,contact,district,sector,title,description,status,due_date,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)',
+      ).run(id, ref, b.citizen_name || b.name || '', b.contact || '', b.district || '', b.sector || '', b.title.trim(), description, 'جديد', defaultDueDate(), now, now);
+      return send(res, 201, { ok: true, id, ref_code: ref });
     }
     if (path === '/api/proposals') {
       if (!requirePerm(res, req.user, 'proposals:view')) return;
-      const scope = scopeOf(req.user);
-      const params = [];
-      let q = 'SELECT * FROM proposals WHERE 1=1';
-      if (scope.districts.length) {
-        q += ' AND district IN (' + scope.districts.map(() => '?').join(',') + ')';
-        params.push(...scope.districts);
-      }
-      q += ' ORDER BY created_at DESC';
-      return send(res, 200, { items: db.prepare(q).all(...params) });
+      return send(res, 200, { items: listCitizenRequests(db, 'proposals', scopeOf(req.user)) });
     }
     if (path.startsWith('/api/proposals/')) {
       if (!requirePerm(res, req.user, 'proposals:respond')) return;
@@ -1054,8 +1165,11 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       const status = b.status || cur.status;
       const response = b.response !== undefined ? b.response : cur.response;
-      db.prepare('UPDATE proposals SET status=?, response=?, assigned_to=?, updated_at=? WHERE id=?')
-        .run(status, response, req.user.id, new Date().toISOString(), id);
+      const published = b.published !== undefined ? (b.published ? 1 : 0) : Number(cur.published || 0);
+      const pubAt = published ? (cur.response_published_at || new Date().toISOString()) : cur.response_published_at;
+      const due = b.due_date !== undefined ? b.due_date : (cur.due_date || '');
+      db.prepare('UPDATE proposals SET status=?, response=?, assigned_to=?, due_date=?, published=?, response_published_at=?, updated_at=? WHERE id=?')
+        .run(status, response, req.user.id, due, published, pubAt, new Date().toISOString(), id);
       auditEvent(req, 'update', 'proposal', id);
       return send(res, 200, { ok: true });
     }
@@ -1115,6 +1229,323 @@ const server = http.createServer(async (req, res) => {
       try { if (existsSync(d.file_path)) unlinkSync(d.file_path); } catch { /* ignore */ }
       auditEvent(req, 'delete', 'document', id);
       return send(res, 200, { ok: true });
+    }
+
+    // ---- دورة حياة المشروع: سجل الإجراءات والانتقالات (الفصل 7) ----
+    if (req.method === 'GET' && path === '/api/lifecycle/meta') {
+      return send(res, 200, {
+        statuses: PROJECT_STATUSES,
+        priorities: PROJECT_PRIORITIES,
+        stages: STAGES,
+        statusToStage: STATUS_TO_STAGE,
+        transitions: TRANSITION_RULES,
+        closureTypes: CLOSURE_TYPES,
+      });
+    }
+
+    if (req.method === 'GET' && path === '/api/actions') {
+      if (!requirePerm(res, req.user, 'projects:view')) return;
+      const scope = scopeOf(req.user);
+      const { clause, params } = scopeWhere(scope, 'p');
+      const limit = Math.min(500, Math.max(1, Number(url.searchParams.get('limit')) || 100));
+      const rows = db.prepare(
+        `SELECT a.*, p.name AS project_name, p.district AS project_district
+         FROM project_actions a LEFT JOIN projects p ON p.id = a.project_id
+         WHERE 1=1 ${clause} ORDER BY a.created_at DESC, a.rowid DESC LIMIT ?`,
+      ).all(...params, limit);
+      return send(res, 200, { items: rows });
+    }
+
+    const actionMatch = path.match(/^\/api\/projects\/([^/]+)\/actions$/);
+    if (actionMatch) {
+      if (!requirePerm(res, req.user, 'projects:view')) return;
+      const pid = decodeURIComponent(actionMatch[1]);
+      const proj = db.prepare('SELECT * FROM projects WHERE id = ?').get(pid);
+      if (!proj) return send(res, 404, { error: 'غير موجود' });
+      if (!inScope(scopeOf(req.user), proj)) return send(res, 403, { error: 'خارج نطاق صلاحياتك' });
+      if (req.method === 'GET') {
+        return send(res, 200, { items: listActions(db, pid) });
+      }
+      if (req.method === 'POST') {
+        if (!req.user) return send(res, 401, { error: 'غير مصرّح' });
+        const perms = req.user.permissions || [];
+        const allowed = ['*', 'projects:update', 'projects:progress', 'projects:review'].some((x) => perms.includes(x));
+        if (!allowed) return send(res, 403, { error: 'ممنوع' });
+        const b = await readBody(req);
+        const note = (b.note || '').trim();
+        if (!note) return send(res, 400, { error: 'الملاحظة مطلوبة' });
+        logAction(db, {
+          project_id: pid,
+          actor: req.user.username,
+          actor_role: req.user.role,
+          action: b.action || 'note',
+          from_status: proj.status,
+          to_status: proj.status,
+          from_stage: stageOf(proj.status, proj.stage),
+          to_stage: stageOf(proj.status, proj.stage),
+          note,
+        });
+        auditEvent(req, 'note', 'project', pid);
+        return send(res, 201, { ok: true, items: listActions(db, pid) });
+      }
+      return send(res, 405, { error: 'method not allowed' });
+    }
+
+    const transMatch = path.match(/^\/api\/projects\/([^/]+)\/transition$/);
+    if (transMatch) {
+      if (req.method !== 'POST') return send(res, 405, { error: 'method not allowed' });
+      if (!req.user) return send(res, 401, { error: 'غير مصرّح' });
+      const perms = req.user.permissions || [];
+      const allowed = ['*', 'projects:update', 'projects:progress', 'projects:review'].some((x) => perms.includes(x));
+      if (!allowed) return send(res, 403, { error: 'ممنوع' });
+      const pid = decodeURIComponent(transMatch[1]);
+      const proj = db.prepare('SELECT * FROM projects WHERE id = ?').get(pid);
+      if (!proj) return send(res, 404, { error: 'غير موجود' });
+      if (!inScope(scopeOf(req.user), proj)) return send(res, 403, { error: 'خارج نطاق صلاحياتك' });
+      const b = await readBody(req);
+      const toStatus = b.to_status || b.status;
+      if (!PROJECT_STATUSES.includes(toStatus)) return send(res, 400, { error: 'الحالة غير صالحة' });
+      const rule = TRANSITION_RULES[toStatus] || {};
+      const note = (b.note || '').trim();
+      if (rule.noteRequired && !note) return send(res, 400, { error: 'الملاحظة إلزامية لهذا الإجراء' });
+      const now = new Date().toISOString();
+      const upd = {
+        status: toStatus,
+        stage: STATUS_TO_STAGE[toStatus] || 'register',
+        progress: b.progress != null ? Math.max(0, Math.min(100, Number(b.progress))) : proj.progress,
+        executor: b.executor || proj.executor || '',
+        planned_start: b.planned_start || proj.planned_start || '',
+        planned_end: b.planned_end || proj.planned_end || '',
+        actual_beneficiaries: b.actual_beneficiaries != null ? Number(b.actual_beneficiaries) : (proj.actual_beneficiaries || 0),
+        approval_note: toStatus === 'معتمد' ? (b.approval_note || proj.approval_note || '') : (proj.approval_note || ''),
+        approval_by: toStatus === 'معتمد' ? req.user.username : (proj.approval_by || ''),
+        approval_at: toStatus === 'معتمد' ? now : (proj.approval_at || ''),
+        closure_type: toStatus === 'مغلق / ملغى' ? (b.closure_type || proj.closure_type || 'مغلق') : (proj.closure_type || ''),
+        closure_note: toStatus === 'مغلق / ملغى' ? (b.closure_note || note || '') : (proj.closure_note || ''),
+        last_action_at: now,
+        updatedAt: now,
+      };
+      db.prepare(
+        `UPDATE projects SET status=?, stage=?, progress=?, executor=?, planned_start=?, planned_end=?,
+         actual_beneficiaries=?, approval_note=?, approval_by=?, approval_at=?, closure_type=?, closure_note=?,
+         last_action_at=?, updatedAt=? WHERE id=?`,
+      ).run(
+        upd.status, upd.stage, upd.progress, upd.executor, upd.planned_start, upd.planned_end,
+        upd.actual_beneficiaries, upd.approval_note, upd.approval_by, upd.approval_at, upd.closure_type, upd.closure_note,
+        upd.last_action_at, upd.updatedAt, pid,
+      );
+      logAction(db, {
+        project_id: pid,
+        actor: req.user.username,
+        actor_role: req.user.role,
+        action: 'transition',
+        from_status: proj.status,
+        to_status: toStatus,
+        from_stage: stageOf(proj.status, proj.stage),
+        to_stage: upd.stage,
+        note: note || (rule.label || 'تحويل الحالة'),
+      });
+      auditEvent(req, 'transition', 'project', pid, { from: proj.status, to: toStatus });
+      return send(res, 200, rowToProject({ ...proj, ...upd }));
+    }
+
+    // ---- الشركاء والتعهدات ومصفوفة المواءمة (الفصل 10) ----
+    if (req.method === 'GET' && path === '/api/partners') {
+      if (!requirePerm(res, req.user, 'partners:view')) return;
+      const rows = db.prepare('SELECT * FROM partners ORDER BY name').all();
+      const counts = db.prepare('SELECT partner_id, COUNT(*) AS c FROM commitments GROUP BY partner_id').all();
+      const map = new Map(counts.map((c) => [c.partner_id, c.c]));
+      return send(res, 200, { items: rows.map((r) => ({ ...r, commitments: map.get(r.id) || 0 })) });
+    }
+    if (req.method === 'POST' && path === '/api/partners') {
+      if (!requirePerm(res, req.user, 'commitments:manage')) return;
+      const b = await readBody(req);
+      if (!b.name || !b.name.trim()) return send(res, 400, { error: 'الاسم مطلوب' });
+      const id = 'partner-' + randomBytes(6).toString('hex');
+      db.prepare('INSERT INTO partners (id,name,type,type_label,sectors,districts,contact,address,created_at) VALUES (?,?,?,?,?,?,?,?,?)')
+        .run(id, b.name.trim(), b.type || 'intl', b.type_label || '', b.sectors || '', b.districts || '', b.contact || '', b.address || '', new Date().toISOString());
+      auditEvent(req, 'create', 'partner', id);
+      return send(res, 201, db.prepare('SELECT * FROM partners WHERE id = ?').get(id));
+    }
+    const partnerMatch = path.match(/^\/api\/partners\/([^/]+)$/);
+    if (partnerMatch) {
+      const pid = decodeURIComponent(partnerMatch[1]);
+      const cur = db.prepare('SELECT * FROM partners WHERE id = ?').get(pid);
+      if (!cur) return send(res, 404, { error: 'غير موجود' });
+      if (req.method === 'GET') {
+        if (!requirePerm(res, req.user, 'partners:view')) return;
+        const commitments = db.prepare('SELECT * FROM commitments WHERE partner_id = ? ORDER BY created_at DESC').all(pid);
+        return send(res, 200, { ...cur, commitments });
+      }
+      if (req.method === 'PUT') {
+        if (!requirePerm(res, req.user, 'commitments:manage')) return;
+        const b = await readBody(req);
+        db.prepare('UPDATE partners SET name=?, type=?, type_label=?, sectors=?, districts=?, contact=?, address=? WHERE id=?')
+          .run(b.name ?? cur.name, b.type ?? cur.type, b.type_label ?? cur.type_label, b.sectors ?? cur.sectors, b.districts ?? cur.districts, b.contact ?? cur.contact, b.address ?? cur.address, pid);
+        auditEvent(req, 'update', 'partner', pid);
+        return send(res, 200, db.prepare('SELECT * FROM partners WHERE id = ?').get(pid));
+      }
+      if (req.method === 'DELETE') {
+        if (!requirePerm(res, req.user, 'commitments:manage')) return;
+        db.prepare('DELETE FROM partners WHERE id = ?').run(pid);
+        auditEvent(req, 'delete', 'partner', pid);
+        return send(res, 200, { ok: true });
+      }
+      return send(res, 405, { error: 'method not allowed' });
+    }
+
+    if (req.method === 'GET' && path === '/api/commitments') {
+      if (!requirePerm(res, req.user, 'partners:view')) return;
+      const scope = scopeOf(req.user);
+      const params = [];
+      let q = 'SELECT * FROM commitments WHERE 1=1';
+      if (!scope.isGlobal) {
+        if (scope.districts.length) {
+          q += ' AND district IN (' + scope.districts.map(() => '?').join(',') + ')';
+          params.push(...scope.districts);
+        }
+        if (scope.sectors.length) {
+          q += ' AND (pillar IN (' + scope.sectors.map(() => '?').join(',') + ') OR sector IN (' + scope.sectors.map(() => '?').join(',') + '))';
+          params.push(...scope.sectors, ...scope.sectors);
+        }
+      }
+      q += ' ORDER BY created_at DESC';
+      return send(res, 200, { items: db.prepare(q).all(...params) });
+    }
+    if (req.method === 'POST' && path === '/api/commitments') {
+      if (!requirePerm(res, req.user, 'commitments:manage')) return;
+      const b = await readBody(req);
+      if (!b.partner_name && !b.partner_id) return send(res, 400, { error: 'الجهة مطلوبة' });
+      if (!b.district) return send(res, 400, { error: 'المديرية مطلوبة' });
+      const scope = scopeOf(req.user);
+      if (!inScope(scope, { district: b.district, pillar: b.pillar || '', sector: b.sector || '' })) {
+        return send(res, 403, { error: 'خارج نطاق صلاحياتك' });
+      }
+      const id = 'com-' + randomBytes(6).toString('hex');
+      const now = new Date().toISOString();
+      let partnerName = b.partner_name || '';
+      if (b.partner_id && !partnerName) {
+        partnerName = db.prepare('SELECT name FROM partners WHERE id = ?').get(b.partner_id)?.name || '';
+      }
+      const milestones = Array.isArray(b.milestones) ? JSON.stringify(b.milestones) : (b.milestones || '');
+      db.prepare(
+        `INSERT INTO commitments (id,partner_id,partner_name,contact,project_id,district,sector,pillar,milestones,status,notes,created_by,created_at,updated_at)
+         VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      ).run(id, b.partner_id || '', partnerName, b.contact || '', b.project_id || '', b.district, b.sector || '', b.pillar || '', milestones, b.status || 'قيد الدراسة', b.notes || '', req.user.username, now, now);
+      auditEvent(req, 'create', 'commitment', id, { partner: partnerName, district: b.district });
+      return send(res, 201, db.prepare('SELECT * FROM commitments WHERE id = ?').get(id));
+    }
+    const comMatch = path.match(/^\/api\/commitments\/([^/]+)$/);
+    if (comMatch) {
+      const cid = decodeURIComponent(comMatch[1]);
+      const cur = db.prepare('SELECT * FROM commitments WHERE id = ?').get(cid);
+      if (!cur) return send(res, 404, { error: 'غير موجود' });
+      if (req.method === 'GET') {
+        if (!requirePerm(res, req.user, 'partners:view')) return;
+        return send(res, 200, cur);
+      }
+      if (req.method === 'PUT') {
+        if (!requirePerm(res, req.user, 'commitments:manage')) return;
+        const b = await readBody(req);
+        const next = {
+          partner_id: b.partner_id ?? cur.partner_id,
+          partner_name: b.partner_name ?? cur.partner_name,
+          contact: b.contact ?? cur.contact,
+          project_id: b.project_id ?? cur.project_id,
+          district: b.district ?? cur.district,
+          sector: b.sector ?? cur.sector,
+          pillar: b.pillar ?? cur.pillar,
+          milestones: Array.isArray(b.milestones) ? JSON.stringify(b.milestones) : (b.milestones ?? cur.milestones),
+          status: b.status ?? cur.status,
+          notes: b.notes ?? cur.notes,
+        };
+        if (!inScope(scopeOf(req.user), { district: cur.district, pillar: cur.pillar || '', sector: cur.sector || '' })
+          || !inScope(scopeOf(req.user), { district: next.district, pillar: next.pillar || '', sector: next.sector || '' })) {
+          return send(res, 403, { error: 'خارج نطاق صلاحياتك' });
+        }
+        db.prepare(
+          'UPDATE commitments SET partner_id=?, partner_name=?, contact=?, project_id=?, district=?, sector=?, pillar=?, milestones=?, status=?, notes=?, updated_at=? WHERE id=?',
+        ).run(next.partner_id, next.partner_name, next.contact, next.project_id, next.district, next.sector, next.pillar, next.milestones, next.status, next.notes, new Date().toISOString(), cid);
+        auditEvent(req, 'update', 'commitment', cid);
+        return send(res, 200, db.prepare('SELECT * FROM commitments WHERE id = ?').get(cid));
+      }
+      if (req.method === 'DELETE') {
+        if (!requirePerm(res, req.user, 'commitments:manage')) return;
+        db.prepare('DELETE FROM commitments WHERE id = ?').run(cid);
+        auditEvent(req, 'delete', 'commitment', cid);
+        return send(res, 200, { ok: true });
+      }
+      return send(res, 405, { error: 'method not allowed' });
+    }
+
+    if (req.method === 'GET' && path === '/api/matching-matrix') {
+      if (!requirePerm(res, req.user, 'partners:view')) return;
+      return send(res, 200, { items: buildMatchingMatrix(db, scopeOf(req.user)) });
+    }
+
+    // ---- مؤشرات اكتمال البيانات لكل مديرية (المادّة 8.2) ----
+    if (req.method === 'GET' && path === '/api/data-quality') {
+      if (!requirePerm(res, req.user, 'reports:view')) return;
+      return send(res, 200, { items: computeDataQuality(db, scopeOf(req.user)) });
+    }
+
+    // ---- التقرير الشهري الموحّد (المادّة 7.11) ----
+    if (req.method === 'GET' && path === '/api/reports/monthly') {
+      if (!requirePerm(res, req.user, 'reports:view')) return;
+      const list = listMonthlyReports(db).filter((r) => (req.user || r.status === 'منشور'));
+      return send(res, 200, { items: list });
+    }
+    if (req.method === 'POST' && path === '/api/reports/monthly') {
+      if (!req.user) return send(res, 401, { error: 'غير مصرّح' });
+      if (!requirePerm(res, req.user, 'reports:view')) return;
+      const b = await readBody(req);
+      const now = new Date();
+      const year = Number(b.year) || now.getFullYear();
+      const month = Number(b.month) || now.getMonth() + 1;
+      if (month < 1 || month > 12) return send(res, 400, { error: 'الشهر غير صالح' });
+      const snapshot = buildMonthlyReport(db, year, month, scopeOf(req.user));
+      const id = `rep-${year}-${String(month).padStart(2, '0')}`;
+      const existing = db.prepare('SELECT id FROM monthly_reports WHERE id = ?').get(id);
+      if (existing) {
+        db.prepare('UPDATE monthly_reports SET title=?, snapshot=?, generated_by=?, generated_at=? WHERE id=?')
+          .run(snapshot.title, JSON.stringify(snapshot), req.user.username, new Date().toISOString(), id);
+      } else {
+        db.prepare('INSERT INTO monthly_reports (id,year,month,title,status,snapshot,generated_by,generated_at) VALUES (?,?,?,?,?,?,?,?)')
+          .run(id, year, month, snapshot.title, 'مسودة', JSON.stringify(snapshot), req.user.username, new Date().toISOString());
+      }
+      auditEvent(req, 'generate', 'monthly_report', id, { year, month });
+      return send(res, 201, getMonthlyReport(db, id));
+    }
+    const repMatch = path.match(/^\/api\/reports\/monthly\/([^/]+)(\/publish)?$/);
+    if (repMatch) {
+      const rid = decodeURIComponent(repMatch[1]);
+      const rep = getMonthlyReport(db, rid);
+      if (!rep) return send(res, 404, { error: 'غير موجود' });
+      if (repMatch[2]) {
+        if (req.method !== 'POST') return send(res, 405, { error: 'method not allowed' });
+        if (!req.user || !requirePerm(res, req.user, 'reports:view')) return;
+        db.prepare("UPDATE monthly_reports SET status='منشور', published_at=? WHERE id=?").run(new Date().toISOString(), rid);
+        auditEvent(req, 'publish', 'monthly_report', rid);
+        return send(res, 200, getMonthlyReport(db, rid));
+      }
+      if (req.method === 'GET') {
+        if (!req.user && rep.status !== 'منشور') return send(res, 401, { error: 'غير مصرّح' });
+        return send(res, 200, rep);
+      }
+      return send(res, 405, { error: 'method not allowed' });
+    }
+
+    // ---- مسار المواطن: تتبع الطلب والردود المنشورة (المادّة 8.5) ----
+    if (req.method === 'GET' && path === '/api/track') {
+      const ref = url.searchParams.get('ref') || '';
+      if (!ref.trim()) return send(res, 400, { error: 'الرمز المرجعي مطلوب' });
+      const found = trackCitizenRequest(db, ref);
+      if (!found) return send(res, 404, { error: 'لم يتم العثور على طلب بهذا الرمز' });
+      return send(res, 200, found);
+    }
+    if (req.method === 'GET' && path === '/api/public-responses') {
+      const type = url.searchParams.get('type') === 'proposals' ? 'proposals' : 'complaints';
+      return send(res, 200, { items: listPublishedResponses(db, type) });
     }
 
     // ---- Publications (public read, admin write) ----
@@ -1317,6 +1748,7 @@ const server = http.createServer(async (req, res) => {
 
 if (!SKIP_SEED) {
   seedIfEmpty();
+  migrateProjects(db);
   seedNewsIfEmpty();
 }
 

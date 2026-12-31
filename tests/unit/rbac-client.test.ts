@@ -41,7 +41,7 @@ describe('PUBLIC_PERMS', () => {
 
 describe('PERMISSIONS / PERMISSION_GROUPS', () => {
   it('contains the expected number of permissions', () => {
-    expect(PERMISSIONS.length).toBe(23);
+    expect(PERMISSIONS.length).toBe(22);
   });
   it('groups permissions by group key', () => {
     expect(PERMISSION_GROUPS.length).toBeGreaterThan(0);

@@ -1,10 +1,11 @@
 // Client-side mirror of server RBAC catalog (server/rbac.mjs).
 export const PUBLIC_PERMS = [
   'projects:view',
-  'reports:view',
-  'analytics:view',
   'news:view',
   'publications:view',
+  'analytics:view',
+  'reports:view',
+  'partners:view',
 ];
 
 export const ALL_DISTRICTS_SENTINEL = 'كل المديريات';
@@ -15,28 +16,28 @@ export interface PermissionDef {
   group: string;
 }
 
+// 22 صلاحية تشغيلية على ست مجموعات — مطابقة للخادم (server/rbac.mjs).
 export const PERMISSIONS: PermissionDef[] = [
-  { key: 'projects:view', label: 'عرض المشاريع', group: 'المشاريع' },
-  { key: 'projects:create', label: 'إضافة مشروع', group: 'المشاريع' },
+  { key: 'projects:view', label: 'عرض المشاريع والاحتياجات', group: 'المشاريع' },
+  { key: 'projects:create', label: 'تسجيل احتياج جديد', group: 'المشاريع' },
   { key: 'projects:update', label: 'تعديل بيانات المشروع', group: 'المشاريع' },
-  { key: 'projects:progress', label: 'تحديث الإنجاز/الحالة فقط', group: 'المشاريع' },
-  { key: 'projects:delete', label: 'حذف مشروع', group: 'المشاريع' },
-  { key: 'projects:import', label: 'استيراد المشاريع (Excel)', group: 'المشاريع' },
-  { key: 'projects:export', label: 'تصدير المشاريع', group: 'المشاريع' },
-  { key: 'news:view', label: 'عرض الأخبار', group: 'المحتوى' },
-  { key: 'news:manage', label: 'إدارة الأخبار والمستجدات', group: 'المحتوى' },
+  { key: 'projects:progress', label: 'تحديث الإنجاز والمتابعة', group: 'المشاريع' },
+  { key: 'projects:review', label: 'المراجعة القطاعية والتخطيطية', group: 'المشاريع' },
+  { key: 'news:view', label: 'عرض المستجدات', group: 'المحتوى' },
+  { key: 'news:manage', label: 'نشر المستجدات', group: 'المحتوى' },
   { key: 'publications:view', label: 'عرض الإصدارات', group: 'المحتوى' },
   { key: 'publications:manage', label: 'إدارة الإصدارات', group: 'المحتوى' },
-  { key: 'reports:view', label: 'عرض التقارير', group: 'التحليلات' },
-  { key: 'analytics:view', label: 'عرض التحليلات', group: 'التحليلات' },
-  { key: 'complaints:view', label: 'عرض الشكاوي', group: 'المشاركة المجتمعية' },
-  { key: 'complaints:respond', label: 'الرد على الشكاوي', group: 'المشاركة المجتمعية' },
+  { key: 'analytics:view', label: 'عرض لوحة القيادة والتحليلات', group: 'التحليلات والتقارير' },
+  { key: 'reports:view', label: 'عرض التقارير', group: 'التحليلات والتقارير' },
+  { key: 'complaints:view', label: 'عرض الشكاوى', group: 'المشاركة المجتمعية' },
+  { key: 'complaints:respond', label: 'الرد على الشكاوى', group: 'المشاركة المجتمعية' },
   { key: 'proposals:view', label: 'عرض المقترحات', group: 'المشاركة المجتمعية' },
   { key: 'proposals:respond', label: 'الرد على المقترحات', group: 'المشاركة المجتمعية' },
-  { key: 'documents:view', label: 'عرض مستندات المشاريع', group: 'المستندات' },
-  { key: 'documents:manage', label: 'إدارة مستندات المشاريع', group: 'المستندات' },
-  { key: 'users:view', label: 'عرض المستخدمين', group: 'الإدارة' },
-  { key: 'users:manage', label: 'إدارة المستخدمين', group: 'الإدارة' },
+  { key: 'partners:view', label: 'عرض الشركاء والتعهدات', group: 'الشراكات' },
+  { key: 'commitments:manage', label: 'تسجيل ومتابعة التعهدات', group: 'الشراكات' },
+  { key: 'documents:view', label: 'عرض مستندات المشاريع', group: 'الإدارة' },
+  { key: 'documents:manage', label: 'إدارة مستندات المشاريع', group: 'الإدارة' },
+  { key: 'users:manage', label: 'إدارة المستخدمين والحسابات', group: 'الإدارة' },
   { key: 'roles:manage', label: 'تعريف الأدوار والصلاحيات', group: 'الإدارة' },
   { key: 'system:view', label: 'صحة المنصة والمدقق والجلسات', group: 'الإدارة' },
 ];
@@ -49,6 +50,18 @@ export const PERMISSION_GROUPS: { group: string; items: PermissionDef[] }[] = ((
   }
   return [...map.entries()].map(([group, items]) => ({ group, items }));
 })();
+
+// أسماء الأدوار الأدبية الثمانية كما في المادّة 6.1 من دليل الاستخدام.
+export const ROLE_LABELS: Record<string, string> = {
+  super_admin: 'المسؤول الأعلى',
+  admin: 'مدير النظام',
+  content_editor: 'محرر المحتوى والإصدارات',
+  governorate_coordinator: 'المنسق الحكومي',
+  local_authority: 'السلطة المحلية بالمديرية',
+  planning_officer: 'ضابط التخطيط والقطاع',
+  donor: 'الجهة المانحة',
+  viewer: 'المستعرض العام',
+};
 
 export interface Scope {
   districts: string[];

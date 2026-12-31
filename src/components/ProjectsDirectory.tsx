@@ -79,7 +79,7 @@ export const ProjectsDirectoryView = ({ projects, focusDistrict, onClearFocus }:
   };
 
   useEffect(() => {
-    if (detail && user && can('projects:documents')) loadDocs(detail.id);
+    if (detail && user && can('documents:view')) loadDocs(detail.id);
     else setDocs([]);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detail, user]);

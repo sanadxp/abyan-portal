@@ -194,3 +194,61 @@
 **Future Recommendation:** Consider progressive delays (exponential backoff) instead of hard lockout.
 
 **Trigger:** If brute-force attacks are observed in production.
+
+---
+
+## 13. Data Lifecycle Refresh Is Manual and Pending
+
+**Description:** The 1383 seed records were migrated to the 10-status lifecycle taxonomy (`legacy_status` preserves the original), but progress values, dates, executors and beneficiaries are still sparse (see §Data warnings in README). The guide (§11.3) treats this as the first post-launch duty of directorates and sectors.
+
+**Impact:** Time-based indicators and "execution rate" read near zero until field teams fill `progress`, `planned_start`, `planned_end`, `executor` and `actual_beneficiaries`.
+
+**Risk:** Medium for decision quality (not for platform stability). Dashboards and the monthly report are only as good as the entered data.
+
+**Why:** Baseline data come from printed needs assessments that lacked these fields.
+
+**Future Recommendation:** Use the "اكتمال البيانات" screen (`/api/data-quality`) as the working list for the quarterly refresh required by the guide (§11 §8 operating conditions), and track completeness per district as the first-phase success indicator (§11.3 leadership note).
+
+**Trigger:** Phase 2 of the roadmap (full operation, 2027) requires a monthly report for every district.
+
+---
+
+## 14. Transition Rules Are Advisory (Medium Enforcement)
+
+**Description:** Per the approved implementation decision, the 10 statuses and the full immutable action log are enforced, but the API does not block "out of order" transitions: any user holding an edit/progress/review permission can move a request to any valid status. Only status validity and `noteRequired` rules (approval, stalled, closure) are enforced server-side.
+
+**Impact:** Process discipline depends on the stage screens and the action log rather than hard workflow constraints.
+
+**Risk:** Low–Medium. Mis-ordered transitions remain visible and attributable in the action log.
+
+**Future Recommendation:** If the governor's office later mandates strict sequencing, gate `to_status` against `TRANSITION_RULES[to].perm` and an allowed-source list in `POST /api/projects/:id/transition`.
+
+**Trigger:** Formal adoption of the platform's procedural order by decree (§11 condition 1, §13 decision 1).
+
+---
+
+## 15. Partner Register Is Seeded From Repository Data, Not an Official Registry
+
+**Description:** The `partners` table is seeded from `src/data/organizations.json` (7 UN agencies + 7 international NGOs listed in the guide §10.6). The guide states that the official register governs before printing.
+
+**Impact:** Partner contacts, sector and district coverage may drift from the official coordination register.
+
+**Risk:** Low. Records are editable through the "التعهدات والمواءمة" screen.
+
+**Future Recommendation:** Replace the seed with the official register from the Planning and International Cooperation Office and add a "verified at" date.
+
+**Trigger:** Roadmap phase 3 (coordinated partnership, 2028).
+
+---
+
+## 16. Monthly Reports and Citizen Tracking Are Single-Instance
+
+**Description:** Monthly report snapshots and citizen tracking are served from the same single SQLite database. Publishing a report writes to `monthly_reports`; there is no per-district report variant yet (a single governorate-wide snapshot is generated).
+
+**Impact:** District-level monthly reports must be filtered manually from the snapshot's `byDistrict` block.
+
+**Risk:** Low for current scale.
+
+**Future Recommendation:** Add a district filter to `buildMonthlyReport` and a `scope` column on `monthly_reports` when districts begin publishing their own reports.
+
+**Trigger:** Phase 2 (all districts publish a monthly report).

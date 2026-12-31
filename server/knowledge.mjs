@@ -1,4 +1,4 @@
-import Database from 'better-sqlite3';
+import { DatabaseSync } from 'node:sqlite';
 import { existsSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,9 +14,9 @@ export function initKnowledge() {
   const dir = dirname(DB_PATH);
   if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
 
-  kbDb = new Database(DB_PATH);
-  kbDb.pragma('journal_mode = WAL');
-  kbDb.pragma('busy_timeout = 5000');
+  kbDb = new DatabaseSync(DB_PATH);
+  kbDb.exec('PRAGMA journal_mode = WAL;');
+  kbDb.exec('PRAGMA busy_timeout = 5000;');
 
   kbDb.exec(`
     CREATE TABLE IF NOT EXISTS documents (
@@ -56,7 +56,7 @@ export function getKnowledgeDb() {
 export function insertDocument(filename, title, category, content, sourcePath) {
   const db = getKnowledgeDb();
   const stmt = db.prepare('INSERT INTO documents (filename, title, category, content, source_path) VALUES (?, ?, ?, ?, ?)');
-  const result = stmt.run(filename, title, category, content, sourcePath);
+  const result = stmt.run(filename, title, category, content, sourcePath ?? null);
   return Number(result.lastInsertRowid);
 }
 
@@ -83,7 +83,6 @@ export function buildFtsIndex() {
 export function searchKnowledge(query, limit = 5) {
   const db = getKnowledgeDb();
   try {
-    // Clean query for FTS5
     const cleanQuery = query
       .replace(/[^\w\s\u0600-\u06FF]/g, ' ')
       .split(/\s+/)

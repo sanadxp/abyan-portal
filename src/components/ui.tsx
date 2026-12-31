@@ -165,17 +165,29 @@ export const Modal = ({
   );
 };
 
-export const statusVariant = (status: ProjectStatus): string => {
+export const statusVariant = (status: ProjectStatus | string): string => {
   switch (status) {
     case 'متعثر':
       return 'danger';
+    case 'مغلق / ملغى':
+    case 'مرفوض':
+      return 'danger';
     case 'قيد التنفيذ':
+    case 'قيد المعالجة':
       return 'warning';
-    case 'دراسة مكتملة':
-      return 'success';
-    case 'بحاجة لدراسة':
+    case 'قيد المراجعة القطاعية':
+    case 'قيد المراجعة التخطيطية':
+      return 'warning';
+    case 'بانتظار الاعتماد':
+    case 'بانتظار المراجعة':
+    case 'جديد':
       return 'info';
+    case 'مسودة':
+    case 'مغلق':
+      return 'default';
+    case 'معتمد':
     case 'مكتمل':
+    case 'تم الحل':
       return 'success';
     default:
       return 'default';

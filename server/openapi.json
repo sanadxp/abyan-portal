@@ -2,83 +2,1527 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Abyan Portal API",
-    "version": "1.0.0",
-    "description": "واجهة برمجية لبوابة أبين للتنمية: المشاريع، المستخدمون، الإصدارات، المستجدات، الجلسات، والمدقق (Audit).",
-    "contact": { "name": "Abyan Dev Group" }
-  },
-  "servers": [{ "url": "/" }],
-  "components": {
-    "securitySchemes": {
-      "cookieAuth": { "type": "apiKey", "in": "cookie", "name": "sid" },
-      "csrf": { "type": "apiKey", "in": "header", "name": "x-csrf-token" }
+    "version": "2.0.0",
+    "description": "واجهة برمجية لبوابة أبين للتنمية: دورة حياة الاحتياج (7 مراحل و10 حالات)، سجل الإجراءات، الأدوار والصلاحيات ونطاق المديرية/القطاع، الشركاء والتعهدات ومصفوفة المواءمة، مؤشرات اكتمال البيانات، التقرير الشهري الموحّد، مسار المواطن (تتبع الطلب والردود المنشورة)، المشاريع، المستخدمون، الإصدارات، المستجدات، الجلسات، والمدقق (Audit).",
+    "contact": {
+      "name": "Abyan Dev Group"
     }
   },
-  "security": [{ "cookieAuth": [] }],
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "cookieAuth": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "sid"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "x-csrf-token"
+      }
+    },
+    "schemas": {
+      "Project": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "ref_code": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "sector": {
+            "type": "string"
+          },
+          "pillar": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "إحدى الحالات العشر"
+          },
+          "legacy_status": {
+            "type": "string",
+            "description": "الحالة الأصلية قبل الترحيل"
+          },
+          "stage": {
+            "type": "string",
+            "description": "مفتاح المرحلة السبع"
+          },
+          "priority": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "integer"
+          },
+          "cost": {
+            "type": "number"
+          },
+          "beneficiaries": {
+            "type": "integer"
+          },
+          "executor": {
+            "type": "string"
+          },
+          "planned_start": {
+            "type": "string"
+          },
+          "planned_end": {
+            "type": "string"
+          },
+          "actual_beneficiaries": {
+            "type": "integer"
+          },
+          "approval_by": {
+            "type": "string"
+          },
+          "approval_at": {
+            "type": "string"
+          },
+          "approval_note": {
+            "type": "string"
+          },
+          "closure_type": {
+            "type": "string"
+          },
+          "closure_note": {
+            "type": "string"
+          },
+          "last_action_at": {
+            "type": "string"
+          }
+        }
+      },
+      "ProjectAction": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "actor_role": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "from_status": {
+            "type": "string"
+          },
+          "to_status": {
+            "type": "string"
+          },
+          "from_stage": {
+            "type": "string"
+          },
+          "to_stage": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          }
+        }
+      },
+      "Commitment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "partner_id": {
+            "type": "string"
+          },
+          "partner_name": {
+            "type": "string"
+          },
+          "contact": {
+            "type": "string"
+          },
+          "project_id": {
+            "type": "string"
+          },
+          "district": {
+            "type": "string"
+          },
+          "sector": {
+            "type": "string"
+          },
+          "pillar": {
+            "type": "string"
+          },
+          "milestones": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "created_by": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string"
+          },
+          "updated_at": {
+            "type": "string"
+          }
+        }
+      },
+      "MonthlyReport": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "year": {
+            "type": "integer"
+          },
+          "month": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "مسودة",
+              "منشور"
+            ]
+          },
+          "snapshot": {
+            "type": "object"
+          },
+          "generated_by": {
+            "type": "string"
+          },
+          "generated_at": {
+            "type": "string"
+          },
+          "published_at": {
+            "type": "string"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "cookieAuth": []
+    }
+  ],
   "paths": {
     "/api/projects": {
-      "get": { "summary": "جلب كل المشاريع", "responses": { "200": { "description": "قائمة المشاريع" } } },
-      "post": { "summary": "إنشاء مشروع (admin/editor)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "تم الإنشاء" } } }
+      "get": {
+        "summary": "جلب كل المشاريع (مع الحقول دورة الحياة: ref_code, stage, legacy_status)",
+        "responses": {
+          "200": {
+            "description": "قائمة المشاريع"
+          }
+        }
+      },
+      "post": {
+        "summary": "إنشاء مشروع (admin/editor)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "تم الإنشاء"
+          }
+        }
+      }
     },
     "/api/projects/{id}": {
-      "put": { "summary": "تحديث مشروع (admin/editor)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم التحديث" } } },
-      "delete": { "summary": "حذف مشروع (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم الحذف" } } }
+      "put": {
+        "summary": "تحديث مشروع (admin/editor)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم التحديث"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف مشروع (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم الحذف"
+          }
+        }
+      }
     },
     "/api/projects/missing": {
-      "get": { "summary": "لوحة البيانات الناقصة (admin/editor)", "responses": { "200": { "description": "ملخص النواقص" } } }
+      "get": {
+        "summary": "لوحة البيانات الناقصة (admin/editor)",
+        "responses": {
+          "200": {
+            "description": "ملخص النواقص"
+          }
+        }
+      }
     },
     "/api/reset": {
-      "post": { "summary": "إعادة تعيين البيانات (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تمت الاستعادة" } } }
+      "post": {
+        "summary": "إعادة تعيين البيانات (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تمت الاستعادة"
+          }
+        }
+      }
     },
     "/api/backup": {
-      "post": { "summary": "نسخة احتياطية (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تمت النسخة" } } }
+      "post": {
+        "summary": "نسخة احتياطية (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تمت النسخة"
+          }
+        }
+      }
     },
     "/api/backups": {
-      "get": { "summary": "قائمة النسخ الاحتياطية (admin)", "responses": { "200": { "description": "الملفات" } } }
+      "get": {
+        "summary": "قائمة النسخ الاحتياطية (admin)",
+        "responses": {
+          "200": {
+            "description": "الملفات"
+          }
+        }
+      }
     },
     "/api/auth/login": {
-      "post": { "summary": "تسجيل الدخول", "responses": { "200": { "description": "ناجح" } } }
+      "post": {
+        "summary": "تسجيل الدخول",
+        "responses": {
+          "200": {
+            "description": "ناجح"
+          }
+        }
+      }
     },
     "/api/auth/logout": {
-      "post": { "summary": "تسجيل الخروج", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم الخروج" } } }
+      "post": {
+        "summary": "تسجيل الخروج",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم الخروج"
+          }
+        }
+      }
     },
     "/api/auth/me": {
-      "get": { "summary": "المستخدم الحالي", "responses": { "200": { "description": "بيانات الجلسة" } } }
+      "get": {
+        "summary": "المستخدم الحالي",
+        "responses": {
+          "200": {
+            "description": "بيانات الجلسة"
+          }
+        }
+      }
     },
     "/api/auth/sessions": {
-      "get": { "summary": "الجلسات النشطة (admin)", "responses": { "200": { "description": "الجلسات" } } }
+      "get": {
+        "summary": "الجلسات النشطة (admin)",
+        "responses": {
+          "200": {
+            "description": "الجلسات"
+          }
+        }
+      }
     },
     "/api/auth/sessions/{id}": {
-      "delete": { "summary": "إلغاء جلسة (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "تم الإلغاء" } } }
+      "delete": {
+        "summary": "إلغاء جلسة (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم الإلغاء"
+          }
+        }
+      }
     },
     "/api/users": {
-      "get": { "summary": "قائمة المستخدمين (admin)", "responses": { "200": { "description": "المستخدمون" } } },
-      "post": { "summary": "إنشاء مستخدم (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "أنشئ" } } }
+      "get": {
+        "summary": "قائمة المستخدمين (admin)",
+        "responses": {
+          "200": {
+            "description": "المستخدمون"
+          }
+        }
+      },
+      "post": {
+        "summary": "إنشاء مستخدم (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "أنشئ"
+          }
+        }
+      }
     },
     "/api/users/{id}": {
-      "put": { "summary": "تعديل مستخدم (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّث" } } },
-      "delete": { "summary": "حذف مستخدم (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُذف" } } }
+      "put": {
+        "summary": "تعديل مستخدم (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُدّث"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف مستخدم (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُذف"
+          }
+        }
+      }
     },
     "/api/users/{id}/password": {
-      "post": { "summary": "تغيير كلمة مرور (admin/self)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّثت" } } }
+      "post": {
+        "summary": "تغيير كلمة مرور (admin/self)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُدّثت"
+          }
+        }
+      }
     },
     "/api/publications": {
-      "get": { "summary": "قائمة الإصدارات (عام)", "responses": { "200": { "description": "الإصدارات" } } },
-      "post": { "summary": "رفع إصدار (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "أُنشئ" } } }
+      "get": {
+        "summary": "قائمة الإصدارات (عام)",
+        "responses": {
+          "200": {
+            "description": "الإصدارات"
+          }
+        }
+      },
+      "post": {
+        "summary": "رفع إصدار (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "أُنشئ"
+          }
+        }
+      }
     },
     "/api/publications/{id}": {
-      "put": { "summary": "تعديل إصدار (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّث" } } },
-      "delete": { "summary": "حذف إصدار (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُذف" } } }
+      "put": {
+        "summary": "تعديل إصدار (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُدّث"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف إصدار (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُذف"
+          }
+        }
+      }
     },
     "/api/news": {
-      "get": { "summary": "قائمة المستجدات (عام)", "responses": { "200": { "description": "الأخبار" } } },
-      "post": { "summary": "إضافة خبر (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "201": { "description": "أُنشئ" } } }
+      "get": {
+        "summary": "قائمة المستجدات (عام)",
+        "responses": {
+          "200": {
+            "description": "الأخبار"
+          }
+        }
+      },
+      "post": {
+        "summary": "إضافة خبر (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "أُنشئ"
+          }
+        }
+      }
     },
     "/api/news/{id}": {
-      "put": { "summary": "تعديل خبر (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُدّث" } } },
-      "delete": { "summary": "حذف خبر (admin)", "security": [{ "cookieAuth": [] }, { "csrf": [] }], "responses": { "200": { "description": "حُذف" } } }
+      "put": {
+        "summary": "تعديل خبر (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُدّث"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف خبر (admin)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "حُذف"
+          }
+        }
+      }
     },
     "/api/audit": {
-      "get": { "summary": "سجل العمليات (admin)", "responses": { "200": { "description": "السجل" } } }
+      "get": {
+        "summary": "سجل العمليات (admin)",
+        "responses": {
+          "200": {
+            "description": "السجل"
+          }
+        }
+      }
+    },
+    "/api/lifecycle/meta": {
+      "get": {
+        "summary": "مرجع دورة الحياة: الحالات، المراحل، قواعد الانتقال، وأنواع الإغلاق",
+        "responses": {
+          "200": {
+            "description": "كائن يحتوي statuses و priorities و stages و statusToStage و transitions و closureTypes"
+          }
+        }
+      }
+    },
+    "/api/projects/{id}/actions": {
+      "get": {
+        "summary": "سجل الإجراءات غير القابل للتعديل لمشروع",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة الإجراءات مرتبة من الأحدث"
+          },
+          "403": {
+            "description": "خارج النطاق"
+          },
+          "404": {
+            "description": "المشروع غير موجود"
+          }
+        }
+      },
+      "post": {
+        "summary": "إضافة ملاحظة إلى سجل الإجراءات",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "note"
+                ],
+                "properties": {
+                  "note": {
+                    "type": "string"
+                  },
+                  "action": {
+                    "type": "string",
+                    "default": "note"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "تمت إضافة الملاحظة"
+          },
+          "400": {
+            "description": "الملاحظة مطلوبة"
+          },
+          "403": {
+            "description": "لا تملك صلاحية التعديل/المتابعة"
+          }
+        }
+      }
+    },
+    "/api/projects/{id}/transition": {
+      "post": {
+        "summary": "نقل المشروع إلى حالة أخرى وتسجيل الإجراء",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "to_status"
+                ],
+                "properties": {
+                  "to_status": {
+                    "type": "string",
+                    "description": "إحدى الحالات العشر المعتمدة"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "إلزامية عند الاعتماد/الإغلاق حسب قواعد الانتقال"
+                  },
+                  "progress": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 100
+                  },
+                  "executor": {
+                    "type": "string"
+                  },
+                  "planned_start": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "planned_end": {
+                    "type": "string",
+                    "format": "date"
+                  },
+                  "actual_beneficiaries": {
+                    "type": "integer"
+                  },
+                  "approval_note": {
+                    "type": "string"
+                  },
+                  "closure_type": {
+                    "type": "string"
+                  },
+                  "closure_note": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "المشروع بعد الانتقال"
+          },
+          "400": {
+            "description": "حالة غير صالحة أو ملاحظة إلزامية مفقودة"
+          },
+          "403": {
+            "description": "ممنوع أو خارج النطاق"
+          },
+          "404": {
+            "description": "المشروع غير موجود"
+          }
+        }
+      }
+    },
+    "/api/actions": {
+      "get": {
+        "summary": "سجل الإجراءات الأحدث عبر مشاريع نطاق المستخدم",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "حتى 500، الافتراضي 100"
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة الإجراءات مع اسم المشروع ومديريته"
+          }
+        }
+      }
+    },
+    "/api/partners": {
+      "get": {
+        "summary": "سجل الشركاء مع عدد التعهدات لكل شريك",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة الشركاء"
+          }
+        }
+      },
+      "post": {
+        "summary": "إضافة شريك إلى السجل",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "name"
+                ],
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "type": {
+                    "type": "string",
+                    "enum": [
+                      "un",
+                      "intl",
+                      "local"
+                    ]
+                  },
+                  "type_label": {
+                    "type": "string"
+                  },
+                  "sectors": {
+                    "type": "string"
+                  },
+                  "districts": {
+                    "type": "string"
+                  },
+                  "contact": {
+                    "type": "string"
+                  },
+                  "address": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "تم الإنشاء"
+          },
+          "403": {
+            "description": "تتطلب صلاحية إدارة التعهدات"
+          }
+        }
+      }
+    },
+    "/api/partners/{id}": {
+      "get": {
+        "summary": "شريك مع تعهداته",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "الشريك وتعهداته"
+          },
+          "404": {
+            "description": "غير موجود"
+          }
+        }
+      },
+      "put": {
+        "summary": "تعديل شريك",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "الشريك بعد التعديل"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف شريك",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم الحذف"
+          }
+        }
+      }
+    },
+    "/api/commitments": {
+      "get": {
+        "summary": "سجل التعهدات مُصفّى بنطاق المديرية والقطاع للمستخدم",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة التعهدات"
+          }
+        }
+      },
+      "post": {
+        "summary": "تسجيل تعهد جديد (الجهة، المديرية، القطاع، المعالم، الحالة)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "district"
+                ],
+                "properties": {
+                  "partner_id": {
+                    "type": "string"
+                  },
+                  "partner_name": {
+                    "type": "string"
+                  },
+                  "contact": {
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "type": "string"
+                  },
+                  "district": {
+                    "type": "string"
+                  },
+                  "sector": {
+                    "type": "string"
+                  },
+                  "pillar": {
+                    "type": "string"
+                  },
+                  "milestones": {
+                    "oneOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "array",
+                        "items": {
+                          "type": "object"
+                        }
+                      }
+                    ]
+                  },
+                  "status": {
+                    "type": "string",
+                    "default": "قيد الدراسة"
+                  },
+                  "notes": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "تم تسجيل التعهد"
+          },
+          "400": {
+            "description": "الجهة أو المديرية مفقودة"
+          },
+          "403": {
+            "description": "خارج نطاق صلاحياتك"
+          }
+        }
+      }
+    },
+    "/api/commitments/{id}": {
+      "get": {
+        "summary": "تعهد واحد",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "التعهد"
+          }
+        }
+      },
+      "put": {
+        "summary": "تعديل تعهد (داخل النطاق)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "التعهد بعد التعديل"
+          },
+          "403": {
+            "description": "خارج النطاق"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف تعهد",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم الحذف"
+          }
+        }
+      }
+    },
+    "/api/matching-matrix": {
+      "get": {
+        "summary": "مصفوفة المواءمة: الاحتياجات مقابل التعهدات لكل مديرية وركيزة مع نسبة التغطية والفجوة",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "صفوف المصفوفة: district, pillar, needs, commitments, coverage, gap"
+          }
+        }
+      }
+    },
+    "/api/data-quality": {
+      "get": {
+        "summary": "مؤشرات اكتمال البيانات لكل مديرية (المادة 8.2)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "صفوف تتضمن نسبة الاكتمال لكل مديرية"
+          },
+          "403": {
+            "description": "تتطلب صلاحية التقارير"
+          }
+        }
+      }
+    },
+    "/api/reports/monthly": {
+      "get": {
+        "summary": "قائمة التقارير الشهرية (المنشورة للعامة، والكل لمن يملك صلاحية التقارير)",
+        "responses": {
+          "200": {
+            "description": "قائمة التقارير"
+          }
+        }
+      },
+      "post": {
+        "summary": "توليد/إعادة توليد التقرير الشهري الموحّد (المادة 7.11)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "year": {
+                    "type": "integer"
+                  },
+                  "month": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 12
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "التقرير مع لقطة snapshot"
+          },
+          "400": {
+            "description": "الشهر غير صالح"
+          }
+        }
+      }
+    },
+    "/api/reports/monthly/{id}": {
+      "get": {
+        "summary": "تقرير شهري واحد (يتطلب تسجيل الدخول إذا كان مسودة)",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "مثال: rep-2026-12"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "التقرير"
+          },
+          "401": {
+            "description": "غير مصرّح للمسودة"
+          },
+          "404": {
+            "description": "غير موجود"
+          }
+        }
+      }
+    },
+    "/api/reports/monthly/{id}/publish": {
+      "post": {
+        "summary": "نشر التقرير الشهري للعامة",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "مثال: rep-2026-12"
+          }
+        ],
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "التقرير منشوراً"
+          },
+          "403": {
+            "description": "تتطلب صلاحية التقارير"
+          }
+        }
+      }
+    },
+    "/api/track": {
+      "get": {
+        "summary": "تتبع طلب مواطن (شكوى/مقترح) بالرمز المرجعي دون تسجيل دخول",
+        "parameters": [
+          {
+            "name": "ref",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "الرمز المرجعي مثل C-20261230-XXXX"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "بيانات الطلب وحالته وردّه المنشور"
+          },
+          "400": {
+            "description": "الرمز المرجعي مطلوب"
+          },
+          "404": {
+            "description": "لم يتم العثور على طلب"
+          }
+        }
+      }
+    },
+    "/api/public-responses": {
+      "get": {
+        "summary": "الردود الرسمية المنشورة على الشكاوي/المقترحات دون بيانات شخصية",
+        "parameters": [
+          {
+            "name": "type",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "complaints (افتراضي) أو proposals"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة الردود المنشورة"
+          }
+        }
+      }
+    },
+    "/api/roles": {
+      "get": {
+        "summary": "قائمة الأدوار مع صلاحياتها",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "الأدوار (8 أدوار دليل الاستخدام)"
+          }
+        }
+      },
+      "post": {
+        "summary": "إنشاء دور مخصص (المسؤول الأعلى)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "تم الإنشاء"
+          }
+        }
+      }
+    },
+    "/api/roles/{id}": {
+      "put": {
+        "summary": "تعديل دور ونطاقه",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "الدور بعد التعديل"
+          }
+        }
+      },
+      "delete": {
+        "summary": "حذف دور مخصص",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "تم الحذف"
+          }
+        }
+      }
+    },
+    "/api/complaints": {
+      "get": {
+        "summary": "قائمة الشكاوي (مصفاة بنطاق المستخدم)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة الشكاوي مع ref_code و due_date و published و overdue"
+          }
+        }
+      },
+      "post": {
+        "summary": "تقديم شكوى من مواطن دون تسجيل دخول (يعيد ref_code ومهلة 14 يوماً)",
+        "responses": {
+          "201": {
+            "description": "تم الاستلام مع id و ref_code"
+          }
+        }
+      }
+    },
+    "/api/complaints/{id}": {
+      "put": {
+        "summary": "الرد على شكوى (مع خيار النشر)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "الشكوى بعد الرد"
+          }
+        }
+      }
+    },
+    "/api/proposals": {
+      "get": {
+        "summary": "قائمة المقترحات (مصفاة بنطاق المستخدم)",
+        "security": [
+          {
+            "cookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "قائمة المقترحات"
+          }
+        }
+      },
+      "post": {
+        "summary": "تقديم مقترح من مواطن دون تسجيل دخول (يعيد ref_code ومهلة 14 يوماً)",
+        "responses": {
+          "201": {
+            "description": "تم الاستلام مع id و ref_code"
+          }
+        }
+      }
+    },
+    "/api/proposals/{id}": {
+      "put": {
+        "summary": "الرد على مقترح (مع خيار النشر)",
+        "security": [
+          {
+            "cookieAuth": []
+          },
+          {
+            "csrf": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "المقترح بعد الرد"
+          }
+        }
+      }
     }
   }
 }

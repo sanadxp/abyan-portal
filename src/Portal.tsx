@@ -25,6 +25,12 @@ import {
   MessageSquareWarning,
   Lightbulb,
   Bot,
+  GitBranch,
+  Handshake,
+  Gauge,
+  FileBarChart,
+  SearchCheck,
+  Landmark as LandmarkIcon,
 } from 'lucide-react';
 import { useProjects } from './store';
 import { Button } from './components/ui';
@@ -60,6 +66,12 @@ import { NewsDetailView } from './components/NewsDetailView';
 import { listNews, type NewsPost } from './lib/newsApi';
 import ErrorBoundary from './components/ErrorBoundary';
 const AdvisorChat = lazy(() => import('./components/AdvisorChat').then(m => ({ default: m.AdvisorChat })));
+const LifecycleView = lazy(() => import('./components/LifecycleView').then(m => ({ default: m.LifecycleView })));
+const ApprovalBoardView = lazy(() => import('./components/LifecycleView').then(m => ({ default: m.ApprovalBoardView })));
+const PartnersView = lazy(() => import('./components/PartnersView').then(m => ({ default: m.PartnersView })));
+const DataQualityView = lazy(() => import('./components/DataQualityView').then(m => ({ default: m.DataQualityView })));
+const MonthlyReportView = lazy(() => import('./components/MonthlyReportView').then(m => ({ default: m.MonthlyReportView })));
+const TrackRequestView = lazy(() => import('./components/TrackRequestView').then(m => ({ default: m.TrackRequestView })));
 
 interface NavGroup {
   id: string;
@@ -95,8 +107,11 @@ const NAV_GROUPS: NavGroup[] = [
     icon: ClipboardList,
     items: [
       { id: 'projects', name: 'دليل المشاريع', icon: TableProperties },
+      { id: 'lifecycle', name: 'دورة حياة المشروع', icon: GitBranch },
+      { id: 'approval', name: 'لوحة الاعتماد', icon: LandmarkIcon, perm: 'projects:view' },
       { id: 'map', name: 'الخريطة والتحليل', icon: Map },
       { id: 'reports', name: 'التقرير التحليلي', icon: FileText },
+      { id: 'monthly-report', name: 'التقرير الشهري', icon: FileBarChart, perm: 'reports:view' },
       { id: 'goals', name: 'الأهداف الاستراتيجية', icon: Target },
     ],
   },
@@ -107,6 +122,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'orgs-un', name: 'المنظمات الأممية', icon: Landmark },
       { id: 'orgs-intl', name: 'المنظمات الدولية', icon: Globe },
+      { id: 'commitments', name: 'التعهدات والمواءمة', icon: Handshake, perm: 'partners:view' },
     ],
   },
   {
@@ -124,6 +140,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'faq', name: 'الأسئلة الشائعة', icon: HelpCircle },
       { id: 'contact', name: 'تواصل معنا', icon: Mail },
+      { id: 'track', name: 'تتبّع الطلب', icon: SearchCheck },
     ],
   },
   {
@@ -147,6 +164,7 @@ const NAV_GROUPS: NavGroup[] = [
       { id: 'manage-news', name: 'إدارة المستجدات', icon: Newspaper, perm: 'news:manage' },
       { id: 'complaints', name: 'الشكاوي', icon: MessageSquareWarning, perm: 'complaints:view' },
       { id: 'proposals', name: 'مقترحات المواطنين', icon: Lightbulb, perm: 'proposals:view' },
+      { id: 'data-quality', name: 'اكتمال البيانات', icon: Gauge, perm: 'reports:view' },
       { id: 'system', name: 'صحة المنصة', icon: Activity, perm: 'system:view' },
     ],
   },
@@ -361,6 +379,12 @@ const Shell = () => {
                   onClearFocus={() => setFocusDistrict(null)}
                 />
               )}
+              {effectiveTab === 'lifecycle' && <LifecycleView projects={projects} reload={reload} />}
+              {effectiveTab === 'approval' && <ApprovalBoardView projects={projects} />}
+              {effectiveTab === 'monthly-report' && <MonthlyReportView />}
+              {effectiveTab === 'commitments' && <PartnersView />}
+              {effectiveTab === 'track' && <TrackRequestView />}
+              {effectiveTab === 'data-quality' && <DataQualityView />}
               {effectiveTab === 'map' && (
                 <DistrictMapView
                   projects={projects}

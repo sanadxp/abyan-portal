@@ -11,9 +11,10 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
   const [title, setTitle] = useState('');
   const [detail, setDetail] = useState('');
   const [sent, setSent] = useState(false);
+  const [refCode, setRefCode] = useState('');
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
-
+  const [sector, setSector] = useState('');
   const isComplaint = kind === 'complaint';
   const titleLabel = isComplaint ? 'موضوع الشكوى' : 'عنوان المقترح';
   const titlePlaceholder = isComplaint ? 'مثال: تعثر في تنفيذ مشروع' : 'مثال: مقترح إنشاء وحدة صحية';
@@ -24,12 +25,15 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
     if (!name.trim() || !detail.trim()) return;
     setBusy(true);
     try {
+      let res: { ref_code?: string };
       if (isComplaint) {
-        await submitComplaint({ name, contact, district, subject: title, message: detail });
+        res = await submitComplaint({ name, contact, district, sector, subject: title, message: detail });
       } else {
-        await submitProposal({ name, contact, district, title, message: detail });
+        res = await submitProposal({ name, contact, district, sector, title, message: detail });
       }
+      setRefCode(res?.ref_code || '');
       setSent(true);
+      setSector('');
       setName('');
       setContact('');
       setDistrict(DISTRICTS[0]);
@@ -48,6 +52,13 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
         <CheckCircle2 className="w-12 h-12 mb-3" />
         <p className="text-lg font-bold text-[#d4d4d4]">تم استلام {isComplaint ? 'شكواك' : 'مقترحك'} بنجاح</p>
         <p className="text-sm text-[#b8b8b8] mt-1">شكراً لمشاركتك؛ ستتم متابعة الطلب من قبل الجهة المختصة.</p>
+        {refCode && (
+          <div className="mt-4 rounded-xl border border-[rgba(8,66,160,0.35)] bg-[rgba(8,66,160,0.1)] px-5 py-3">
+            <p className="text-xs text-[#b8b8b8]">رقمك المرجعي لمتابعة الطلب</p>
+            <p className="text-2xl font-bold text-[#87a9ff] tracking-wider mt-1" dir="ltr">{refCode}</p>
+            <p className="text-[11px] text-[#71717a] mt-1">احفظ الرقم واستخدمه في صفحة «تتبّع الطلب» لمعرفة حالة طلبك والرد الرسمي عليه.</p>
+          </div>
+        )}
         <Button variant="outline" className="mt-4" onClick={() => setSent(false)}>
           تقديم {isComplaint ? 'شكوى' : 'مقترح'} آخر
         </Button>
@@ -65,15 +76,25 @@ const PublicForm = ({ kind }: { kind: 'complaint' | 'proposal' }) => {
           <input className={inputCls} value={contact} onChange={(e) => setContact(e.target.value)} placeholder="اختياري" dir="ltr" />
         </Field>
       </div>
-      <Field label="المديرية">
-        <select className={inputCls} value={district} onChange={(e) => setDistrict(e.target.value)}>
-          {DISTRICTS.map((d) => (
-            <option key={d} value={d}>
-              {d}
-            </option>
-          ))}
-        </select>
-      </Field>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <Field label="المديرية">
+          <select className={inputCls} value={district} onChange={(e) => setDistrict(e.target.value)}>
+            {DISTRICTS.filter((d) => d !== 'كل المديريات').map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <Field label="القطاع المعني">
+          <input
+            className={inputCls}
+            value={sector}
+            onChange={(e) => setSector(e.target.value)}
+            placeholder="مثال: المياه والصرف الصحي"
+          />
+        </Field>
+      </div>
       <Field label={titleLabel}>
         <input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} placeholder={titlePlaceholder} />
       </Field>
